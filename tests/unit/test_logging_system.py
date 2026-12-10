@@ -134,6 +134,11 @@ def test_sanitize_adb_args_pairing_code() -> None:
     assert sanitized == ["adb.exe", "pair", "192.168.1.50:37123", "[REDACTED_PAIRING_CODE]"]
     assert "456789" not in sanitized
 
+    qr_args = ["adb.exe", "pair", "192.168.1.50:37123", "AbCd1234EfGh"]
+    sanitized_qr = sanitize_adb_args(qr_args)
+    assert sanitized_qr == ["adb.exe", "pair", "192.168.1.50:37123", "[REDACTED_PAIRING_CODE]"]
+    assert "AbCd1234EfGh" not in sanitized_qr
+
     # Non-pairing arguments should remain unaltered
     normal_args = ["adb.exe", "install", "-r", "C:\\path\\app.apk"]
     assert sanitize_adb_args(normal_args) == normal_args
@@ -145,6 +150,16 @@ def test_sanitize_log_message() -> None:
     sanitized = sanitize_log_message(raw_msg)
     assert "[REDACTED_PAIRING_CODE]" in sanitized
     assert "654321" not in sanitized
+
+    raw_qr_msg = "Executing: pair 192.168.1.50:37123 AbCd1234EfGh with timeout 15"
+    sanitized_qr = sanitize_log_message(raw_qr_msg)
+    assert "[REDACTED_PAIRING_CODE]" in sanitized_qr
+    assert "AbCd1234EfGh" not in sanitized_qr
+
+    raw_payload = "Payload: WIFI:T:ADB;S:adbqr-deadbeef;P:SecretPass99;;"
+    sanitized_payload = sanitize_log_message(raw_payload)
+    assert "[REDACTED_PAIRING_CODE]" in sanitized_payload
+    assert "SecretPass99" not in sanitized_payload
 
     raw_kv = "Pairing failed: pairing_code=987654 error=timed out"
     sanitized_kv = sanitize_log_message(raw_kv)

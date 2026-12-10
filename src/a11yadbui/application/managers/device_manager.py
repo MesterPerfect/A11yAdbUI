@@ -1,7 +1,11 @@
 """DeviceManager coordinating device discovery, tracking, and selection."""
 
 import logging
+import secrets
+import string
 import threading
+import time
+from collections.abc import Callable
 
 from a11yadbui.core.commands.adb_command import AdbCommand
 from a11yadbui.core.enums.connection_type import ConnectionType
@@ -17,11 +21,36 @@ from a11yadbui.core.events.event import (
 from a11yadbui.core.events.event_bus import EventBus
 from a11yadbui.core.interfaces.adb import AdbClient
 from a11yadbui.core.models.device import Device
+from a11yadbui.core.models.wireless_pairing import MdnsServiceEntry, QrPairingSession
+from a11yadbui.core.operations.cancellation import CancellationToken
 from a11yadbui.core.operations.operation_result import OperationError, OperationResult
 from a11yadbui.core.state.application_state import ApplicationState
 from a11yadbui.localization import _
 
 logger = logging.getLogger(__name__)
+
+_PAIR_SERVICE_PREFIX = "_adb-tls-pairing"
+_CONNECT_SERVICE_PREFIX = "_adb-tls-connect"
+_QR_PASSWORD_ALPHABET = string.ascii_letters + string.digits
+
+
+def _wait_cancellable(seconds: float, token: CancellationToken | None) -> bool:
+    """Wait up to ``seconds`` or return False immediately when ``token`` is cancelled."""
+    if token is None:
+        time.sleep(seconds)
+        return True
+    if token.is_cancelled:
+        return False
+
+    wakeup = threading.Event()
+    token.add_callback(wakeup.set)
+    try:
+        if token.is_cancelled:
+            return False
+        wakeup.wait(timeout=seconds)
+    finally:
+        token.remove_callback(wakeup.set)
+    return not token.is_cancelled
 
 
 class DeviceManager:
@@ -341,9 +370,28 @@ class DeviceManager:
                 ),
             )
 
-        target = f"{host_clean}:{port}"
-        cmd = AdbCommand(command="pair", arguments=[target, code_clean])
-        result = self.adb_client.execute_command(cmd)
+        return self._execute_pair(host_clean, port, code_clean)
+
+    def _execute_pair(
+        self,
+        host: str,
+        port: int,
+        pairing_secret: str,
+        cancellation_token: CancellationToken | None = None,
+    ) -> OperationResult:
+        """Execute `adb pair <host>:<port> <secret>` and refresh devices on success."""
+        target = f"{host}:{port}"
+        cmd = AdbCommand(command="pair", arguments=[target, pairing_secret])
+        result = self.adb_client.execute_command(cmd, cancellation_token=cancellation_token)
+
+        if cancellation_token and cancellation_token.is_cancelled:
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_("QR code pairing was cancelled."),
+                    is_cancelled=True,
+                ),
+            )
 
         out = (result.stdout or "").strip()
         err = (result.stderr or "").strip()
@@ -373,3 +421,274 @@ class DeviceManager:
                 stderr=err,
             ),
         )
+
+    @staticmethod
+    def create_qr_pairing_session() -> QrPairingSession:
+        """Generate a fresh random QR pairing session (service name + password)."""
+        service_name = f"adbqr-{secrets.token_hex(4)}"
+        password = "".join(secrets.choice(_QR_PASSWORD_ALPHABET) for _ in range(12))
+        return QrPairingSession(service_name=service_name, password=password)
+
+    @staticmethod
+    def parse_mdns_services(output: str) -> list[MdnsServiceEntry]:
+        """Parse `adb mdns services` stdout into structured MdnsServiceEntry rows."""
+        entries: list[MdnsServiceEntry] = []
+        for raw_line in output.splitlines():
+            line = raw_line.strip("\r\n")
+            if not line.strip():
+                continue
+            parts = line.split("\t") if "\t" in line else line.split()
+            if len(parts) < 3 or not parts[1].startswith("_adb-tls-"):
+                continue
+            instance, svc_type, endpoint = parts[0].strip(), parts[1].strip(), parts[2].strip()
+            ip, sep, port_str = endpoint.rpartition(":")
+            if not sep or not ip or not port_str.isdigit():
+                continue
+            port = int(port_str)
+            if 1 <= port <= 65535:
+                entries.append(
+                    MdnsServiceEntry(
+                        instance_name=instance,
+                        service_type=svc_type,
+                        ip=ip,
+                        port=port,
+                    )
+                )
+        return entries
+
+    def check_mdns_available(
+        self,
+        cancellation_token: CancellationToken | None = None,
+    ) -> tuple[bool, str]:
+        """Verify that the ADB server supports mDNS wireless discovery."""
+        result = self.adb_client.execute_command(
+            AdbCommand(command="mdns", arguments=["check"]),
+            cancellation_token=cancellation_token,
+        )
+        out = (result.stdout or "").strip()
+        err = (result.stderr or "").strip()
+        combined = f"{out}\n{err}".strip()
+        lowered = combined.lower()
+
+        if result.success and "daemon version" in lowered:
+            return True, ""
+
+        if "unknown command" in lowered or "usage:" in lowered:
+            return (
+                False,
+                _(
+                    "This ADB version does not support mDNS discovery. "
+                    "Please update Android platform-tools (31 or newer)."
+                ),
+            )
+
+        return (
+            False,
+            _("ADB mDNS discovery is unavailable: {details}").format(
+                details=combined or _("unknown error")
+            ),
+        )
+
+    def list_mdns_services(
+        self,
+        cancellation_token: CancellationToken | None = None,
+    ) -> list[MdnsServiceEntry]:
+        """Query `adb mdns services` and return parsed service entries."""
+        result = self.adb_client.execute_command(
+            AdbCommand(command="mdns", arguments=["services"]),
+            cancellation_token=cancellation_token,
+        )
+        if not result.success:
+            return []
+        return self.parse_mdns_services(result.stdout or "")
+
+    def pair_with_qr(
+        self,
+        session: QrPairingSession,
+        *,
+        timeout_seconds: float = 120.0,
+        connect_timeout_seconds: float = 20.0,
+        poll_interval: float = 1.0,
+        cancellation_token: CancellationToken | None = None,
+        on_status: Callable[[str], None] | None = None,
+    ) -> OperationResult:
+        """Wait for a device to scan ``session`` QR code, pair over mDNS, and connect."""
+        if cancellation_token and cancellation_token.is_cancelled:
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_("QR code pairing was cancelled."), is_cancelled=True
+                ),
+            )
+
+        if not session.service_name.strip() or not session.password.strip():
+            return OperationResult(
+                success=False,
+                error=OperationError(message=_("Invalid QR pairing session.")),
+            )
+
+        logger.info("QR wireless pairing started: service=%s", session.service_name)
+        mdns_ok, mdns_error = self.check_mdns_available(cancellation_token=cancellation_token)
+        if cancellation_token and cancellation_token.is_cancelled:
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_("QR code pairing was cancelled."), is_cancelled=True
+                ),
+            )
+        if not mdns_ok:
+            logger.warning("QR pairing aborted because mDNS is unavailable: %s", mdns_error)
+            return OperationResult(
+                success=False,
+                error=OperationError(message=mdns_error),
+            )
+
+        initial_connected = {
+            d.serial for d in self.state.devices if d.state == DeviceState.CONNECTED
+        }
+
+        if on_status is not None:
+            on_status(_("Waiting for phone to scan the QR code..."))
+
+        target_svc = self._wait_for_pairing_service(
+            session.service_name,
+            timeout_seconds=timeout_seconds,
+            poll_interval=poll_interval,
+            cancellation_token=cancellation_token,
+        )
+        if cancellation_token and cancellation_token.is_cancelled:
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_("QR code pairing was cancelled."), is_cancelled=True
+                ),
+            )
+        if target_svc is None:
+            logger.warning("QR pairing timed out: service=%s", session.service_name)
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_(
+                        "Timed out waiting for the phone to scan the QR code. "
+                        "Make sure both devices are on the same Wi-Fi network."
+                    ),
+                    technical_details=_(
+                        "No _adb-tls-pairing mDNS service appeared before timeout."
+                    ),
+                    is_timeout=True,
+                ),
+            )
+
+        target = f"{target_svc.ip}:{target_svc.port}"
+        if on_status is not None:
+            on_status(_("Phone detected at {target}. Pairing...").format(target=target))
+
+        pair_result = self._execute_pair(
+            target_svc.ip,
+            target_svc.port,
+            session.password,
+            cancellation_token=cancellation_token,
+        )
+        if not pair_result.success:
+            return pair_result
+
+        if on_status is not None:
+            on_status(_("Paired with {target}. Waiting for connection...").format(target=target))
+
+        connected_serial = self._ensure_connected_after_pair(
+            target_svc.ip,
+            initial_connected=initial_connected,
+            timeout_seconds=connect_timeout_seconds,
+            poll_interval=poll_interval,
+            cancellation_token=cancellation_token,
+        )
+        if cancellation_token and cancellation_token.is_cancelled:
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_("QR code pairing was cancelled."), is_cancelled=True
+                ),
+            )
+
+        if connected_serial:
+            return OperationResult(
+                success=True,
+                data=_("Successfully paired and connected to {target}").format(
+                    target=connected_serial
+                ),
+            )
+
+        return OperationResult(
+            success=True,
+            data=_(
+                "Paired with {target}. If the device does not connect automatically, "
+                "ensure Wireless Debugging stays enabled or connect manually."
+            ).format(target=target),
+        )
+
+    def _wait_for_pairing_service(
+        self,
+        service_name: str,
+        *,
+        timeout_seconds: float,
+        poll_interval: float,
+        cancellation_token: CancellationToken | None,
+    ) -> MdnsServiceEntry | None:
+        """Poll `adb mdns services` until matching `_adb-tls-pairing` appears or timeout."""
+        deadline = time.monotonic() + max(timeout_seconds, 0.0)
+        while True:
+            if cancellation_token and cancellation_token.is_cancelled:
+                return None
+
+            services = self.list_mdns_services(cancellation_token=cancellation_token)
+            pairing = [s for s in services if s.service_type.startswith(_PAIR_SERVICE_PREFIX)]
+            exact = [s for s in pairing if s.instance_name == service_name]
+            if exact:
+                return exact[0]
+            if len(pairing) == 1:
+                # Some Android builds do not echo the QR service name in mDNS;
+                # the random 12-char password still authenticates the right device.
+                return pairing[0]
+
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None
+            if not _wait_cancellable(min(poll_interval, remaining), cancellation_token):
+                return None
+
+    def _ensure_connected_after_pair(
+        self,
+        pair_ip: str,
+        *,
+        initial_connected: set[str],
+        timeout_seconds: float,
+        poll_interval: float,
+        cancellation_token: CancellationToken | None,
+    ) -> str | None:
+        """Wait for ADB auto-connect or connect explicitly via `_adb-tls-connect`."""
+        deadline = time.monotonic() + max(timeout_seconds, 0.0)
+        while True:
+            if cancellation_token and cancellation_token.is_cancelled:
+                return None
+
+            devices = self.refresh_devices()
+            for dev in devices:
+                if dev.state != DeviceState.CONNECTED:
+                    continue
+                if dev.serial not in initial_connected and dev.is_wireless:
+                    return dev.serial
+                if dev.serial.startswith(f"{pair_ip}:"):
+                    return dev.serial
+
+            services = self.list_mdns_services(cancellation_token=cancellation_token)
+            for svc in services:
+                if svc.service_type.startswith(_CONNECT_SERVICE_PREFIX) and svc.ip == pair_ip:
+                    res = self.connect_wireless(svc.ip, svc.port)
+                    if res.success:
+                        return f"{svc.ip}:{svc.port}"
+
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None
+            if not _wait_cancellable(min(poll_interval, remaining), cancellation_token):
+                return None

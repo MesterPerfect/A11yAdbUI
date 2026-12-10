@@ -51,23 +51,28 @@ def sanitize_adb_args(args: Sequence[str]) -> list[str]:
 
 
 _PAIR_COMMAND_PATTERN = re.compile(
-    r"(\bpair\b['\"]?[\s,]+['\"]?[^\s'\",]+['\"]?[\s,]+['\"]?)(\d{6})\b",
+    r"(\bpair\b['\"]?[\s,]+['\"]?[^\s'\",]+['\"]?[\s,]+['\"]?)([A-Za-z0-9]+)\b",
+    flags=re.IGNORECASE,
+)
+_QR_PAYLOAD_PASSWORD_PATTERN = re.compile(
+    r"(WIFI:T:ADB;S:[^;]*;P:)([^;]*)(;;)",
     flags=re.IGNORECASE,
 )
 
 
 def sanitize_log_message(message: str) -> str:
     """Sanitize sensitive substrings from log messages."""
-    # Redact 6-digit numeric codes following 'pair <host:port>', both in plain
+    # Redact pairing codes/passwords following 'pair <host:port>', both in plain
     # command lines ("pair 10.0.0.2:37000 123456") and in list representations
     # ("'pair', '10.0.0.2:37000', '123456'").
     sanitized = _PAIR_COMMAND_PATTERN.sub(r"\1[REDACTED_PAIRING_CODE]", message)
     sanitized = re.sub(
-        r"(pairing[_ ]code[:=]\s*)(\d{6})",
+        r"(pairing[_ ]code[:=]\s*)([A-Za-z0-9]+)",
         r"\1[REDACTED_PAIRING_CODE]",
         sanitized,
         flags=re.IGNORECASE,
     )
+    sanitized = _QR_PAYLOAD_PASSWORD_PATTERN.sub(r"\1[REDACTED_PAIRING_CODE]\3", sanitized)
     return sanitized
 
 

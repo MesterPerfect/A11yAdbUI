@@ -35,6 +35,7 @@ from a11yadbui.presentation.accessibility import (
     announce,
     apply_accessible_descriptions,
 )
+from a11yadbui.presentation.dialogs.qr_pair_dialog import QrPairDialog
 from a11yadbui.presentation.helpers.background import (
     OP_DEVICE_REFRESH,
     OP_WIRELESS_CONNECT,
@@ -259,13 +260,18 @@ class DevicesTab(QWidget):
         pair_inputs_layout.addWidget(self.pair_code_edit)
         pair_layout.addLayout(pair_inputs_layout)
 
-        # Pairing action button
+        # Pairing action buttons
         pair_btn_layout = QHBoxLayout()
         self.pair_btn = QPushButton(_("&Pair Device"), self.pair_group)
         self.pair_btn.setAccessibleName(_("Pair Device"))
         self.pair_btn.clicked.connect(self._on_pair_clicked)
 
+        self.qr_pair_btn = QPushButton(_("Pair with &QR Code..."), self.pair_group)
+        self.qr_pair_btn.setAccessibleName(_("Pair with QR Code"))
+        self.qr_pair_btn.clicked.connect(self._on_qr_pair_clicked)
+
         pair_btn_layout.addWidget(self.pair_btn)
+        pair_btn_layout.addWidget(self.qr_pair_btn)
         pair_btn_layout.addStretch()
         pair_layout.addLayout(pair_btn_layout)
 
@@ -338,6 +344,9 @@ class DevicesTab(QWidget):
                 "Enter the 6-digit numeric pairing code displayed on device screen."
             ),
             self.pair_btn: _("Execute secure wireless pairing with the Android 11+ device."),
+            self.qr_pair_btn: _(
+                "Open a QR code dialog to pair with an Android 11+ device by scanning it."
+            ),
             self.pair_status_label: _("Status messages for Android 11+ wireless pairing."),
         }
         apply_accessible_descriptions(descriptions, enabled=enabled)
@@ -706,6 +715,28 @@ class DevicesTab(QWidget):
                 self._update_status(self.device_manager.get_current_device())
         else:
             self._show_pair_status(message, is_error=True)
+
+    def _on_qr_pair_clicked(self) -> None:
+        """Open the accessible QR code pairing dialog."""
+        if self.device_manager is None:
+            self._show_pair_status(_("Device manager unavailable."), is_error=True)
+            return
+
+        dialog = QrPairDialog(
+            device_manager=self.device_manager,
+            operation_manager=self.operation_manager,
+            enable_detailed_descriptions=self._enable_detailed_descriptions,
+            parent=self,
+        )
+        dialog.exec()
+        if dialog.result_message:
+            self._show_pair_status(
+                dialog.result_message,
+                is_error=not dialog.pairing_succeeded,
+            )
+            if dialog.pairing_succeeded:
+                self._update_table(self.device_manager.get_devices())
+                self._update_status(self.device_manager.get_current_device())
 
     def _show_pair_status(self, message: str, is_error: bool = False) -> None:
         text = _("Error: {message}").format(message=message) if is_error else message
