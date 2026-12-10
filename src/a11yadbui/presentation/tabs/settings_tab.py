@@ -287,6 +287,13 @@ class SettingsTab(QWidget):
         self.detailed_descriptions_check.setChecked(True)
         prefs_layout.addWidget(self.detailed_descriptions_check)
 
+        # Offer to install the companion app on connected devices
+        self.offer_bridge_check = QCheckBox(
+            _("Offer to install the companion app on connected devices"), prefs_group
+        )
+        self.offer_bridge_check.setChecked(True)
+        prefs_layout.addWidget(self.offer_bridge_check)
+
         # Logcat buffer size row
         logcat_layout = QHBoxLayout()
         self.logcat_buffer_label = QLabel(_("Buffer Si&ze (lines):"), prefs_group)
@@ -415,6 +422,9 @@ class SettingsTab(QWidget):
                 "When enabled, buttons and inputs provide extended guidance "
                 "descriptions for screen readers. Requires application restart."
             ),
+            self.offer_bridge_check: _(
+                "The companion app lets A11yAdbUI show real application names and icons."
+            ),
             self.logcat_buffer_spin: _("Maximum number of Logcat entries kept in memory."),
             self.logging_level_combo: _(
                 "Select diagnostic logging verbosity level. "
@@ -483,6 +493,7 @@ class SettingsTab(QWidget):
             settings.enable_detailed_accessible_descriptions
         )
         self.check_updates_startup_check.setChecked(settings.check_for_updates_on_startup)
+        self.offer_bridge_check.setChecked(settings.offer_bridge_install)
         self.logcat_buffer_spin.setValue(settings.logcat_buffer_size)
 
         # Logging level
@@ -668,6 +679,7 @@ class SettingsTab(QWidget):
             confirm_destructive_actions=confirm_destructive,
             enable_detailed_accessible_descriptions=detailed_descriptions,
             check_for_updates_on_startup=check_updates_startup,
+            offer_bridge_install=self.offer_bridge_check.isChecked(),
             logcat_buffer_capacity=buffer_size,
             logging_level=logging_level,
         )

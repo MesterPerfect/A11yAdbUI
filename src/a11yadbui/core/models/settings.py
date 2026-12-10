@@ -23,6 +23,7 @@ class AppSettings:
     enable_detailed_accessible_descriptions: bool = True
     logging_level: LoggingLevel = LoggingLevel.INFO
     check_for_updates_on_startup: bool = True
+    offer_bridge_install: bool = True
 
     def __init__(
         self,
@@ -38,6 +39,7 @@ class AppSettings:
         enable_detailed_accessible_descriptions: bool = True,
         logging_level: LoggingLevel | str = LoggingLevel.INFO,
         check_for_updates_on_startup: bool = True,
+        offer_bridge_install: bool = True,
         *,
         default_save_folder: str | None = None,
         logcat_buffer_size: int | None = None,
@@ -91,6 +93,7 @@ class AppSettings:
         )
         object.__setattr__(self, "logging_level", resolved_logging_level)
         object.__setattr__(self, "check_for_updates_on_startup", check_for_updates_on_startup)
+        object.__setattr__(self, "offer_bridge_install", offer_bridge_install)
 
     @property
     def default_save_folder(self) -> str:
@@ -133,6 +136,7 @@ class AppSettings:
             ),
             "logging_level": self.logging_level.value,
             "check_for_updates_on_startup": self.check_for_updates_on_startup,
+            "offer_bridge_install": self.offer_bridge_install,
         }
 
     @classmethod
@@ -213,6 +217,7 @@ class AppSettings:
             ),
             logging_level=logging_level,
             check_for_updates_on_startup=bool(data.get("check_for_updates_on_startup", True)),
+            offer_bridge_install=bool(data.get("offer_bridge_install", True)),
         )
 
     def get_effective_save_directory(self) -> Path:

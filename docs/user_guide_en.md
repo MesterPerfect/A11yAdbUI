@@ -23,6 +23,7 @@ The table of contents at the beginning helps you quickly navigate to any specifi
   - [Reboot Options](#reboot-options)
 - [Applications Tab (Apps)](#apps-tab)
   - [Browsing and Filtering Installed Apps](#browsing-apps)
+  - [Real Application Names and Icons (Companion App)](#companion-app)
   - [Installing APK Packages](#installing-apks)
   - [Extracting APK Packages to PC](#extracting-apks)
   - [App Lifecycle and Uninstallation](#managing-apps)
@@ -243,6 +244,18 @@ Manage installed applications and packages safely and efficiently.
   - **System Apps**: Pre-installed Android system packages.
   - **All Apps**: Complete package list.
 - Use the instant search box (`Ctrl+F`) to find any app by typing part of its name or identifier.
+
+### Real Application Names and Icons (Companion App) {#companion-app}
+
+ADB alone only knows package names such as `com.whatsapp`. To show real names and icons, A11yAdbUI uses a small companion app on the device, **A11yAdbUI Android Bridge**. It needs Android 10 or later.
+
+1. Connect your device by USB or Wi-Fi. If the companion app is missing or out of date, A11yAdbUI offers to install it.
+2. Choose **Install**. The app opens on your device when it is ready.
+3. If your device asks to allow notifications, accept the request. The notification shows that the companion app is running.
+
+A11yAdbUI then reloads the applications list. On later connections it starts the companion app by itself.
+
+Check **Don't ask again** to stop the message. To turn it back on, go to the Settings tab.
 
 ### Installing APK Packages {#installing-apks}
 

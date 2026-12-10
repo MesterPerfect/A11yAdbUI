@@ -50,6 +50,21 @@ jobs:
           pip install cx_Freeze packaging
           pip install -e .
 
+      # A test key changes on every build, so Android could never update the app.
+      - name: Check that the companion APK has its release signature
+        shell: bash
+        run: |
+          python - << 'EOF'
+          import hashlib, json, pathlib, sys
+          folder = pathlib.Path("resources/android-bridge")
+          info = json.loads((folder / "bridge.json").read_text(encoding="utf-8"))
+          digest = hashlib.sha256((folder / "a11yadbui-bridge.apk").read_bytes()).hexdigest()
+          if info["signing"] != "release":
+              sys.exit("The bundled companion APK is a test build. See resources/android-bridge/README.md.")
+          if info["sha256"] != digest:
+              sys.exit("The bundled companion APK does not match bridge.json.")
+          EOF
+
       - name: Build with cx_Freeze
         shell: bash
         run: |

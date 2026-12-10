@@ -1,9 +1,11 @@
 """Apps tab displaying installed Android applications with accessible actions."""
 
+import dataclasses
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import QObject, QPoint, Qt, Signal
+from PySide6.QtCore import QObject, QPoint, QSize, Qt, Signal
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
     QFileDialog,
@@ -44,7 +46,11 @@ from a11yadbui.presentation.accessibility import (
 )
 from a11yadbui.presentation.dialogs.app_details_dialog import AppDetailsDialog
 from a11yadbui.presentation.dialogs.confirmation_dialog import ConfirmationDialog
-from a11yadbui.presentation.helpers.background import OP_PACKAGE_DETAILS, run_in_background
+from a11yadbui.presentation.helpers.background import (
+    OP_APP_ICONS,
+    OP_PACKAGE_DETAILS,
+    run_in_background,
+)
 from a11yadbui.presentation.helpers.subscriptions import EventSubscriptions
 from a11yadbui.presentation.widgets.accessible_table import AccessibleTableWidget
 
@@ -59,6 +65,7 @@ class AppsSignalBridge(QObject):
     operation_cancelled = Signal(str)
     details_ready = Signal(object)
     details_failed = Signal(str)
+    icons_ready = Signal(object)
 
 
 class AppsTab(QWidget):
@@ -102,6 +109,13 @@ class AppsTab(QWidget):
         # Running install_apk operation, if any (the only cancellable Apps operation).
         self._install_op_id: str | None = None
 
+        # Icons received from the companion app, by icon ID.
+        self._icons: dict[str, QIcon] = {}
+        # Raised to stop icon loading that is no longer wanted.
+        self._icons_generation: int = 0
+        # Icons were needed while another loading task was still stopping.
+        self._icons_pending: bool = False
+
         self._signal_bridge = AppsSignalBridge()
         self._signal_bridge.device_changed.connect(self._update_device_state)
         self._signal_bridge.operation_started.connect(self._on_operation_started_ui)
@@ -110,6 +124,7 @@ class AppsTab(QWidget):
         self._signal_bridge.operation_cancelled.connect(self._on_operation_cancelled_ui)
         self._signal_bridge.details_ready.connect(self._show_details_dialog)
         self._signal_bridge.details_failed.connect(self._on_details_failed)
+        self._signal_bridge.icons_ready.connect(self._on_icons_ready)
 
         self._init_ui()
         self._subscribe_events()
@@ -159,6 +174,7 @@ class AppsTab(QWidget):
         # Applications Table
         self.table = AccessibleTableWidget(self)
         self.table.setColumnCount(4)
+        self.table.setIconSize(QSize(24, 24))
         self.table.setHorizontalHeaderLabels(
             [_("Application / Package"), _("Type"), _("Status"), _("Version")]
         )
@@ -231,6 +247,7 @@ class AppsTab(QWidget):
 
     def dispose(self) -> None:
         """Unsubscribe every EventBus handler registered by this view."""
+        self._icons_generation += 1
         self._subscriptions.unsubscribe_all()
 
     def apply_detailed_descriptions(self, enabled: bool) -> None:
@@ -368,6 +385,9 @@ class AppsTab(QWidget):
             self.refresh_packages()
 
     def _clear_packages(self) -> None:
+        self._icons.clear()
+        self._icons_generation += 1
+        self._icons_pending = False
         self.table.setRowCount(0)
         self._all_packages = []
         self._displayed_packages = []
@@ -427,7 +447,51 @@ class AppsTab(QWidget):
             if not self.operation_manager.has_active_operation():
                 self.refresh_packages(silent=self._pending_refresh_silent)
 
+    def _load_icons(self) -> None:
+        """Load the icons of the listed applications in the background."""
+        bridge = self.package_manager.bridge_manager if self.package_manager else None
+        serial = self._packages_serial
+        wanted = [p for p in self._all_packages if p.icon_id and p.icon_id not in self._icons]
+        if bridge is None or serial is None or not wanted:
+            return
+
+        self._icons_generation += 1
+        generation = self._icons_generation
+
+        def _task() -> None:
+            bridge.load_icons(
+                serial,
+                wanted,
+                on_icons=self._signal_bridge.icons_ready.emit,
+                is_stopped=lambda: self._icons_generation != generation,
+            )
+
+        self._icons_pending = not run_in_background(
+            self.operation_manager,
+            op_type=OP_APP_ICONS,
+            message=_("Loading application icons..."),
+            task=_task,
+        )
+
+    def _load_pending_icons(self) -> None:
+        if self._icons_pending:
+            self._icons_pending = False
+            self._load_icons()
+
+    def _on_icons_ready(self, icons: dict[str, bytes]) -> None:
+        for icon_id, data in icons.items():
+            pixmap = QPixmap()
+            # A broken image gives an empty icon, so it is not requested again.
+            pixmap.loadFromData(data)
+            self._icons[icon_id] = QIcon(pixmap)
+        for row, pkg in enumerate(self._displayed_packages):
+            if pkg.icon_id in icons:
+                item = self.table.item(row, 0)
+                if item is not None:
+                    item.setIcon(self._icons[pkg.icon_id])
+
     def _on_operation_completed_ui(self, op_id: str, result: Any) -> None:
+        self._load_pending_icons()
         if op_id not in self._active_op_ids:
             self._run_pending_refresh()
             return
@@ -451,6 +515,7 @@ class AppsTab(QWidget):
             self._all_packages = result
             self._packages_serial = list_serial or active_serial
             self._apply_filter()
+            self._load_icons()
         elif isinstance(result, OperationResult):
             if not result.success:
                 err_msg = result.error_message or _("Unknown error")
@@ -477,6 +542,7 @@ class AppsTab(QWidget):
         self._run_pending_refresh()
 
     def _on_operation_failed_ui(self, op_id: str, error: str) -> None:
+        self._load_pending_icons()
         if op_id not in self._active_op_ids:
             self._run_pending_refresh()
             return
@@ -528,6 +594,9 @@ class AppsTab(QWidget):
 
         for row, pkg in enumerate(packages):
             item_name = QTableWidgetItem(pkg.display_name)
+            item_name.setToolTip(pkg.package_name)
+            if pkg.icon_id in self._icons:
+                item_name.setIcon(self._icons[pkg.icon_id])
             item_type = QTableWidgetItem(pkg.app_type_label)
             item_status = QTableWidgetItem(pkg.state_label)
             item_version = QTableWidgetItem(pkg.version_name or "—")
@@ -776,6 +845,7 @@ class AppsTab(QWidget):
             except Exception as e:
                 self._signal_bridge.details_failed.emit(str(e))
                 raise
+            details = dataclasses.replace(details, label=pkg.label)
             self._signal_bridge.details_ready.emit(details)
             return details
 

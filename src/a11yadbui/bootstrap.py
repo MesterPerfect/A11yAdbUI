@@ -12,6 +12,7 @@ from typing import Sequence
 
 from PySide6.QtWidgets import QApplication
 
+from a11yadbui.application.managers.bridge_manager import BridgeManager
 from a11yadbui.application.managers.command_manager import CommandManager
 from a11yadbui.application.managers.device_manager import DeviceManager
 from a11yadbui.application.managers.logcat_manager import LogcatManager
@@ -32,6 +33,11 @@ from a11yadbui.core.state.application_state import ApplicationState
 from a11yadbui.infrastructure.adb.adb_client import StandardAdbClient
 from a11yadbui.infrastructure.adb.adb_resolver import DefaultAdbResolver
 from a11yadbui.infrastructure.adb.subprocess_transport import SubprocessAdbTransport
+from a11yadbui.infrastructure.bridge import (
+    DiskIconCache,
+    SocketBridgeConnector,
+    find_bundled_bridge,
+)
 from a11yadbui.infrastructure.logging.logger_config import (
     get_default_log_file,
     set_logging_level,
@@ -165,11 +171,11 @@ def create_app(
     # 2. Initialize Infrastructure
     if process_runner is None:
         process_runner = SubprocessProcessRunner()
+    bundled_dirs = [Path(sys.executable).parent]
+    repo_root = Path(__file__).resolve().parent.parent.parent
+    if repo_root not in bundled_dirs and repo_root.is_dir():
+        bundled_dirs.append(repo_root)
     if adb_resolver is None:
-        bundled_dirs = [Path(sys.executable).parent]
-        repo_root = Path(__file__).resolve().parent.parent.parent
-        if repo_root not in bundled_dirs and repo_root.is_dir():
-            bundled_dirs.append(repo_root)
         adb_resolver = DefaultAdbResolver(bundled_search_dirs=bundled_dirs)
 
     if adb_client is None:
@@ -208,11 +214,20 @@ def create_app(
         event_bus=event_bus,
         state=state,
     )
+    icon_cache = DiskIconCache(get_default_settings_path().parent / "icon_cache")
+    icon_cache.prune()
+    bridge_manager = BridgeManager(
+        adb_client=adb_client,
+        connector=SocketBridgeConnector(),
+        icon_cache=icon_cache,
+        bundled=find_bundled_bridge(bundled_dirs),
+    )
     package_manager = PackageManager(
         adb_client=adb_client,
         operation_manager=operation_manager,
         event_bus=event_bus,
         state=state,
+        bridge_manager=bridge_manager,
     )
     screen_manager = ScreenManager(
         adb_client=adb_client,

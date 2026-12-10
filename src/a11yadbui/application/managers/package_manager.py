@@ -1,13 +1,17 @@
 """PackageManager application manager coordinating package operations."""
 
+import dataclasses
 import logging
+from collections.abc import Callable
 from pathlib import Path
 
+from a11yadbui.application.managers.bridge_manager import BridgeManager
 from a11yadbui.application.managers.operation_manager import OperationManager
 from a11yadbui.core.commands.adb_command import AdbCommand
 from a11yadbui.core.errors.adb_error import explain_adb_install_error
 from a11yadbui.core.events.event_bus import EventBus
 from a11yadbui.core.interfaces.adb import AdbClient
+from a11yadbui.core.models.bridge import BRIDGE_PACKAGE
 from a11yadbui.core.models.package_info import PackageInfo
 from a11yadbui.core.operations.cancellation import CancellationToken
 from a11yadbui.core.operations.operation_result import OperationError, OperationResult
@@ -26,6 +30,8 @@ SYSTEM_PATH_PREFIXES = (
     "/oem",
 )
 
+BRIDGE_FIRST_START_TIMEOUT = 30.0
+
 
 class PackageManager:
     """Coordinates Android package querying, installation, and lifecycle management."""
@@ -36,8 +42,10 @@ class PackageManager:
         operation_manager: OperationManager,
         event_bus: EventBus,
         state: ApplicationState,
+        bridge_manager: BridgeManager | None = None,
     ) -> None:
         self.adb_client = adb_client
+        self.bridge_manager = bridge_manager
         self.operation_manager = operation_manager
         self.event_bus = event_bus
         self.state = state
@@ -120,11 +128,66 @@ class PackageManager:
                 )
             )
 
-        packages.sort(key=lambda p: p.package_name.lower())
+        packages = self._add_bridge_metadata(serial, packages)
+        packages.sort(key=lambda p: (p.display_name.casefold(), p.package_name))
         logger.info(
             "Found %d packages on device %s (filter: %s)", len(packages), serial, filter_type
         )
         return packages
+
+    def _add_bridge_metadata(self, serial: str, packages: list[PackageInfo]) -> list[PackageInfo]:
+        """Add real names, versions and icon IDs if the device has the companion app."""
+        if self.bridge_manager is None or not any(
+            p.package_name == BRIDGE_PACKAGE and p.is_enabled for p in packages
+        ):
+            return packages
+        apps = {app.package_name: app for app in self.bridge_manager.get_apps(serial)}
+        return [
+            dataclasses.replace(
+                package,
+                label=app.label,
+                version_name=app.version_name,
+                version_code=app.version_code,
+                icon_id=app.icon_id,
+            )
+            if (app := apps.get(package.package_name)) is not None
+            else package
+            for package in packages
+        ]
+
+    def install_bridge(self, serial: str, report: Callable[[str], None]) -> OperationResult:
+        """Install the bundled companion app, open it, and wait until it answers."""
+        bridge = self.bridge_manager
+        if bridge is None or bridge.bundled is None:
+            return OperationResult(
+                success=False,
+                error=OperationError(message=_("This copy of A11yAdbUI has no companion app.")),
+            )
+        result = self.install_apk(serial, bridge.bundled.apk_path)
+        if not result.success:
+            return result
+
+        bridge.open_app(serial)
+        report(
+            _(
+                "The companion app is installed. "
+                "If your device asks to allow notifications, accept the request."
+            )
+        )
+        if bridge.wait_until_ready(serial, BRIDGE_FIRST_START_TIMEOUT):
+            return OperationResult(
+                success=True,
+                data=_("Connected to the companion app. Loading app names and icons."),
+            )
+        return OperationResult(
+            success=False,
+            error=OperationError(
+                message=_(
+                    "The companion app was installed but is not answering. Unlock the device, "
+                    "open A11yAdbUI Android Bridge, then refresh the applications list."
+                )
+            ),
+        )
 
     def get_package_details(self, serial: str, package_name: str) -> PackageInfo:
         """Fetch detailed metadata for a specific package via dumpsys."""

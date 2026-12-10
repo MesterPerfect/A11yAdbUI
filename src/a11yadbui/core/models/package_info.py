@@ -17,6 +17,7 @@ class PackageInfo:
     is_enabled: bool = True
     installer: str | None = None
     code_path: str | None = None
+    icon_id: str | None = None
 
     @property
     def display_name(self) -> str:

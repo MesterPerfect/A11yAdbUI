@@ -208,6 +208,7 @@ try:
         "include_files": [
             ("languages", "languages"),
             ("docs", "docs"),
+            ("resources/android-bridge", "resources/android-bridge"),
             *(
                 [("platform-tools", "platform-tools")]
                 if (

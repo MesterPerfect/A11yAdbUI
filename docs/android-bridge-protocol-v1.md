@@ -2,8 +2,7 @@
 
 - **Document Version**: 1.0.0
 - **Protocol Version**: 1
-- **Status**: Proposed specification — **not implemented yet**. No companion APK or
-  bridge client exists in the codebase; this document describes planned future work.
+- **Status**: Proposed / Approved Specification
 - **Target Implementation**: A11yAdbUI Companion Bridge (Desktop Python Client + Android Service)
 
 ---
@@ -192,10 +191,10 @@ JSON is used for all control, query, and metadata interactions. All JSON strings
 | Key | Type | Requirement | Description |
 |---|---|---|---|
 | `version` | `integer` | Required | Must be `1` for Protocol v1. |
-| `request_id` | `string` | Required | Unique correlation UUID string (UUIDv4 recommended). |
+| `request_id` | `string` | Required | Unique correlation string (UUIDv4 recommended): 1 to 255 printable ASCII characters. |
 | `type` | `string` | Required | Fixed value `"request"`. |
 | `action` | `string` | Required | Action identifier (e.g. `"ping"`, `"get_apps"`, `"get_icon"`). |
-| `payload` | `object` | Required | Action-specific parameters (may be `{}`). |
+| `payload` | `object` | Optional | Action-specific parameters. Omitting it is the same as `{}`; any other type is rejected. |
 
 ### 7.2 Response Structure (Success)
 
@@ -276,6 +275,8 @@ JSON is used for all control, query, and metadata interactions. All JSON strings
 2. **Asynchronous In-Flight Requests**: The client may dispatch multiple requests before waiting for previous responses.
 3. **Out-of-Order Delivery**: The bridge may process requests concurrently (e.g. streaming small metadata queries while an icon is being rasterized) and send responses out of order.
 4. **Correlation**: The client matches incoming responses to pending request callbacks using `request_id`.
+5. **Uncorrelated Errors**: If the bridge cannot read the request's ID (malformed JSON, or a missing or non-string `request_id`), the error response carries `"request_id": "unknown"`.
+6. **Limits**: The bridge processes up to 32 requests per connection at once and stops reading until one finishes. It accepts up to 16 connections. A request that takes longer than 30 seconds fails with `TIMEOUT`.
 
 ---
 
@@ -311,12 +312,13 @@ Discovers bridge metadata, supported actions, image formats, and limits.
     "protocol_version": 1,
     "supported_protocol_versions": [1],
     "bridge_version": "1.0.0",
-    "bridge_package": "org.tecwindow.a11yadbui.bridge",
+    "bridge_package": "net.tecwindow.a11yadbui.bridge",
     "android_api_level": 34,
     "device_locale": "ar-EG",
     "capabilities": [
       "apps",
       "app_details",
+      "permissions",
       "icons",
       "icon_caching"
     ],
@@ -334,17 +336,20 @@ Discovers bridge metadata, supported actions, image formats, and limits.
 Retrieves installed applications with localized labels, package names, version metadata, and icon hashes.
 
 #### Scope & Determinism:
-- **Default Scope**: All installed applications having launchable intents (`android.intent.action.MAIN` + `android.intent.category.LAUNCHER`), plus configured filters.
-- **Ordering**: Deterministically sorted alphabetically by `label` in the device's active locale (falling back to `package_name`).
+- **Default Scope**: All installed applications, user and system. Use the parameters below to narrow the list.
+- **Ordering**: Sorted by `label` using the collation rules of the device's active locale (equal labels are ordered by `package_name`).
 - **Duplicates**: Deduplicated by unique `package_name`.
 - **Pagination**: **Not required in v1**. A full device package inventory of ~500 applications generates ~70 KB of JSON, which is less than 1% of the 10 MiB frame limit.
 
 #### Request Parameters:
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `include_system` | `boolean` | `false` | If `true`, includes non-launchable system applications. |
+| `include_system` | `boolean` | `true` | If `false`, excludes system applications. |
+| `system_only` | `boolean` | `false` | If `true`, returns system applications only. Contradicting `include_system=false` is rejected with `INVALID_ARGUMENT`. |
 | `include_disabled` | `boolean` | `true` | If `true`, includes disabled packages. |
-| `launchable_only` | `boolean` | `true` | If `true`, restricts to applications with launcher activities. |
+| `launchable_only` | `boolean` | `false` | If `true`, restricts to applications with launcher activities. |
+| `sort_by` | `string` | `"label"` | `"label"` or `"package_name"`. |
+| `sort_order` | `string` | `"asc"` | `"asc"` or `"desc"`. |
 
 #### Request Payload Example:
 ```json
@@ -367,7 +372,7 @@ Retrieves installed applications with localized labels, package names, version m
       "version_code": 2405100,
       "is_system_app": false,
       "is_enabled": true,
-      "icon_id": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+      "icon_id": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
     },
     {
       "package_name": "org.mozilla.firefox",
@@ -376,7 +381,7 @@ Retrieves installed applications with localized labels, package names, version m
       "version_code": 2016001230,
       "is_system_app": false,
       "is_enabled": true,
-      "icon_id": "sha256:e3b0c44298fc1c149afbf4c8996fb924"
+      "icon_id": "sha256:cb2765342a3e1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d012"
     }
   ]
 }
@@ -409,22 +414,85 @@ Retrieves detailed metadata for a single specific package.
   "target_sdk_version": 34,
   "first_install_time_ms": 1704067200000,
   "last_update_time_ms": 1709251200000,
-  "icon_id": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+  "icon_id": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
 }
 ```
 
 ---
 
-### 10.5 `get_icon`
+### 10.5 `get_permissions`
+Retrieves requested and declared permissions, grant status, and protection level classification for an application.
+
+#### Request Payload:
+| Field | Type | Requirement | Description |
+|---|---|---|---|
+| `package_name` | `string` | *Required* | Package identifier to inspect. |
+
+#### Request Payload Example:
+```json
+{
+  "package_name": "com.whatsapp"
+}
+```
+
+#### Response Payload Example:
+```json
+{
+  "package_name": "com.whatsapp",
+  "total_requested": 4,
+  "total_granted": 3,
+  "total_denied": 1,
+  "requested_permissions": [
+    {
+      "permission": "android.permission.CAMERA",
+      "granted": true,
+      "protection_level": "dangerous",
+      "flags": 2
+    },
+    {
+      "permission": "android.permission.RECORD_AUDIO",
+      "granted": true,
+      "protection_level": "dangerous",
+      "flags": 2
+    },
+    {
+      "permission": "android.permission.ACCESS_FINE_LOCATION",
+      "granted": false,
+      "protection_level": "dangerous",
+      "flags": 0
+    },
+    {
+      "permission": "android.permission.INTERNET",
+      "granted": true,
+      "protection_level": "normal",
+      "flags": 2
+    }
+  ],
+  "declared_permissions": [
+    {
+      "permission": "com.whatsapp.permission.BROADCAST",
+      "protection_level": "signature"
+    }
+  ]
+}
+```
+
+#### Error Handling:
+- `INVALID_ARGUMENT`: `package_name` is missing, empty or not a string.
+- `APP_NOT_FOUND`: Specified package is not installed on the device.
+
+---
+
+### 10.6 `get_icon`
 Requests the visual application icon.
 
 #### Request Payload:
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `package_name` | `string` | *Required* | Package identifier. |
-| `requested_size` | `integer` | `96` | Desired width/height in pixels (e.g. 48, 96, 128, 192, 256). |
+| `requested_size` | `integer` | `96` | Desired width/height in pixels: a whole number from 16 to 512. |
 | `preferred_format` | `string` | `"webp"` | Preferred format: `"webp"` (default, efficient) or `"png"`. |
-| `if_none_match` | `string` | `null` | Optional cached `icon_id`. If matched on device, returns `NOT_MODIFIED`. |
+| `if_none_match` | `string` | `null` | Optional cached `icon_id`. If matched on device, returns `NOT_MODIFIED`. `icon_id` does not depend on size or format, so send it only if the cached file has the same `requested_size` and `preferred_format` as this request. |
 
 #### Request Payload Example:
 ```json
@@ -432,7 +500,7 @@ Requests the visual application icon.
   "package_name": "com.whatsapp",
   "requested_size": 96,
   "preferred_format": "webp",
-  "if_none_match": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+  "if_none_match": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
 }
 ```
 
@@ -448,7 +516,7 @@ Requests the visual application icon.
      "success": true,
      "payload": {
        "not_modified": true,
-       "icon_id": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+       "icon_id": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
      }
    }
    ```
@@ -518,7 +586,6 @@ All error responses use standardized, uppercase string error codes:
 | `INVALID_ARGUMENT` | Payload parameters failed validation (e.g. invalid size).| Check parameter types and ranges. |
 | `APP_NOT_FOUND` | Specified `package_name` is not installed on device. | Refresh application list. |
 | `ICON_NOT_FOUND` | Application exists but icon extraction failed. | Display fallback placeholder icon. |
-| `NOT_SUPPORTED` | Operation not supported on this Android API level. | Fall back to standard ADB mechanisms. |
 | `FRAME_TOO_LARGE` | Requested payload would exceed 10 MiB limit. | Reduce query scope or batch request. |
 | `TIMEOUT` | Operation on Android timed out. | Retry with longer timeout. |
 | `INTERNAL_ERROR` | Unhandled exception in Android bridge service. | Inspect Android Logcat for stack trace. |
@@ -551,9 +618,9 @@ The `error.code` is strictly language-independent. The `error.message` may conta
 2. **Idle State & Keepalive**:
    - The connection remains open as long as the device is connected.
    - If idle for > 30 seconds, client may send a lightweight `ping` request.
-3. **Inactivity Shutdown on Android**:
-   - The companion Android bridge service can release background wake locks and idle resources after 60 seconds of complete inactivity if no clients are connected.
-   - Starting a new forward connection immediately wakes the service through standard Android local socket binding.
+3. **Service Lifetime on Android**:
+   - The bridge runs as a foreground service with a visible notification, and stays up until the user stops it, the process is killed or the device restarts. It does not shut down when idle.
+   - A new forward connection does **not** start the service. If the connection fails, run `adb shell am start -n net.tecwindow.a11yadbui.bridge/.MainActivity` and retry.
 4. **Reconnection & Device Disconnect**:
    - When the device disconnects (`DeviceDisconnectedEvent` in A11yAdbUI), the TCP socket is closed immediately and forwarded ports are removed via `adb forward --remove`.
    - On reconnection, the connection is re-established transparently in the background.
@@ -565,7 +632,7 @@ The `error.code` is strictly language-independent. The `error.message` may conta
 1. **Trust Perimeter**:
    - Communication occurs strictly between the host PC and the Android device over an authenticated ADB session (USB debugging authorization prompt accepted by the user on the device).
 2. **Local Abstract Socket Security**:
-   - `localabstract:a11yadbui_bridge` is accessible only to processes running as UID `shell` (ADB daemon) or the companion app UID.
+   - Android does not restrict who may connect to an abstract socket, so the bridge checks the peer's UID itself. It closes any connection that is not from `shell` or `root` (the ADB daemon) or from the companion app.
    - No external device on the local network can open the abstract socket.
 3. **Localhost PC Port Binding**:
    - The desktop client binds port forwarding explicitly to `127.0.0.1` (never `0.0.0.0`).
@@ -587,7 +654,7 @@ To avoid redundant icon generation and USB transmission:
      `%APPDATA%\tecwindow\a11yAdbUI\cache\icons\<sanitized_device_serial>\<package_name>_<size>.<format>`
 3. **Validation Flow**:
    - When `get_apps` returns application items, each item includes `icon_id`.
-   - A11yAdbUI checks if the local cache file exists and matches `icon_id`.
+   - A11yAdbUI checks if a local cache file exists for that size and format, and matches `icon_id`.
    - If the file exists, the icon is loaded from disk immediately without issuing a `get_icon` network request.
    - If missing or outdated, A11yAdbUI issues `get_icon` with `if_none_match: "<old_icon_id>"`.
 
@@ -601,7 +668,7 @@ To avoid redundant icon generation and USB transmission:
 2. **High-DPI Icon Rendering**:
    - Low-vision users benefit from high-resolution icons (requesting `128px` or `192px` icons) scaled smoothly on 4K / high-DPI displays.
 3. **Zero Android Screen Interaction Required**:
-   - The companion Android bridge operates entirely as a background headless service. Screen-reader users on the desktop do not need to navigate the Android screen to start or configure the bridge.
+   - The companion Android bridge operates entirely as a background headless service. Screen-reader users on the desktop do not need to navigate the Android screen: the desktop client starts the bridge with `adb shell am start`.
 
 ---
 
@@ -722,14 +789,15 @@ Implementation agents must supply automated tests covering:
     "protocol_version": 1,
     "supported_protocol_versions": [1],
     "bridge_version": "1.0.0",
-    "bridge_package": "org.tecwindow.a11yadbui.bridge",
+    "bridge_package": "net.tecwindow.a11yadbui.bridge",
     "android_api_level": 34,
     "device_locale": "ar-EG",
     "capabilities": [
       "apps",
       "app_details",
       "icons",
-      "icon_caching"
+      "icon_caching",
+      "permissions"
     ],
     "icon_formats": [
       "webp",
@@ -777,7 +845,7 @@ Implementation agents must supply automated tests covering:
         "version_code": 2405100,
         "is_system_app": false,
         "is_enabled": true,
-        "icon_id": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+        "icon_id": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
       },
       {
         "package_name": "org.mozilla.firefox",
@@ -786,7 +854,7 @@ Implementation agents must supply automated tests covering:
         "version_code": 2016001230,
         "is_system_app": false,
         "is_enabled": true,
-        "icon_id": "sha256:e3b0c44298fc1c149afbf4c8996fb924"
+        "icon_id": "sha256:cb2765342a3e1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d012"
       }
     ]
   }
@@ -831,7 +899,7 @@ Implementation agents must supply automated tests covering:
     "target_sdk_version": 34,
     "first_install_time_ms": 1704067200000,
     "last_update_time_ms": 1709251200000,
-    "icon_id": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+    "icon_id": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
   }
 }
 ```
@@ -851,7 +919,7 @@ Implementation agents must supply automated tests covering:
     "package_name": "com.whatsapp",
     "requested_size": 96,
     "preferred_format": "webp",
-    "if_none_match": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+    "if_none_match": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
   }
 }
 ```
@@ -866,7 +934,7 @@ Implementation agents must supply automated tests covering:
   "success": true,
   "payload": {
     "not_modified": true,
-    "icon_id": "sha256:d41d8cd98f00b204e9800998ecf8427e"
+    "icon_id": "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
   }
 }
 ```
@@ -886,9 +954,9 @@ When the icon is transferred, the bridge sends a frame with `FrameType = 0x02`:
 [10 bytes mime]  = "image/webp"
 [2 bytes width]  = 0x0060 (96)
 [2 bytes height] = 0x0060 (96)
-[1 byte hash_len]= 0x27 (39 bytes)
-[39 bytes hash]  = "sha256:d41d8cd98f00b204e9800998ecf8427e"
-[Raw WebP bytes] = <RIFF....WEBPVP8 ...> (6,132 bytes)
+[1 byte hash_len]= 0x47 (71 bytes)
+[71 bytes hash]  = "sha256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069"
+[Raw WebP bytes] = <RIFF....WEBPVP8 ...> (6,099 bytes)
 ```
 
 ---

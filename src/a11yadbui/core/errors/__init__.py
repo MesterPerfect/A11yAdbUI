@@ -3,6 +3,8 @@
 from a11yadbui.core.errors.adb_error import (
     A11yAdbError,
     AdbExecutionError,
+    BridgeError,
+    BridgeResponseError,
     InvalidOperationStateError,
     OperationAlreadyRunningError,
     PackageError,
@@ -14,6 +16,8 @@ from a11yadbui.core.errors.adb_error import (
 __all__ = [
     "A11yAdbError",
     "AdbExecutionError",
+    "BridgeError",
+    "BridgeResponseError",
     "InvalidOperationStateError",
     "OperationAlreadyRunningError",
     "PackageError",

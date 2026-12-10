@@ -36,6 +36,7 @@ from a11yadbui.localization import _
 from a11yadbui.presentation.accessibility import announce, apply_accessible_descriptions
 from a11yadbui.presentation.dialogs.update_dialog import UpdateDialog
 from a11yadbui.presentation.helpers.background import QUIET_OPERATION_TYPES
+from a11yadbui.presentation.helpers.bridge_setup import OP_INSTALL_BRIDGE, BridgeSetup
 from a11yadbui.presentation.helpers.doc_viewer import open_documentation
 from a11yadbui.presentation.helpers.labels import device_state_label
 from a11yadbui.presentation.helpers.layout_direction import apply_layout_direction
@@ -239,6 +240,24 @@ class MainWindow(QMainWindow):
         self.apply_detailed_descriptions(self._enable_detailed_descriptions)
         self._subscribe_events()
 
+        self.bridge_setup: BridgeSetup | None = None
+        if (
+            self.package_manager is not None
+            and self.device_manager is not None
+            and self.operation_manager is not None
+            and self.settings_manager is not None
+            and self.event_bus is not None
+        ):
+            self.bridge_setup = BridgeSetup(
+                window=self,
+                package_manager=self.package_manager,
+                device_manager=self.device_manager,
+                operation_manager=self.operation_manager,
+                settings_manager=self.settings_manager,
+                event_bus=self.event_bus,
+            )
+            self.bridge_setup.installed.connect(lambda: self.apps_tab.refresh_packages(silent=True))
+
     def apply_detailed_descriptions(self, enabled: bool) -> None:
         """Apply or clear detailed accessible descriptions for MainWindow and tabs."""
         self._enable_detailed_descriptions = enabled
@@ -316,11 +335,16 @@ class MainWindow(QMainWindow):
         operation = self.operation_manager.get_operation(op_id)
         return operation is not None and operation.type in QUIET_OPERATION_TYPES
 
+    def _is_bridge_install(self, op_id: str) -> bool:
+        """No tab shows the companion app installation, so the status bar announces it."""
+        operation = self.operation_manager.get_operation(op_id) if self.operation_manager else None
+        return operation is not None and operation.type == OP_INSTALL_BRIDGE
+
     def _report_outcome(self, op_id: str, message: str) -> None:
         """Show an operation outcome; announce it if the user left the originating tab."""
         origin = self._operation_origin_tabs.pop(op_id, None)
         moved_away = origin is not None and origin is not self.tabs.currentWidget()
-        announce(self.status_bar, message, alert=moved_away)
+        announce(self.status_bar, message, alert=moved_away or self._is_bridge_install(op_id))
 
     def _on_operation_started(self, op_id: str, op_type: str, message: str) -> None:
         if op_type in QUIET_OPERATION_TYPES:
@@ -346,7 +370,7 @@ class MainWindow(QMainWindow):
             )
             self.status_bar.showMessage(msg)
         elif message:
-            self.status_bar.showMessage(message)
+            announce(self.status_bar, message, alert=self._is_bridge_install(op_id))
 
     def _on_operation_completed(self, op_id: str, result: object = None) -> None:
         if self._is_quiet_operation(op_id):
@@ -371,6 +395,8 @@ class MainWindow(QMainWindow):
         if isinstance(value, AppSettings):
             self.apply_detailed_descriptions(value.enable_detailed_accessible_descriptions)
             apply_theme(value.theme)
+            # The companion app dialog can change this setting too.
+            self.settings_tab.offer_bridge_check.setChecked(value.offer_bridge_install)
 
     def _get_current_language(self) -> str:
         """Resolve current application language code."""
@@ -433,6 +459,8 @@ class MainWindow(QMainWindow):
     def dispose(self) -> None:
         """Unsubscribe the window's and every tab's EventBus handlers."""
         self._startup_update_timer.stop()
+        if self.bridge_setup is not None:
+            self.bridge_setup.dispose()
         if self._update_checker is not None and self._update_checker.isRunning():
             self._update_checker.wait(1000)
         for tab in (

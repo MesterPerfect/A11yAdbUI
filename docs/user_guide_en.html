@@ -192,6 +192,7 @@
 <li><a href="#reboot-options">Reboot Options</a></li>
 <li><a href="#apps-tab">Applications Tab (Apps)</a></li>
 <li><a href="#browsing-apps">Browsing and Filtering Installed Apps</a></li>
+<li><a href="#companion-app">Real Application Names and Icons (Companion App)</a></li>
 <li><a href="#installing-apks">Installing APK Packages</a></li>
 <li><a href="#extracting-apks">Extracting APK Packages to PC</a></li>
 <li><a href="#managing-apps">App Lifecycle and Uninstallation</a></li>
@@ -484,6 +485,15 @@ tbody>
 <li><strong>All Apps</strong>: Complete package list.</li>
 <li>Use the instant search box (<code>Ctrl+F</code>) to find any app by typing part of its name or identifier.</li>
 </ul>
+<h3 id="companion-app">Real Application Names and Icons (Companion App)</h3>
+<p>ADB alone only knows package names such as <code>com.whatsapp</code>. To show real names and icons, A11yAdbUI uses a small companion app on the device, <strong>A11yAdbUI Android Bridge</strong>. It needs Android 10 or later.</p>
+<ol>
+<li>Connect your device by USB or Wi-Fi. If the companion app is missing or out of date, A11yAdbUI offers to install it.</li>
+<li>Choose <strong>Install</strong>. The app opens on your device when it is ready.</li>
+<li>If your device asks to allow notifications, accept the request. The notification shows that the companion app is running.</li>
+</ol>
+<p>A11yAdbUI then reloads the applications list. On later connections it starts the companion app by itself.</p>
+<p>Check <strong>Don't ask again</strong> to stop the message. To turn it back on, go to the Settings tab.</p>
 <h3 id="installing-apks">Installing APK Packages</h3>
 <ol>
 <li>Click <strong>Install APK</strong> or press <code>Ctrl+I</code>.</li>

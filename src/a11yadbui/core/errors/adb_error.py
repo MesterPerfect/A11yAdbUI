@@ -43,6 +43,14 @@ class PackageNotFoundError(PackageError):
     """Raised when a specified package is not installed on the device."""
 
 
+class BridgeError(A11yAdbError):
+    """Raised when the Android Bridge companion app cannot be reached or misbehaves."""
+
+
+class BridgeResponseError(BridgeError):
+    """Raised when the companion app refuses one request; the connection stays usable."""
+
+
 def explain_adb_install_error(raw_output: str) -> str:
     """Parse raw ADB install error output and provide beginner-friendly explanation."""
     upper = raw_output.upper()
