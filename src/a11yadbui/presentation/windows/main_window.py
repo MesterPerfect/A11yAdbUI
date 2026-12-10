@@ -257,6 +257,7 @@ class MainWindow(QMainWindow):
                 event_bus=self.event_bus,
             )
             self.bridge_setup.installed.connect(lambda: self.apps_tab.refresh_packages(silent=True))
+            self.devices_tab.set_install_bridge_callback(self.bridge_setup.install_manually)
 
     def apply_detailed_descriptions(self, enabled: bool) -> None:
         """Apply or clear detailed accessible descriptions for MainWindow and tabs."""
@@ -344,7 +345,8 @@ class MainWindow(QMainWindow):
         """Show an operation outcome; announce it if the user left the originating tab."""
         origin = self._operation_origin_tabs.pop(op_id, None)
         moved_away = origin is not None and origin is not self.tabs.currentWidget()
-        announce(self.status_bar, message, alert=moved_away or self._is_bridge_install(op_id))
+        is_bridge = self._is_bridge_install(op_id)
+        announce(self.status_bar, message, alert=moved_away or is_bridge, assertive=is_bridge)
 
     def _on_operation_started(self, op_id: str, op_type: str, message: str) -> None:
         if op_type in QUIET_OPERATION_TYPES:

@@ -87,6 +87,21 @@ class BridgeSetup(QObject):
         self._disposed = True
         self._subscriptions.unsubscribe_all()
 
+    def install_manually(self) -> None:
+        """Install or reinstall the companion app on the active device on user request."""
+        if self._disposed:
+            return
+        bridge = self._package_manager.bridge_manager
+        if bridge is None or bridge.bundled is None:
+            self._show_failure(_("This copy of A11yAdbUI has no companion app."), None)
+            return
+        device = self._device_manager.get_current_device()
+        if device is None or device.state != DeviceState.CONNECTED:
+            return
+        if self._install_op_id is not None:
+            return
+        self._install(device.serial)
+
     def _retry(self, action: Callable[[], None]) -> None:
         """Run ``action`` again shortly."""
         timer = QTimer(self)

@@ -1,5 +1,7 @@
 """Devices tab displaying connected devices and managing USB, TCP/IP, and pairing connections."""
 
+from collections.abc import Callable
+
 from PySide6.QtCore import QLocale, QObject, Qt, Signal
 from PySide6.QtWidgets import (
     QGroupBox,
@@ -68,12 +70,14 @@ class DevicesTab(QWidget):
         enable_detailed_descriptions: bool | None = None,
         parent: QWidget | None = None,
         operation_manager: OperationManager | None = None,
+        install_bridge_callback: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(parent)
         self.device_manager = device_manager
         self.event_bus = event_bus
         self._subscriptions = EventSubscriptions(event_bus)
         self.operation_manager = operation_manager
+        self._install_bridge_callback = install_bridge_callback
         self._enable_detailed_descriptions = (
             enable_detailed_descriptions if enable_detailed_descriptions is not None else True
         )
@@ -126,6 +130,11 @@ class DevicesTab(QWidget):
         self.refresh_btn.setAccessibleName(_("Refresh Devices"))
         self.refresh_btn.clicked.connect(self.on_refresh_clicked)
         header_layout.addWidget(self.refresh_btn)
+
+        self.install_bridge_btn = QPushButton(_("Install Co&mpanion App"), self.devices_group)
+        self.install_bridge_btn.setAccessibleName(_("Install Companion App"))
+        self.install_bridge_btn.clicked.connect(self._on_install_bridge_clicked)
+        header_layout.addWidget(self.install_bridge_btn)
 
         devices_layout.addLayout(header_layout)
 
@@ -292,6 +301,10 @@ class DevicesTab(QWidget):
 
         self.apply_detailed_descriptions(self._enable_detailed_descriptions)
 
+    def set_install_bridge_callback(self, callback: Callable[[], None] | None) -> None:
+        """Set callback invoked when the user clicks the Install Companion App button."""
+        self._install_bridge_callback = callback
+
     def dispose(self) -> None:
         """Unsubscribe every EventBus handler registered by this view."""
         self._subscriptions.unsubscribe_all()
@@ -305,6 +318,10 @@ class DevicesTab(QWidget):
                 "and manage wireless connections."
             ),
             self.refresh_btn: _("Scan for connected Android devices. Keyboard shortcut: Alt+R."),
+            self.install_bridge_btn: _(
+                "Install or update the A11yAdbUI Android Bridge companion app "
+                "on the selected device."
+            ),
             self.table: _(
                 "Table of detected Android devices. "
                 "Use Up and Down arrow keys to navigate and select."
@@ -396,6 +413,28 @@ class DevicesTab(QWidget):
             message=_("Refreshing devices..."),
             task=_task,
         )
+
+    def _on_install_bridge_clicked(self) -> None:
+        """Trigger manual companion app installation on the active connected device."""
+        if self.device_manager is None:
+            announce(self.status_label, _("Error: Device manager unavailable."), assertive=True)
+            return
+        device = self.device_manager.get_current_device()
+        if device is None or device.state != DeviceState.CONNECTED:
+            announce(
+                self.status_label,
+                _("Error: Please connect and select an Android device first."),
+                assertive=True,
+            )
+            return
+        if self._install_bridge_callback is None:
+            announce(
+                self.status_label,
+                _("Error: Companion app installer is unavailable."),
+                assertive=True,
+            )
+            return
+        self._install_bridge_callback()
 
     @staticmethod
     def _result_message(res: OperationResult) -> str:

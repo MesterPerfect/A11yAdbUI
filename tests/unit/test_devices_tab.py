@@ -408,3 +408,22 @@ def test_devices_tab_detailed_descriptions_toggle(qapp: QApplication) -> None:
     assert tab.wireless_ip_edit.accessibleDescription() == ""
     assert tab.pair_code_edit.accessibleDescription() == ""
     assert tab.refresh_btn.accessibleDescription() == ""
+
+
+def test_devices_tab_install_bridge_button(qapp: QApplication) -> None:
+    """Install Companion App button warns without device and invokes callback with device."""
+    called: list[str] = []
+    tab_no_dev, _, _ = _create_test_devices_tab([])
+    tab_no_dev.set_install_bridge_callback(lambda: called.append("ran"))
+    assert tab_no_dev.install_bridge_btn.accessibleName() == "Install Companion App"
+
+    tab_no_dev.install_bridge_btn.click()
+    assert called == []
+    assert "connect and select" in tab_no_dev.status_label.text().lower()
+
+    dev = Device(serial="DEV1", state=DeviceState.CONNECTED, model="Pixel")
+    tab_with_dev, mgr_with_dev, _ = _create_test_devices_tab([dev])
+    mgr_with_dev.select_device("DEV1")
+    tab_with_dev.set_install_bridge_callback(lambda: called.append("ran"))
+    tab_with_dev.install_bridge_btn.click()
+    assert called == ["ran"]
