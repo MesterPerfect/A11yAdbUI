@@ -29,16 +29,18 @@ from a11yadbui.presentation.helpers.background import OP_WIRELESS_QR_PAIR
 from a11yadbui.presentation.widgets import AccessibleTextEditReadOnly
 
 
-def render_qr_pixmap(payload: str, size: int = 240) -> QPixmap:
-    """Render ``payload`` as a high-contrast black-on-white QR code QPixmap."""
-    qr = qrcode.QRCode(border=3)
+def render_qr_pixmap(payload: str, size: int = 280) -> QPixmap:
+    """Render ``payload`` as a crisp black-on-white QR code QPixmap with integer module scale."""
+    qr = qrcode.QRCode(border=4)
     qr.add_data(payload)
     qr.make(fit=True)
     matrix = qr.get_matrix()
 
     modules = len(matrix)
     if modules == 0:
-        return QPixmap(size, size)
+        empty = QPixmap(size, size)
+        empty.fill(Qt.GlobalColor.white)
+        return empty
 
     cell = max(1, size // modules)
     img_size = modules * cell
@@ -56,12 +58,7 @@ def render_qr_pixmap(payload: str, size: int = 240) -> QPixmap:
     finally:
         painter.end()
 
-    return QPixmap.fromImage(image).scaled(
-        size,
-        size,
-        Qt.AspectRatioMode.KeepAspectRatio,
-        Qt.TransformationMode.FastTransformation,
-    )
+    return QPixmap.fromImage(image)
 
 
 class _QrPairSignalBridge(QObject):
@@ -101,6 +98,7 @@ class QrPairDialog(QDialog):
         self._session_generation = 0
         self._active_token: CancellationToken | None = None
         self._active_operation_id: str | None = None
+        self._active_worker: OperationWorker | None = None
         self._current_session: QrPairingSession | None = None
         self.pairing_succeeded = False
         self.result_message = ""
@@ -113,7 +111,7 @@ class QrPairDialog(QDialog):
         self.setWindowTitle(title)
         self.setModal(True)
         self.setAccessibleName(title)
-        self.resize(460, 500)
+        self.resize(480, 560)
 
         self._init_ui()
         self.apply_detailed_descriptions(self._enable_detailed_descriptions)
@@ -144,7 +142,10 @@ class QrPairDialog(QDialog):
 
         self.qr_label = QLabel(self)
         self.qr_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.qr_label.setFixedSize(260, 260)
+        self.qr_label.setMinimumSize(300, 300)
+        self.qr_label.setStyleSheet(
+            "background-color: #ffffff; padding: 8px; border: 1px solid #cccccc;"
+        )
         self.qr_label.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.qr_label.setAccessibleName(_("Wireless debugging QR code image"))
         qr_row = QHBoxLayout()
@@ -281,6 +282,7 @@ class QrPairDialog(QDialog):
                 task=_op_task,
                 operation_manager=self.operation_manager,
             )
+            self._active_worker = worker
             try:
                 worker.run_async()
                 return
@@ -288,6 +290,7 @@ class QrPairDialog(QDialog):
                 self.operation_manager.unregister_worker(operation.id)
                 self._active_operation_id = None
                 self._active_token = None
+                self._active_worker = None
                 self._on_pairing_finished(
                     generation,
                     False,
@@ -299,6 +302,7 @@ class QrPairDialog(QDialog):
         token = CancellationToken()
         self._active_token = token
         self._active_operation_id = None
+        self._active_worker = None
         thread = threading.Thread(
             target=_execute,
             args=(token,),
@@ -309,11 +313,14 @@ class QrPairDialog(QDialog):
 
     def _cancel_active_worker(self) -> None:
         if self._active_operation_id and self.operation_manager is not None:
-            self.operation_manager.cancel_operation(self._active_operation_id)
+            self.operation_manager.request_cancellation(self._active_operation_id)
         if self._active_token is not None:
             self._active_token.cancel()
+        if self._active_worker is not None and self._active_worker.is_alive:
+            self._active_worker.join(timeout=1.0)
         self._active_operation_id = None
         self._active_token = None
+        self._active_worker = None
 
     def _on_status_updated(self, generation: int, message: str) -> None:
         if generation != self._session_generation:
@@ -332,6 +339,7 @@ class QrPairDialog(QDialog):
 
         self._active_operation_id = None
         self._active_token = None
+        self._active_worker = None
         self.cancel_btn.setEnabled(False)
 
         if is_cancelled:

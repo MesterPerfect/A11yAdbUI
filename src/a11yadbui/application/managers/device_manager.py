@@ -471,7 +471,14 @@ class DeviceManager:
         lowered = combined.lower()
 
         if result.success and "daemon version" in lowered:
+            logger.info("ADB mDNS discovery available: %s", out)
             return True, ""
+
+        logger.warning(
+            "ADB mDNS check failed (exit_code=%s, output=%s)",
+            result.exit_code,
+            combined or "empty",
+        )
 
         if "unknown command" in lowered or "usage:" in lowered:
             return (
@@ -636,18 +643,36 @@ class DeviceManager:
     ) -> MdnsServiceEntry | None:
         """Poll `adb mdns services` until matching `_adb-tls-pairing` appears or timeout."""
         deadline = time.monotonic() + max(timeout_seconds, 0.0)
+        last_seen_summary: list[tuple[str, str, str, int]] | None = None
         while True:
             if cancellation_token and cancellation_token.is_cancelled:
                 return None
 
             services = self.list_mdns_services(cancellation_token=cancellation_token)
+            summary = [(s.instance_name, s.service_type, s.ip, s.port) for s in services]
+            if summary != last_seen_summary:
+                logger.info("mDNS services discovered during QR pairing: %s", summary)
+                last_seen_summary = summary
+
             pairing = [s for s in services if s.service_type.startswith(_PAIR_SERVICE_PREFIX)]
             exact = [s for s in pairing if s.instance_name == service_name]
             if exact:
+                logger.info(
+                    "Matched QR pairing service by instance name: %s -> %s:%d",
+                    exact[0].instance_name,
+                    exact[0].ip,
+                    exact[0].port,
+                )
                 return exact[0]
             if len(pairing) == 1:
                 # Some Android builds do not echo the QR service name in mDNS;
                 # the random 12-char password still authenticates the right device.
+                logger.info(
+                    "Using lone pairing service fallback: %s -> %s:%d",
+                    pairing[0].instance_name,
+                    pairing[0].ip,
+                    pairing[0].port,
+                )
                 return pairing[0]
 
             remaining = deadline - time.monotonic()

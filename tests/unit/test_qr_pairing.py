@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import threading
 import time
 from unittest.mock import patch
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QApplication
 
 from a11yadbui.application.managers.device_manager import DeviceManager
@@ -237,10 +239,79 @@ def test_pair_with_qr_timeout_and_cancellation() -> None:
 
 
 def test_render_qr_pixmap_produces_valid_image(qapp: QApplication) -> None:
-    pixmap = render_qr_pixmap("WIFI:T:ADB;S:adbqr-test;P:AbCd1234EfGh;;", size=220)
+    pixmap = render_qr_pixmap("WIFI:T:ADB;S:adbqr-test;P:AbCd1234EfGh;;", size=280)
     assert not pixmap.isNull()
-    assert pixmap.width() == 220
-    assert pixmap.height() == 220
+    assert pixmap.width() == pixmap.height()
+    assert 200 <= pixmap.width() <= 280
+    image = pixmap.toImage()
+    # Quiet zone border must be pure white and modules purely black/white
+    assert image.pixelColor(0, 0) == QColor(Qt.GlobalColor.white)
+    colors = {
+        image.pixelColor(x, y).rgb()
+        for x in range(0, image.width(), 4)
+        for y in range(0, image.height(), 4)
+    }
+    assert colors == {QColor(Qt.GlobalColor.white).rgb(), QColor(Qt.GlobalColor.black).rgb()}
+
+
+def test_qr_pair_dialog_cancels_and_closes_while_operation_running(qapp: QApplication) -> None:
+    bus = EventBus()
+    state = ApplicationState()
+    op_mgr = OperationManager(bus, state)
+    manager = DeviceManager(FakeAdbClient(devices=[]), bus, state)
+    started = threading.Event()
+    calls = 0
+
+    def blocking_pair_with_qr(
+        session: QrPairingSession,
+        **kwargs: object,
+    ) -> OperationResult:
+        nonlocal calls
+        calls += 1
+        token = kwargs.get("cancellation_token")
+        started.set()
+        assert isinstance(token, CancellationToken)
+        while not token.is_cancelled:
+            time.sleep(0.01)
+        return OperationResult(success=False)
+
+    with patch.object(manager, "pair_with_qr", side_effect=blocking_pair_with_qr):
+        dialog = QrPairDialog(
+            device_manager=manager,
+            operation_manager=op_mgr,
+            auto_start=True,
+        )
+        try:
+            assert started.wait(timeout=1.0)
+            assert op_mgr.has_active_operation(exclusive_only=False)
+
+            # Regenerate while active operation is RUNNING must cleanly cancel & restart
+            started.clear()
+            dialog.regenerate_btn.click()
+            assert started.wait(timeout=1.0)
+            assert calls == 2
+
+            # Cancel while active operation is RUNNING must stop without raising
+            dialog.cancel_btn.click()
+            assert _wait_until(
+                qapp,
+                lambda: not op_mgr.has_active_operation(exclusive_only=False),
+            )
+            assert dialog.cancel_btn.isEnabled() is False
+
+            # Restart and close via close_btn while active operation is RUNNING
+            started.clear()
+            dialog.regenerate_btn.click()
+            assert started.wait(timeout=1.0)
+            dialog.close_btn.click()
+            assert _wait_until(
+                qapp,
+                lambda: not op_mgr.has_active_operation(exclusive_only=False),
+            )
+            assert dialog.result() == dialog.DialogCode.Rejected
+        finally:
+            dialog.deleteLater()
+            op_mgr.shutdown(timeout=1.0)
 
 
 def test_qr_pair_dialog_lifecycle_and_accessibility(qapp: QApplication) -> None:
