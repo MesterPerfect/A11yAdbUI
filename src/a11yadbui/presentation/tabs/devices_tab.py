@@ -648,7 +648,7 @@ class DevicesTab(QWidget):
 
     def _show_wireless_status(self, message: str, is_error: bool = False) -> None:
         text = _("Error: {message}").format(message=message) if is_error else message
-        announce(self.wireless_status_label, text)
+        announce(self.wireless_status_label, text, assertive=True)
 
     # --- Secure Wireless Pairing Handlers ---
 
@@ -740,4 +740,4 @@ class DevicesTab(QWidget):
 
     def _show_pair_status(self, message: str, is_error: bool = False) -> None:
         text = _("Error: {message}").format(message=message) if is_error else message
-        announce(self.pair_status_label, text)
+        announce(self.pair_status_label, text, assertive=True)

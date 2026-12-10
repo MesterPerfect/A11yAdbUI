@@ -23,11 +23,11 @@ msgstr "&Application Details:"
 msgid "&Apps"
 msgstr "&Apps"
 
-#: src/a11yadbui/presentation/dialogs/confirmation_dialog.py:59 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:165 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:201 src/a11yadbui/presentation/dialogs/update_dialog.py:130
+#: src/a11yadbui/presentation/dialogs/confirmation_dialog.py:59 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:171 src/a11yadbui/presentation/dialogs/update_dialog.py:130
 msgid "&Cancel"
 msgstr "&Cancel"
 
-#: src/a11yadbui/presentation/dialogs/app_details_dialog.py:85 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:318
+#: src/a11yadbui/presentation/dialogs/app_details_dialog.py:85
 msgid "&Close"
 msgstr "&Close"
 
@@ -79,7 +79,7 @@ msgstr "&Refresh"
 msgid "&Refresh Devices"
 msgstr "&Refresh Devices"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:158
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:164
 msgid "&Regenerate QR Code"
 msgstr "&Regenerate QR Code"
 
@@ -489,6 +489,10 @@ msgstr "Bundled / S&ystem PATH"
 msgid "Bundled / System PATH"
 msgstr "Bundled / System PATH"
 
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:176
+msgid "C&lose"
+msgstr "C&lose"
+
 #: src/a11yadbui/presentation/tabs/shell_tab.py:253
 msgid "Ca&ncel"
 msgstr "Ca&ncel"
@@ -501,7 +505,7 @@ msgstr "Cancel APK installation"
 msgid "Cancel Installati&on"
 msgstr "Cancel Installati&on"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:166 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:202
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:172
 msgid "Cancel QR pairing"
 msgstr "Cancel QR pairing"
 
@@ -524,10 +528,6 @@ msgstr "Cancel this action and close the dialog."
 #: src/a11yadbui/presentation/dialogs/update_dialog.py:131
 msgid "Cancel update download"
 msgstr "Cancel update download"
-
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:189
-msgid "Cancel waiting and close this dialog."
-msgstr "Cancel waiting and close this dialog."
 
 #: src/a11yadbui/presentation/tabs/shell_tab.py:446
 msgid "Cancelled"
@@ -661,13 +661,17 @@ msgstr "Clear text in the command input box. Shortcut: Ctrl+K."
 msgid "Clearing data for {name}..."
 msgstr "Clearing data for {name}..."
 
-#: src/a11yadbui/presentation/dialogs/app_details_dialog.py:86 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:319
+#: src/a11yadbui/presentation/dialogs/app_details_dialog.py:86 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:177
 msgid "Close"
 msgstr "Close"
 
 #: src/a11yadbui/presentation/dialogs/app_details_dialog.py:108
 msgid "Close details dialog"
 msgstr "Close details dialog"
+
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:202
+msgid "Close this dialog."
+msgstr "Close this dialog."
 
 #: src/a11yadbui/presentation/tabs/about_tab.py:121
 msgid "Co&py Application Information"
@@ -997,7 +1001,7 @@ msgstr "Device: {serial} ({model})"
 msgid "Devices Tab"
 msgstr "Devices Tab"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:177
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:188
 msgid "Dialog displaying a QR code for Android 11+ wireless debugging pairing."
 msgstr "Dialog displaying a QR code for Android 11+ wireless debugging pairing."
 
@@ -1219,7 +1223,7 @@ msgstr "Error: Shell chaining, redirection, or variables (|, ;, &, >, <, `, $) r
 msgid "Error: Shell command is empty."
 msgstr "Error: Shell command is empty."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:323 src/a11yadbui/presentation/tabs/devices_tab.py:650 src/a11yadbui/presentation/tabs/devices_tab.py:742 src/a11yadbui/presentation/tabs/settings_tab.py:750
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:348 src/a11yadbui/presentation/tabs/devices_tab.py:650 src/a11yadbui/presentation/tabs/devices_tab.py:742 src/a11yadbui/presentation/tabs/settings_tab.py:750
 msgid "Error: {message}"
 msgstr "Error: {message}"
 
@@ -1407,7 +1411,7 @@ msgstr "General Save D&irectory:"
 msgid "General Save Directory"
 msgstr "General Save Directory"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:186
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:198
 msgid "Generate a new QR code and restart waiting for the phone to scan."
 msgstr "Generate a new QR code and restart waiting for the phone to scan."
 
@@ -1475,7 +1479,7 @@ msgstr "Installing the companion app..."
 msgid "Installing {name}..."
 msgstr "Installing {name}..."
 
-#: src/a11yadbui/application/managers/device_manager.py:525
+#: src/a11yadbui/application/managers/device_manager.py:527
 msgid "Invalid QR pairing session."
 msgstr "Invalid QR pairing session."
 
@@ -1535,7 +1539,7 @@ msgstr "Light"
 msgid "List of installed applications. Navigate with Up and Down arrow keys."
 msgstr "List of installed applications. Navigate with Up and Down arrow keys."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:185
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:197
 msgid "Live status updates for QR code pairing."
 msgstr "Live status updates for QR code pairing."
 
@@ -1647,7 +1651,7 @@ msgstr "No ADB output available."
 msgid "No Android devices connected."
 msgstr "No Android devices connected."
 
-#: src/a11yadbui/application/managers/device_manager.py:569
+#: src/a11yadbui/application/managers/device_manager.py:575
 msgid "No _adb-tls-pairing mDNS service appeared before timeout."
 msgstr "No _adb-tls-pairing mDNS service appeared before timeout."
 
@@ -1703,7 +1707,7 @@ msgstr "Note: Devices connected via USB cable are discovered automatically when 
 msgid "Offer to install the companion app on connected devices"
 msgstr "Offer to install the companion app on connected devices"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:128
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:136
 msgid "On your Android 11+ phone, open Developer options > Wireless debugging > Pair device with QR code, then scan the code below. Ensure both devices are on the same Wi-Fi network."
 msgstr "On your Android 11+ phone, open Developer options > Wireless debugging > Pair device with QR code, then scan the code below. Ensure both devices are on the same Wi-Fi network."
 
@@ -1825,7 +1829,7 @@ msgstr "Package ID: {package}"
 msgid "Pair Device"
 msgstr "Pair Device"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:111
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:112
 msgid "Pair Device with QR Code"
 msgstr "Pair Device with QR Code"
 
@@ -1841,11 +1845,11 @@ msgstr "Pair with QR Code"
 msgid "Pair with an Android 11+ device using the 6-digit Wi-Fi pairing code displayed under Developer Options > Wireless Debugging > Pair device with pairing code."
 msgstr "Pair with an Android 11+ device using the 6-digit Wi-Fi pairing code displayed under Developer Options > Wireless Debugging > Pair device with pairing code."
 
-#: src/a11yadbui/application/managers/device_manager.py:613
+#: src/a11yadbui/application/managers/device_manager.py:623
 msgid "Paired with {target}. If the device does not connect automatically, ensure Wireless Debugging stays enabled or connect manually."
 msgstr "Paired with {target}. If the device does not connect automatically, ensure Wireless Debugging stays enabled or connect manually."
 
-#: src/a11yadbui/application/managers/device_manager.py:588
+#: src/a11yadbui/application/managers/device_manager.py:596
 msgid "Paired with {target}. Waiting for connection..."
 msgstr "Paired with {target}. Waiting for connection..."
 
@@ -1877,7 +1881,7 @@ msgstr "Pairing failed."
 msgid "Pairing is already in progress."
 msgstr "Pairing is already in progress."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:316 src/a11yadbui/presentation/tabs/devices_tab.py:710
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:343 src/a11yadbui/presentation/tabs/devices_tab.py:710
 msgid "Pairing successful! Secure pairing is established."
 msgstr "Pairing successful! Secure pairing is established."
 
@@ -1889,7 +1893,7 @@ msgstr "Pairing with {target}..."
 msgid "Persist and apply the updated settings."
 msgstr "Persist and apply the updated settings."
 
-#: src/a11yadbui/application/managers/device_manager.py:576
+#: src/a11yadbui/application/managers/device_manager.py:584
 msgid "Phone detected at {target}. Pairing..."
 msgstr "Phone detected at {target}. Pairing..."
 
@@ -1925,7 +1929,7 @@ msgstr "Port number displayed in Wireless Debugging pairing dialog on device."
 msgid "Port number for wireless ADB connection. Default is 5555."
 msgstr "Port number for wireless ADB connection. Default is 5555."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:151
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:156
 msgid "Preparing QR code..."
 msgstr "Preparing QR code..."
 
@@ -1953,23 +1957,27 @@ msgstr "Publisher: {publisher}"
 msgid "Python Version: {version}"
 msgstr "Python Version: {version}"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:180
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:128
+msgid "QR Pairing &Instructions:"
+msgstr "QR Pairing &Instructions:"
+
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:192
 msgid "QR code for Android wireless debugging. If you use a screen reader and cannot scan visually, close this dialog and use the 6-digit pairing code option in the Devices tab."
 msgstr "QR code for Android wireless debugging. If you use a screen reader and cannot scan visually, close this dialog and use the 6-digit pairing code option in the Devices tab."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:268
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:294
 msgid "QR code pairing is already in progress."
 msgstr "QR code pairing is already in progress."
 
-#: src/a11yadbui/application/managers/device_manager.py:391 src/a11yadbui/application/managers/device_manager.py:519 src/a11yadbui/application/managers/device_manager.py:533 src/a11yadbui/application/managers/device_manager.py:558 src/a11yadbui/application/managers/device_manager.py:600
+#: src/a11yadbui/application/managers/device_manager.py:391 src/a11yadbui/application/managers/device_manager.py:520 src/a11yadbui/application/managers/device_manager.py:536 src/a11yadbui/application/managers/device_manager.py:563 src/a11yadbui/application/managers/device_manager.py:609 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:228
 msgid "QR code pairing was cancelled."
 msgstr "QR code pairing was cancelled."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:137
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:133
 msgid "QR pairing instructions"
 msgstr "QR pairing instructions"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:154
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:160
 msgid "QR pairing status"
 msgstr "QR pairing status"
 
@@ -2053,7 +2061,7 @@ msgstr "Refresh applications list"
 msgid "Refreshing devices..."
 msgstr "Refreshing devices..."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:159
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:165
 msgid "Regenerate QR Code"
 msgstr "Regenerate QR Code"
 
@@ -2423,6 +2431,10 @@ msgstr "Status: {message}"
 msgid "Status: {status}"
 msgstr "Status: {status}"
 
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:189
+msgid "Step-by-step instructions for pairing your Android device with this QR code."
+msgstr "Step-by-step instructions for pairing your Android device with this QR code."
+
 #: src/a11yadbui/presentation/tabs/logcat_tab.py:112
 msgid "Stop Logcat streaming"
 msgstr "Stop Logcat streaming"
@@ -2442,6 +2454,10 @@ msgstr "Stop the APK installation that is in progress. Available only while an i
 #: src/a11yadbui/presentation/tabs/logcat_tab.py:216
 msgid "Stop the active logcat streaming operation."
 msgstr "Stop the active logcat streaming operation."
+
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:201
+msgid "Stop waiting for QR code pairing without closing this dialog."
+msgstr "Stop waiting for QR code pairing without closing this dialog."
 
 #: src/a11yadbui/core/enums/recording_state.py:24
 msgid "Stopping"
@@ -2467,7 +2483,7 @@ msgstr "Success"
 msgid "Successfully connected to {target}"
 msgstr "Successfully connected to {target}"
 
-#: src/a11yadbui/application/managers/device_manager.py:606
+#: src/a11yadbui/application/managers/device_manager.py:616
 msgid "Successfully paired and connected to {target}"
 msgstr "Successfully paired and connected to {target}"
 
@@ -2635,7 +2651,7 @@ msgstr "This application was built as a test-only package and cannot be installe
 msgid "This copy of A11yAdbUI has no companion app."
 msgstr "This copy of A11yAdbUI has no companion app."
 
-#: src/a11yadbui/application/managers/device_manager.py:565
+#: src/a11yadbui/application/managers/device_manager.py:571
 msgid "Timed out waiting for the phone to scan the QR code. Make sure both devices are on the same Wi-Fi network."
 msgstr "Timed out waiting for the phone to scan the QR code. Make sure both devices are on the same Wi-Fi network."
 
@@ -2817,11 +2833,11 @@ msgstr "View, stream, filter, and export real-time Android device logs."
 msgid "Visit A11yAdbUI website"
 msgstr "Visit A11yAdbUI website"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:241
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:267
 msgid "Waiting for phone to scan QR code..."
 msgstr "Waiting for phone to scan QR code..."
 
-#: src/a11yadbui/application/managers/device_manager.py:547 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:207
+#: src/a11yadbui/application/managers/device_manager.py:551 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:219
 msgid "Waiting for phone to scan the QR code..."
 msgstr "Waiting for phone to scan the QR code..."
 
@@ -2873,7 +2889,7 @@ msgstr "Wireless TCP/IP"
 msgid "Wireless connection status"
 msgstr "Wireless connection status"
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:144
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:149
 msgid "Wireless debugging QR code image"
 msgstr "Wireless debugging QR code image"
 

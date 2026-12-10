@@ -22,6 +22,7 @@ from a11yadbui.core.operations.operation_result import OperationResult
 from a11yadbui.core.state.application_state import ApplicationState
 from a11yadbui.presentation.dialogs.qr_pair_dialog import QrPairDialog, render_qr_pixmap
 from a11yadbui.presentation.tabs.devices_tab import DevicesTab
+from a11yadbui.presentation.widgets import AccessibleTextEditReadOnly
 from tests.mocks.fake_adb import FakeAdbClient
 
 
@@ -267,20 +268,33 @@ def test_qr_pair_dialog_lifecycle_and_accessibility(qapp: QApplication) -> None:
             auto_start=True,
         )
         try:
+            assert isinstance(dialog.instructions_edit, AccessibleTextEditReadOnly)
+            assert dialog.instructions_edit.isReadOnly() is True
+            assert dialog.instructions_edit.focusPolicy() != Qt.FocusPolicy.NoFocus
+            assert "Wireless debugging" in dialog.instructions_edit.toPlainText()
             assert dialog.instructions_label.textFormat() == Qt.TextFormat.PlainText
             assert dialog.status_label.textFormat() == Qt.TextFormat.PlainText
+            assert dialog.status_label.focusPolicy() == Qt.FocusPolicy.TabFocus
             assert dialog.qr_label.pixmap() is not None
             assert not dialog.qr_label.pixmap().isNull()
             assert dialog.qr_label.accessibleName() == "Wireless debugging QR code image"
+            assert dialog.close_btn.accessibleName() == "Close"
+            assert dialog.cancel_btn.accessibleName() == "Cancel QR pairing"
 
             assert _wait_until(qapp, lambda: dialog.pairing_succeeded)
             assert mock_pair.call_count == 1
             assert "192.168.1.20:41000" in dialog.status_label.text()
-            assert dialog.close_cancel_btn.text() == "&Close"
+            assert dialog.cancel_btn.isEnabled() is False
+            assert dialog.close_btn.isEnabled() is True
 
             # Regenerate starts a second session
             dialog.regenerate_btn.click()
             assert _wait_until(qapp, lambda: mock_pair.call_count == 2 and dialog.pairing_succeeded)
+
+            # Cancel button stops waiting without closing dialog
+            dialog._on_cancel_waiting_clicked()
+            assert "cancelled" in dialog.status_label.text().lower()
+            assert dialog.cancel_btn.isEnabled() is False
         finally:
             dialog.reject()
             dialog.deleteLater()

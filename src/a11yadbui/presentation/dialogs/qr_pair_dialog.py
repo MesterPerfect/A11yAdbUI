@@ -26,6 +26,7 @@ from a11yadbui.core.operations.operation_result import OperationResult
 from a11yadbui.localization import _
 from a11yadbui.presentation.accessibility import announce, apply_accessible_descriptions
 from a11yadbui.presentation.helpers.background import OP_WIRELESS_QR_PAIR
+from a11yadbui.presentation.widgets import AccessibleTextEditReadOnly
 
 
 def render_qr_pixmap(payload: str, size: int = 240) -> QPixmap:
@@ -124,18 +125,22 @@ class QrPairDialog(QDialog):
         layout = QVBoxLayout(self)
         layout.setSpacing(12)
 
-        self.instructions_label = QLabel(
+        self.instructions_label = QLabel(_("QR Pairing &Instructions:"), self)
+        self.instructions_label.setTextFormat(Qt.TextFormat.PlainText)
+        layout.addWidget(self.instructions_label)
+
+        self.instructions_edit = AccessibleTextEditReadOnly(self)
+        self.instructions_edit.set_accessible_name(_("QR pairing instructions"))
+        self.instructions_label.setBuddy(self.instructions_edit)
+        self.instructions_edit.setPlainText(
             _(
                 "On your Android 11+ phone, open Developer options > Wireless debugging > "
                 "Pair device with QR code, then scan the code below. "
                 "Ensure both devices are on the same Wi-Fi network."
-            ),
-            self,
+            )
         )
-        self.instructions_label.setTextFormat(Qt.TextFormat.PlainText)
-        self.instructions_label.setWordWrap(True)
-        self.instructions_label.setAccessibleName(_("QR pairing instructions"))
-        layout.addWidget(self.instructions_label)
+        self.instructions_edit.setFixedHeight(84)
+        layout.addWidget(self.instructions_edit)
 
         self.qr_label = QLabel(self)
         self.qr_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -151,6 +156,7 @@ class QrPairDialog(QDialog):
         self.status_label = QLabel(_("Preparing QR code..."), self)
         self.status_label.setTextFormat(Qt.TextFormat.PlainText)
         self.status_label.setWordWrap(True)
+        self.status_label.setFocusPolicy(Qt.FocusPolicy.TabFocus)
         self.status_label.setAccessibleName(_("QR pairing status"))
         layout.addWidget(self.status_label)
 
@@ -162,19 +168,27 @@ class QrPairDialog(QDialog):
 
         button_layout.addStretch()
 
-        self.close_cancel_btn = QPushButton(_("&Cancel"), self)
-        self.close_cancel_btn.setAccessibleName(_("Cancel QR pairing"))
-        self.close_cancel_btn.clicked.connect(self.reject)
-        button_layout.addWidget(self.close_cancel_btn)
+        self.cancel_btn = QPushButton(_("&Cancel"), self)
+        self.cancel_btn.setAccessibleName(_("Cancel QR pairing"))
+        self.cancel_btn.clicked.connect(self._on_cancel_waiting_clicked)
+        button_layout.addWidget(self.cancel_btn)
+
+        self.close_btn = QPushButton(_("C&lose"), self)
+        self.close_btn.setAccessibleName(_("Close"))
+        self.close_btn.clicked.connect(self._on_close_clicked)
+        button_layout.addWidget(self.close_btn)
 
         layout.addLayout(button_layout)
-        self.close_cancel_btn.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.instructions_edit.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def apply_detailed_descriptions(self, enabled: bool) -> None:
         """Apply or clear detailed accessible descriptions for QrPairDialog controls."""
         self._enable_detailed_descriptions = enabled
         descriptions = {
             self: _("Dialog displaying a QR code for Android 11+ wireless debugging pairing."),
+            self.instructions_edit: _(
+                "Step-by-step instructions for pairing your Android device with this QR code."
+            ),
             self.qr_label: _(
                 "QR code for Android wireless debugging. "
                 "If you use a screen reader and cannot scan visually, "
@@ -184,7 +198,8 @@ class QrPairDialog(QDialog):
             self.regenerate_btn: _(
                 "Generate a new QR code and restart waiting for the phone to scan."
             ),
-            self.close_cancel_btn: _("Cancel waiting and close this dialog."),
+            self.cancel_btn: _("Stop waiting for QR code pairing without closing this dialog."),
+            self.close_btn: _("Close this dialog."),
         }
         apply_accessible_descriptions(descriptions, enabled=enabled)
 
@@ -196,8 +211,7 @@ class QrPairDialog(QDialog):
 
         self.pairing_succeeded = False
         self.result_message = ""
-        self.close_cancel_btn.setText(_("&Cancel"))
-        self.close_cancel_btn.setAccessibleName(_("Cancel QR pairing"))
+        self.cancel_btn.setEnabled(True)
 
         session = self.device_manager.create_qr_pairing_session()
         self._current_session = session
@@ -205,6 +219,20 @@ class QrPairDialog(QDialog):
         announce(self.status_label, _("Waiting for phone to scan the QR code..."))
 
         self._launch_worker(generation, session)
+
+    def _on_cancel_waiting_clicked(self) -> None:
+        """Stop waiting for the current QR scan without closing the dialog."""
+        self._session_generation += 1
+        self._cancel_active_worker()
+        self.cancel_btn.setEnabled(False)
+        announce(self.status_label, _("QR code pairing was cancelled."), assertive=True)
+
+    def _on_close_clicked(self) -> None:
+        """Close the dialog, cancelling any active QR pairing if still waiting."""
+        if self.pairing_succeeded:
+            self.accept()
+        else:
+            self.reject()
 
     def _launch_worker(self, generation: int, session: QrPairingSession) -> None:
         device_manager = self.device_manager
@@ -304,6 +332,7 @@ class QrPairDialog(QDialog):
 
         self._active_operation_id = None
         self._active_token = None
+        self.cancel_btn.setEnabled(False)
 
         if is_cancelled:
             return
@@ -312,13 +341,13 @@ class QrPairDialog(QDialog):
         self.result_message = message
         if success:
             display = message or _("Pairing successful! Secure pairing is established.")
-            announce(self.status_label, display)
-            self.close_cancel_btn.setText(_("&Close"))
-            self.close_cancel_btn.setAccessibleName(_("Close"))
-            self.close_cancel_btn.setDefault(True)
-            self.close_cancel_btn.setFocus(Qt.FocusReason.OtherFocusReason)
+            announce(self.status_label, display, assertive=True)
+            self.close_btn.setDefault(True)
+            self.close_btn.setFocus(Qt.FocusReason.OtherFocusReason)
         else:
-            announce(self.status_label, _("Error: {message}").format(message=message))
+            announce(
+                self.status_label, _("Error: {message}").format(message=message), assertive=True
+            )
 
     def reject(self) -> None:
         """Cancel active QR pairing before closing the dialog."""
