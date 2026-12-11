@@ -315,10 +315,15 @@ class PackageManager:
         serial: str,
         package_name: str,
         keep_data: bool = False,
+        force_system: bool = False,
     ) -> OperationResult:
-        """Uninstall an application from the target device."""
+        """Uninstall an application, optionally trying stronger system-app fallbacks."""
         logger.info(
-            "Uninstalling package %s from device %s (keep_data=%s)", package_name, serial, keep_data
+            "Uninstalling package %s from device %s (keep_data=%s, force_system=%s)",
+            package_name,
+            serial,
+            keep_data,
+            force_system,
         )
         args = ["-k", package_name] if keep_data else [package_name]
         cmd = AdbCommand(command="uninstall", arguments=args, target_device=serial)
@@ -334,16 +339,137 @@ class PackageManager:
                 ),
             )
 
+        if not force_system:
+            logger.error(
+                "Failed to uninstall package %s from device %s: %s", package_name, serial, output
+            )
+            return OperationResult(
+                success=False,
+                error=OperationError(
+                    message=_("Could not uninstall '{package_name}'.").format(
+                        package_name=package_name
+                    ),
+                    technical_details=output,
+                ),
+            )
+
+        return self._uninstall_system_fallbacks(
+            serial=serial,
+            package_name=package_name,
+            keep_data=keep_data,
+            initial_output=output,
+        )
+
+    def _uninstall_system_fallbacks(
+        self,
+        *,
+        serial: str,
+        package_name: str,
+        keep_data: bool,
+        initial_output: str,
+    ) -> OperationResult:
+        """Try stronger non-root ADB removal/disable commands for stubborn system apps."""
+        attempts: list[str] = [f"adb uninstall: {initial_output or 'failed'}"]
+
+        # 1 & 2: User-0 package removal via `pm uninstall` then `cmd package uninstall`
+        user0_base = (
+            ["uninstall", "-k", "--user", "0", package_name]
+            if keep_data
+            else [
+                "uninstall",
+                "--user",
+                "0",
+                package_name,
+            ]
+        )
+        user0_commands: list[tuple[str, list[str]]] = [
+            ("pm uninstall --user 0", ["pm", *user0_base]),
+            ("cmd package uninstall --user 0", ["cmd", "package", *user0_base]),
+        ]
+        for label, shell_args in user0_commands:
+            res = self.adb_client.execute_command(
+                AdbCommand(command="shell", arguments=shell_args, target_device=serial),
+                target_device=serial,
+            )
+            out = (res.stdout + " " + res.stderr).strip()
+            if "Success" in res.stdout:
+                logger.info(
+                    "Successfully uninstalled system package %s on %s via '%s'",
+                    package_name,
+                    serial,
+                    label,
+                )
+                return OperationResult(
+                    success=True,
+                    data=_(
+                        "Package '{package_name}' uninstalled for the current user (user 0)."
+                    ).format(package_name=package_name),
+                )
+            attempts.append(f"{label}: {out or f'exit {res.exit_code}'}")
+
+        # 3: Disable for user 0 when OEM firmware blocks uninstall (e.g. MIUI protected apps)
+        disable_res = self.adb_client.execute_command(
+            AdbCommand(
+                command="shell",
+                arguments=["pm", "disable-user", "--user", "0", package_name],
+                target_device=serial,
+            ),
+            target_device=serial,
+        )
+        disable_out = (disable_res.stdout + " " + disable_res.stderr).strip()
+        if disable_res.success and (
+            "disabled" in disable_out.lower() or "new state" in disable_out.lower()
+        ):
+            logger.info(
+                "Disabled protected system package %s for user 0 on %s", package_name, serial
+            )
+            return OperationResult(
+                success=True,
+                data=_(
+                    "Could not uninstall '{package_name}' due to system restrictions, "
+                    "so it was disabled for the current user instead."
+                ).format(package_name=package_name),
+            )
+        attempts.append(
+            f"pm disable-user --user 0: {disable_out or f'exit {disable_res.exit_code}'}"
+        )
+
+        # 4: Hide package as final non-root fallback
+        hide_res = self.adb_client.execute_command(
+            AdbCommand(
+                command="shell",
+                arguments=["pm", "hide", "--user", "0", package_name],
+                target_device=serial,
+            ),
+            target_device=serial,
+        )
+        hide_out = (hide_res.stdout + " " + hide_res.stderr).strip()
+        if hide_res.success and "hidden state: true" in hide_out.lower():
+            logger.info("Hid protected system package %s for user 0 on %s", package_name, serial)
+            return OperationResult(
+                success=True,
+                data=_(
+                    "Could not uninstall '{package_name}' due to system restrictions, "
+                    "so it was hidden for the current user instead."
+                ).format(package_name=package_name),
+            )
+        attempts.append(f"pm hide --user 0: {hide_out or f'exit {hide_res.exit_code}'}")
+
+        details = "\n".join(attempts)
         logger.error(
-            "Failed to uninstall package %s from device %s: %s", package_name, serial, output
+            "All system removal attempts failed for %s on %s:\n%s",
+            package_name,
+            serial,
+            details,
         )
         return OperationResult(
             success=False,
             error=OperationError(
-                message=_("Could not uninstall '{package_name}'.").format(
-                    package_name=package_name
-                ),
-                technical_details=output,
+                message=_(
+                    "Could not remove or disable '{package_name}'. This system package is "
+                    "protected by the device firmware and cannot be removed without root access."
+                ).format(package_name=package_name),
+                technical_details=details,
             ),
         )
 

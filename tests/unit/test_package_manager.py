@@ -205,3 +205,131 @@ def test_launch_package_no_launcher_activity() -> None:
     res = pkg_mgr.launch_package("emulator-5554", "com.test.service")
     assert res.success is False
     assert "launchable home-screen activity" in res.error_message
+
+
+def test_uninstall_force_system_disabled_does_not_try_fallbacks() -> None:
+    """When force_system=False, uninstall stops if standard 'adb uninstall' fails."""
+    pkg = "com.miui.videoplayer"
+    client = FakeAdbClient(
+        responses={
+            f"uninstall {pkg}": AdbResult(
+                exit_code=1, stdout="Failure [DELETE_FAILED_INTERNAL_ERROR]\n", stderr=""
+            )
+        }
+    )
+    bus = EventBus()
+    state = ApplicationState()
+    pkg_mgr = PackageManager(client, OperationManager(bus, state), bus, state)
+
+    res = pkg_mgr.uninstall_package("emulator-5554", pkg, force_system=False)
+    assert res.success is False
+    assert len(client.executed_commands) == 1
+    assert client.executed_commands[0].command == "uninstall"
+
+
+def test_uninstall_force_system_pm_and_cmd_user0_fallbacks() -> None:
+    """When force_system=True, fallback tries pm uninstall then cmd package uninstall for user 0."""
+    pkg = "com.miui.videoplayer"
+    fail = AdbResult(exit_code=1, stdout="Failure [DELETE_FAILED_INTERNAL_ERROR]\n", stderr="")
+    ok = AdbResult(exit_code=0, stdout="Success\n", stderr="")
+
+    # 1. pm uninstall --user 0 succeeds
+    client_pm = FakeAdbClient(
+        responses={
+            f"uninstall {pkg}": fail,
+            f"pm uninstall --user 0 {pkg}": ok,
+        }
+    )
+    bus = EventBus()
+    state = ApplicationState()
+    pkg_mgr_pm = PackageManager(client_pm, OperationManager(bus, state), bus, state)
+    res_pm = pkg_mgr_pm.uninstall_package("emulator-5554", pkg, force_system=True)
+    assert res_pm.success is True
+    assert "user 0" in str(res_pm.data)
+    assert [c.command for c in client_pm.executed_commands] == ["uninstall", "shell"]
+    assert client_pm.executed_commands[1].arguments == ["pm", "uninstall", "--user", "0", pkg]
+
+    # 2. pm uninstall fails -> cmd package uninstall --user 0 succeeds
+    client_cmd = FakeAdbClient(
+        responses={
+            f"uninstall {pkg}": fail,
+            f"pm uninstall --user 0 {pkg}": fail,
+            f"cmd package uninstall --user 0 {pkg}": ok,
+        }
+    )
+    pkg_mgr_cmd = PackageManager(client_cmd, OperationManager(bus, state), bus, state)
+    res_cmd = pkg_mgr_cmd.uninstall_package("emulator-5554", pkg, force_system=True)
+    assert res_cmd.success is True
+    assert "user 0" in str(res_cmd.data)
+    assert client_cmd.executed_commands[2].arguments == [
+        "cmd",
+        "package",
+        "uninstall",
+        "--user",
+        "0",
+        pkg,
+    ]
+
+
+def test_uninstall_force_system_disable_hide_and_all_fail() -> None:
+    """When user-0 uninstalls are rejected, fall back to disable-user, hide, or clear failure."""
+    pkg = "com.miui.videoplayer"
+    fail = AdbResult(exit_code=1, stdout="Failure [-1000]\n", stderr="")
+    bus = EventBus()
+    state = ApplicationState()
+
+    # 1. disable-user succeeds
+    client_dis = FakeAdbClient(
+        responses={
+            f"uninstall {pkg}": fail,
+            f"pm uninstall --user 0 {pkg}": fail,
+            f"cmd package uninstall --user 0 {pkg}": fail,
+            f"pm disable-user --user 0 {pkg}": AdbResult(
+                exit_code=0, stdout=f"Package {pkg} new state: disabled-user\n", stderr=""
+            ),
+        }
+    )
+    res_dis = PackageManager(
+        client_dis, OperationManager(bus, state), bus, state
+    ).uninstall_package("emulator-5554", pkg, force_system=True)
+    assert res_dis.success is True
+    assert "disabled" in str(res_dis.data).lower()
+
+    # 2. disable-user fails -> pm hide succeeds
+    client_hide = FakeAdbClient(
+        responses={
+            f"uninstall {pkg}": fail,
+            f"pm uninstall --user 0 {pkg}": fail,
+            f"cmd package uninstall --user 0 {pkg}": fail,
+            f"pm disable-user --user 0 {pkg}": fail,
+            f"pm hide --user 0 {pkg}": AdbResult(
+                exit_code=0, stdout=f"Package {pkg} new hidden state: true\n", stderr=""
+            ),
+        }
+    )
+    res_hide = PackageManager(
+        client_hide, OperationManager(bus, state), bus, state
+    ).uninstall_package("emulator-5554", pkg, force_system=True)
+    assert res_hide.success is True
+    assert "hidden" in str(res_hide.data).lower()
+
+    # 3. All attempts fail -> returns informative error with technical details
+    client_all_fail = FakeAdbClient(
+        responses={
+            f"uninstall {pkg}": fail,
+            f"pm uninstall --user 0 {pkg}": fail,
+            f"cmd package uninstall --user 0 {pkg}": fail,
+            f"pm disable-user --user 0 {pkg}": fail,
+            f"pm hide --user 0 {pkg}": fail,
+        }
+    )
+    res_fail = PackageManager(
+        client_all_fail, OperationManager(bus, state), bus, state
+    ).uninstall_package("emulator-5554", pkg, force_system=True)
+    assert res_fail.success is False
+    assert "protected" in res_fail.error_message.lower()
+    assert res_fail.error is not None
+    assert res_fail.error.technical_details is not None
+    assert "pm uninstall --user 0" in res_fail.error.technical_details
+    assert "pm disable-user --user 0" in res_fail.error.technical_details
+    assert "pm hide --user 0" in res_fail.error.technical_details

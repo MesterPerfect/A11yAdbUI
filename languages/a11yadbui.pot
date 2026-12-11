@@ -45,7 +45,7 @@ msgstr ""
 msgid "&Don't ask again"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:220 src/a11yadbui/presentation/tabs/apps_tab.py:690
+#: src/a11yadbui/presentation/tabs/apps_tab.py:221 src/a11yadbui/presentation/tabs/apps_tab.py:717
 msgid "&Force Stop"
 msgstr ""
 
@@ -69,7 +69,7 @@ msgstr ""
 msgid "&Pair Device"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:167
+#: src/a11yadbui/presentation/tabs/apps_tab.py:168
 msgid "&Refresh"
 msgstr ""
 
@@ -101,7 +101,7 @@ msgstr ""
 msgid "&Test ADB"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:240 src/a11yadbui/presentation/tabs/apps_tab.py:706
+#: src/a11yadbui/presentation/tabs/apps_tab.py:241 src/a11yadbui/presentation/tabs/apps_tab.py:733
 msgid "&Uninstall"
 msgstr ""
 
@@ -117,7 +117,7 @@ msgstr ""
 msgid "&User Guide (F1)"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:225 src/a11yadbui/presentation/tabs/apps_tab.py:694
+#: src/a11yadbui/presentation/tabs/apps_tab.py:226 src/a11yadbui/presentation/tabs/apps_tab.py:721
 msgid "&View Details"
 msgstr ""
 
@@ -280,7 +280,7 @@ msgstr ""
 msgid "Active Device: {serial} [{state}]"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:383
+#: src/a11yadbui/presentation/tabs/apps_tab.py:410
 msgid "Active Device: {serial}. Ready."
 msgstr ""
 
@@ -296,7 +296,7 @@ msgstr ""
 msgid "All (Verbose)"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:161
+#: src/a11yadbui/presentation/tabs/apps_tab.py:162
 msgid "All Applications"
 msgstr ""
 
@@ -316,7 +316,7 @@ msgstr ""
 msgid "Android"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:754
+#: src/a11yadbui/presentation/tabs/apps_tab.py:781
 msgid "Android Package (*.apk);;All Files (*)"
 msgstr ""
 
@@ -336,7 +336,7 @@ msgstr ""
 msgid "Android failed to parse the APK manifest or package structure."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:1013 src/a11yadbui/presentation/tabs/screen_tab.py:396 src/a11yadbui/presentation/tabs/screen_tab.py:466 src/a11yadbui/presentation/tabs/shell_tab.py:488
+#: src/a11yadbui/presentation/tabs/apps_tab.py:1047 src/a11yadbui/presentation/tabs/screen_tab.py:396 src/a11yadbui/presentation/tabs/screen_tab.py:466 src/a11yadbui/presentation/tabs/shell_tab.py:488
 msgid "Another operation is currently running. Please wait."
 msgstr ""
 
@@ -344,11 +344,11 @@ msgstr ""
 msgid "Application &Metadata:"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:179
+#: src/a11yadbui/presentation/tabs/apps_tab.py:180
 msgid "Application / Package"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:680
+#: src/a11yadbui/presentation/tabs/apps_tab.py:707
 msgid "Application Actions"
 msgstr ""
 
@@ -376,11 +376,11 @@ msgstr ""
 msgid "Application Theme"
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:363
+#: src/a11yadbui/application/managers/package_manager.py:489
 msgid "Application data cleared for '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:859
+#: src/a11yadbui/presentation/tabs/apps_tab.py:886
 msgid "Application details are already loading."
 msgstr ""
 
@@ -396,7 +396,7 @@ msgstr ""
 msgid "Application installed successfully."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:140
+#: src/a11yadbui/presentation/tabs/apps_tab.py:141
 msgid "Application list summary"
 msgstr ""
 
@@ -404,11 +404,11 @@ msgstr ""
 msgid "Application: {name}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:95
+#: src/a11yadbui/presentation/tabs/apps_tab.py:96
 msgid "Applications Tab"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:882
+#: src/a11yadbui/presentation/tabs/apps_tab.py:909
 msgid ""
 "Are you sure you want to clear all data for '{name}' ({package})?\n"
 "\n"
@@ -419,7 +419,7 @@ msgstr ""
 msgid "Are you sure you want to completely remove A11yAdbUI and all of its components?"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:962
+#: src/a11yadbui/presentation/tabs/apps_tab.py:990
 msgid ""
 "Are you sure you want to uninstall {app_type} '{name}' ({package})?\n"
 "\n"
@@ -494,11 +494,11 @@ msgstr ""
 msgid "Ca&ncel"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:210
+#: src/a11yadbui/presentation/tabs/apps_tab.py:211
 msgid "Cancel APK installation"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:209
+#: src/a11yadbui/presentation/tabs/apps_tab.py:210
 msgid "Cancel Installati&on"
 msgstr ""
 
@@ -530,7 +530,7 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:307
+#: src/a11yadbui/presentation/tabs/apps_tab.py:326
 msgid "Cancelling installation..."
 msgstr ""
 
@@ -542,7 +542,7 @@ msgstr ""
 msgid "Cannot export logs: manager not initialized."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:469
+#: src/a11yadbui/application/managers/package_manager.py:595
 msgid "Cannot launch '{package_name}': This package does not provide a launchable home-screen activity."
 msgstr ""
 
@@ -614,15 +614,15 @@ msgstr ""
 msgid "Clear &Output"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:230 src/a11yadbui/presentation/tabs/apps_tab.py:698
+#: src/a11yadbui/presentation/tabs/apps_tab.py:231 src/a11yadbui/presentation/tabs/apps_tab.py:725
 msgid "Clear Da&ta"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:890
+#: src/a11yadbui/presentation/tabs/apps_tab.py:917
 msgid "Clear Data"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:888
+#: src/a11yadbui/presentation/tabs/apps_tab.py:915
 msgid "Clear Data - {name}"
 msgstr ""
 
@@ -634,7 +634,7 @@ msgstr ""
 msgid "Clear all text in the output console. Shortcut: Ctrl+L."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:231
+#: src/a11yadbui/presentation/tabs/apps_tab.py:232
 msgid "Clear application data"
 msgstr ""
 
@@ -658,7 +658,7 @@ msgstr ""
 msgid "Clear text in the command input box. Shortcut: Ctrl+K."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:898
+#: src/a11yadbui/presentation/tabs/apps_tab.py:925
 msgid "Clearing data for {name}..."
 msgstr ""
 
@@ -806,7 +806,7 @@ msgstr ""
 msgid "Connection Methods"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:682
+#: src/a11yadbui/presentation/tabs/apps_tab.py:709
 msgid "Context menu for managing the selected application."
 msgstr ""
 
@@ -850,31 +850,43 @@ msgstr ""
 msgid "Copyright: {copyright}"
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:371
+#: src/a11yadbui/application/managers/package_manager.py:497
 msgid "Could not clear data for '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:450
+#: src/a11yadbui/application/managers/package_manager.py:576
 msgid "Could not disable '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:424
+#: src/a11yadbui/application/managers/package_manager.py:550
 msgid "Could not enable '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:396
+#: src/a11yadbui/application/managers/package_manager.py:522
 msgid "Could not force stop '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:486
+#: src/a11yadbui/application/managers/package_manager.py:612
 msgid "Could not launch '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:872
+#: src/a11yadbui/presentation/tabs/apps_tab.py:899
 msgid "Could not load application details: {error}"
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:343
+#: src/a11yadbui/application/managers/package_manager.py:468
+msgid "Could not remove or disable '{package_name}'. This system package is protected by the device firmware and cannot be removed without root access."
+msgstr ""
+
+#: src/a11yadbui/application/managers/package_manager.py:428
+msgid "Could not uninstall '{package_name}' due to system restrictions, so it was disabled for the current user instead."
+msgstr ""
+
+#: src/a11yadbui/application/managers/package_manager.py:451
+msgid "Could not uninstall '{package_name}' due to system restrictions, so it was hidden for the current user instead."
+msgstr ""
+
+#: src/a11yadbui/application/managers/package_manager.py:349
 msgid "Could not uninstall '{package_name}'."
 msgstr ""
 
@@ -902,7 +914,7 @@ msgstr ""
 msgid "Custom Executable"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:235 src/a11yadbui/presentation/tabs/apps_tab.py:671 src/a11yadbui/presentation/tabs/apps_tab.py:660
+#: src/a11yadbui/presentation/tabs/apps_tab.py:236 src/a11yadbui/presentation/tabs/apps_tab.py:698 src/a11yadbui/presentation/tabs/apps_tab.py:687
 msgid "D&isable"
 msgstr ""
 
@@ -930,11 +942,11 @@ msgstr ""
 msgid "Description: {description}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:271
+#: src/a11yadbui/presentation/tabs/apps_tab.py:285
 msgid "Destructive action. Deletes application data and cache."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:273
+#: src/a11yadbui/presentation/tabs/apps_tab.py:287
 msgid "Destructive action. Removes the application from the device."
 msgstr ""
 
@@ -942,7 +954,7 @@ msgstr ""
 msgid "Details - {name}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:862
+#: src/a11yadbui/presentation/tabs/apps_tab.py:889
 msgid "Details loaded for {name}."
 msgstr ""
 
@@ -1014,15 +1026,15 @@ msgstr ""
 msgid "Dialog displaying package details. Read continuous details or copy information."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:923
+#: src/a11yadbui/presentation/tabs/apps_tab.py:950
 msgid "Disable"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:921
+#: src/a11yadbui/presentation/tabs/apps_tab.py:948
 msgid "Disable - {name}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:662
+#: src/a11yadbui/presentation/tabs/apps_tab.py:689
 msgid "Disable application {name}"
 msgstr ""
 
@@ -1030,14 +1042,14 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:915
+#: src/a11yadbui/presentation/tabs/apps_tab.py:942
 msgid ""
 "Disabling '{name}' ({package}) may cause parts of the system or other applications that rely on it to behave unexpectedly.\n"
 "\n"
 "Are you sure you want to disable this application?"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:931
+#: src/a11yadbui/presentation/tabs/apps_tab.py:958
 msgid "Disabling {name}..."
 msgstr ""
 
@@ -1073,7 +1085,7 @@ msgstr ""
 msgid "Disconnection failed."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:417
+#: src/a11yadbui/presentation/tabs/apps_tab.py:444
 msgid "Discovering installed packages..."
 msgstr ""
 
@@ -1113,7 +1125,7 @@ msgstr ""
 msgid "Downloading update: {percent}%"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:665
+#: src/a11yadbui/presentation/tabs/apps_tab.py:692
 msgid "E&nable"
 msgstr ""
 
@@ -1137,7 +1149,7 @@ msgstr ""
 msgid "Emulator"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:667
+#: src/a11yadbui/presentation/tabs/apps_tab.py:694
 msgid "Enable application {name}"
 msgstr ""
 
@@ -1153,11 +1165,11 @@ msgstr ""
 msgid "Enable detailed accessible descriptions, requires restart"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:236
+#: src/a11yadbui/presentation/tabs/apps_tab.py:237
 msgid "Enable or disable application"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:272
+#: src/a11yadbui/presentation/tabs/apps_tab.py:286
 msgid "Enable or disable selected application."
 msgstr ""
 
@@ -1165,7 +1177,7 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:943
+#: src/a11yadbui/presentation/tabs/apps_tab.py:970
 msgid "Enabling {name}..."
 msgstr ""
 
@@ -1369,7 +1381,7 @@ msgstr ""
 msgid "Filter PID..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:163
+#: src/a11yadbui/presentation/tabs/apps_tab.py:164
 msgid "Filter application type"
 msgstr ""
 
@@ -1381,7 +1393,7 @@ msgstr ""
 msgid "Filter logs matching component tag substring."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:151
+#: src/a11yadbui/presentation/tabs/apps_tab.py:152
 msgid "Filter packages by name or package ID..."
 msgstr ""
 
@@ -1389,19 +1401,19 @@ msgstr ""
 msgid "Filter tag..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:221
+#: src/a11yadbui/presentation/tabs/apps_tab.py:222
 msgid "Force stop selected application"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:269
+#: src/a11yadbui/presentation/tabs/apps_tab.py:283
 msgid "Force stop selected application processes."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:390
+#: src/a11yadbui/application/managers/package_manager.py:516
 msgid "Force stopped '{package_name}'."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:821
+#: src/a11yadbui/presentation/tabs/apps_tab.py:848
 msgid "Force stopping {name}..."
 msgstr ""
 
@@ -1457,15 +1469,15 @@ msgstr ""
 msgid "Information explaining automatic discovery of USB debugging devices."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:138
+#: src/a11yadbui/presentation/tabs/apps_tab.py:139
 msgid "Initializing applications view..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:203
+#: src/a11yadbui/presentation/tabs/apps_tab.py:204
 msgid "Install A&PK..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:204
+#: src/a11yadbui/presentation/tabs/apps_tab.py:205
 msgid "Install APK"
 msgstr ""
 
@@ -1493,7 +1505,7 @@ msgstr ""
 msgid "Installation was blocked by device user restrictions or device policy."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:181
+#: src/a11yadbui/presentation/tabs/apps_tab.py:182
 msgid "Installed Android Applications"
 msgstr ""
 
@@ -1505,7 +1517,7 @@ msgstr ""
 msgid "Installing the companion app..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:763
+#: src/a11yadbui/presentation/tabs/apps_tab.py:790
 msgid "Installing {name}..."
 msgstr ""
 
@@ -1529,7 +1541,7 @@ msgstr ""
 msgid "Lang&uage (requires restart):"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:215 src/a11yadbui/presentation/tabs/apps_tab.py:686
+#: src/a11yadbui/presentation/tabs/apps_tab.py:216 src/a11yadbui/presentation/tabs/apps_tab.py:713
 msgid "Launc&h"
 msgstr ""
 
@@ -1537,19 +1549,19 @@ msgstr ""
 msgid "Launch A11yAdbUI"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:216
+#: src/a11yadbui/presentation/tabs/apps_tab.py:217
 msgid "Launch selected application"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:268
+#: src/a11yadbui/presentation/tabs/apps_tab.py:282
 msgid "Launch selected application on the active device."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:480
+#: src/a11yadbui/application/managers/package_manager.py:606
 msgid "Launched '{package_name}' successfully."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:802
+#: src/a11yadbui/presentation/tabs/apps_tab.py:829
 msgid "Launching {name}..."
 msgstr ""
 
@@ -1565,7 +1577,7 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:262
+#: src/a11yadbui/presentation/tabs/apps_tab.py:276
 msgid "List of installed applications. Navigate with Up and Down arrow keys."
 msgstr ""
 
@@ -1573,11 +1585,11 @@ msgstr ""
 msgid "Live status updates for QR code pairing."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:472
+#: src/a11yadbui/presentation/tabs/apps_tab.py:499
 msgid "Loading application icons..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:852 src/a11yadbui/presentation/tabs/apps_tab.py:856
+#: src/a11yadbui/presentation/tabs/apps_tab.py:879 src/a11yadbui/presentation/tabs/apps_tab.py:883
 msgid "Loading details for {name}..."
 msgstr ""
 
@@ -1637,7 +1649,7 @@ msgstr ""
 msgid "Main application window containing navigation tabs and device status."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:257
+#: src/a11yadbui/presentation/tabs/apps_tab.py:271
 msgid "Manage installed Android applications, install APKs, uninstall, and view details."
 msgstr ""
 
@@ -1693,7 +1705,7 @@ msgstr ""
 msgid "No compatible download found for your operating system."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:372
+#: src/a11yadbui/presentation/tabs/apps_tab.py:399
 msgid "No connected Android device selected. Select an active device in the Devices tab."
 msgstr ""
 
@@ -1784,11 +1796,11 @@ msgstr ""
 msgid "Operating System: {system}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:566 src/a11yadbui/presentation/windows/main_window.py:394
+#: src/a11yadbui/presentation/tabs/apps_tab.py:593 src/a11yadbui/presentation/windows/main_window.py:394
 msgid "Operation cancelled."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:541 src/a11yadbui/presentation/tabs/apps_tab.py:529 src/a11yadbui/presentation/windows/main_window.py:388
+#: src/a11yadbui/presentation/tabs/apps_tab.py:568 src/a11yadbui/presentation/tabs/apps_tab.py:556 src/a11yadbui/presentation/windows/main_window.py:388
 msgid "Operation completed successfully."
 msgstr ""
 
@@ -1796,11 +1808,11 @@ msgstr ""
 msgid "Operation completed."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:553 src/a11yadbui/presentation/tabs/apps_tab.py:523 src/a11yadbui/presentation/tabs/screen_tab.py:386 src/a11yadbui/presentation/tabs/screen_tab.py:366 src/a11yadbui/presentation/windows/main_window.py:391 src/a11yadbui/presentation/windows/main_window.py:383
+#: src/a11yadbui/presentation/tabs/apps_tab.py:580 src/a11yadbui/presentation/tabs/apps_tab.py:550 src/a11yadbui/presentation/tabs/screen_tab.py:386 src/a11yadbui/presentation/tabs/screen_tab.py:366 src/a11yadbui/presentation/windows/main_window.py:391 src/a11yadbui/presentation/windows/main_window.py:383
 msgid "Operation failed: {error}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:996 src/a11yadbui/presentation/tabs/apps_tab.py:441 src/a11yadbui/presentation/tabs/screen_tab.py:331
+#: src/a11yadbui/presentation/tabs/apps_tab.py:1030 src/a11yadbui/presentation/tabs/apps_tab.py:468 src/a11yadbui/presentation/tabs/screen_tab.py:331
 msgid "Operation in progress..."
 msgstr ""
 
@@ -1840,15 +1852,19 @@ msgstr ""
 msgid "PNG Images (*.png);;All Files (*.*)"
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:442
+#: src/a11yadbui/application/managers/package_manager.py:568
 msgid "Package '{package_name}' disabled successfully."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:416
+#: src/a11yadbui/application/managers/package_manager.py:542
 msgid "Package '{package_name}' enabled successfully."
 msgstr ""
 
-#: src/a11yadbui/application/managers/package_manager.py:332
+#: src/a11yadbui/application/managers/package_manager.py:404
+msgid "Package '{package_name}' uninstalled for the current user (user 0)."
+msgstr ""
+
+#: src/a11yadbui/application/managers/package_manager.py:337
 msgid "Package '{package_name}' uninstalled successfully."
 msgstr ""
 
@@ -2084,7 +2100,7 @@ msgstr ""
 msgid "Refresh Devices"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:168
+#: src/a11yadbui/presentation/tabs/apps_tab.py:169
 msgid "Refresh applications list"
 msgstr ""
 
@@ -2108,7 +2124,7 @@ msgstr ""
 msgid "Release notes copied to clipboard."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:261
+#: src/a11yadbui/presentation/tabs/apps_tab.py:275
 msgid "Reload installed packages from active device."
 msgstr ""
 
@@ -2195,7 +2211,7 @@ msgstr ""
 msgid "Scan for connected Android devices. Keyboard shortcut: Alt+R."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:433
+#: src/a11yadbui/presentation/tabs/apps_tab.py:460
 msgid "Scanning packages from device..."
 msgstr ""
 
@@ -2259,7 +2275,7 @@ msgstr ""
 msgid "Searc&h:"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:152
+#: src/a11yadbui/presentation/tabs/apps_tab.py:153
 msgid "Search applications"
 msgstr ""
 
@@ -2271,7 +2287,7 @@ msgstr ""
 msgid "Search messages..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:147
+#: src/a11yadbui/presentation/tabs/apps_tab.py:148
 msgid "Search:"
 msgstr ""
 
@@ -2291,7 +2307,7 @@ msgstr ""
 msgid "Select ADB Executable"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:752
+#: src/a11yadbui/presentation/tabs/apps_tab.py:779
 msgid "Select APK to Install"
 msgstr ""
 
@@ -2307,7 +2323,7 @@ msgstr ""
 msgid "Select Screenshot Save Folder"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:263
+#: src/a11yadbui/presentation/tabs/apps_tab.py:277
 msgid "Select and install an APK file onto the device."
 msgstr ""
 
@@ -2387,7 +2403,7 @@ msgstr ""
 msgid "Show only log messages at or above this severity level."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:156
+#: src/a11yadbui/presentation/tabs/apps_tab.py:157
 msgid "Show:"
 msgstr ""
 
@@ -2423,7 +2439,7 @@ msgstr ""
 msgid "State"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:179
+#: src/a11yadbui/presentation/tabs/apps_tab.py:180
 msgid "Status"
 msgstr ""
 
@@ -2483,7 +2499,7 @@ msgstr ""
 msgid "Stop recording and transfer the recorded video to your computer"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:264
+#: src/a11yadbui/presentation/tabs/apps_tab.py:278
 msgid "Stop the APK installation that is in progress. Available only while an installation is running."
 msgstr ""
 
@@ -2511,6 +2527,10 @@ msgstr ""
 msgid "Streaming logcat from {serial}."
 msgstr ""
 
+#: src/a11yadbui/presentation/tabs/apps_tab.py:995
+msgid "Stronger removal commands will be attempted if standard uninstall is rejected."
+msgstr ""
+
 #: src/a11yadbui/presentation/tabs/shell_tab.py:448
 msgid "Success"
 msgstr ""
@@ -2535,7 +2555,7 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:161
+#: src/a11yadbui/presentation/tabs/apps_tab.py:162
 msgid "System Applications"
 msgstr ""
 
@@ -2700,11 +2720,19 @@ msgstr ""
 msgid "Transferring recording from device..."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:179
+#: src/a11yadbui/presentation/tabs/apps_tab.py:250
+msgid "Try stronger removal co&mmands for system apps"
+msgstr ""
+
+#: src/a11yadbui/presentation/tabs/apps_tab.py:253
+msgid "Try stronger removal commands for system apps"
+msgstr ""
+
+#: src/a11yadbui/presentation/tabs/apps_tab.py:180
 msgid "Type"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:260
+#: src/a11yadbui/presentation/tabs/apps_tab.py:274
 msgid "Type text to filter the applications table."
 msgstr ""
 
@@ -2732,19 +2760,19 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:969
+#: src/a11yadbui/presentation/tabs/apps_tab.py:1001
 msgid "Uninstall"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:967
+#: src/a11yadbui/presentation/tabs/apps_tab.py:999
 msgid "Uninstall - {name}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:241
+#: src/a11yadbui/presentation/tabs/apps_tab.py:242
 msgid "Uninstall application"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:977
+#: src/a11yadbui/presentation/tabs/apps_tab.py:1009
 msgid "Uninstalling {name}..."
 msgstr ""
 
@@ -2764,7 +2792,7 @@ msgstr ""
 msgid "Unknown connection failure."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:521 src/a11yadbui/presentation/tabs/logcat_tab.py:325 src/a11yadbui/presentation/windows/main_window.py:382
+#: src/a11yadbui/presentation/tabs/apps_tab.py:548 src/a11yadbui/presentation/tabs/logcat_tab.py:325 src/a11yadbui/presentation/windows/main_window.py:382
 msgid "Unknown error"
 msgstr ""
 
@@ -2820,7 +2848,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:161
+#: src/a11yadbui/presentation/tabs/apps_tab.py:162
 msgid "User Applications"
 msgstr ""
 
@@ -2832,7 +2860,7 @@ msgstr ""
 msgid "Verify the selected ADB executable by checking its version."
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:179
+#: src/a11yadbui/presentation/tabs/apps_tab.py:180
 msgid "Version"
 msgstr ""
 
@@ -2844,11 +2872,11 @@ msgstr ""
 msgid "Version: {version}"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:226
+#: src/a11yadbui/presentation/tabs/apps_tab.py:227
 msgid "View application details"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:270
+#: src/a11yadbui/presentation/tabs/apps_tab.py:284
 msgid "View application details dialog."
 msgstr ""
 
@@ -2886,6 +2914,10 @@ msgstr ""
 
 #: src/a11yadbui/presentation/tabs/logcat_tab.py:219
 msgid "When checked, automatically scroll to the latest log line."
+msgstr ""
+
+#: src/a11yadbui/presentation/tabs/apps_tab.py:288
+msgid "When checked, uninstalling a protected system app also tries stronger non-root commands such as removing or disabling it for the current user."
 msgstr ""
 
 #: src/a11yadbui/presentation/tabs/settings_tab.py:449
@@ -2966,7 +2998,7 @@ msgstr ""
 msgid "e.g. 192.168.1.100"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:961
+#: src/a11yadbui/presentation/tabs/apps_tab.py:989
 msgid "system application"
 msgstr ""
 
@@ -2974,7 +3006,7 @@ msgstr ""
 msgid "unknown error"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:961
+#: src/a11yadbui/presentation/tabs/apps_tab.py:989
 msgid "user application"
 msgstr ""
 
@@ -2990,7 +3022,7 @@ msgstr ""
 msgid "{serial} (Active)"
 msgstr ""
 
-#: src/a11yadbui/presentation/tabs/apps_tab.py:614
+#: src/a11yadbui/presentation/tabs/apps_tab.py:641
 msgid "Showing {shown} of {total} application."
 msgid_plural "Showing {shown} of {total} applications."
 msgstr[0] ""

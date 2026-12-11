@@ -123,3 +123,43 @@ def test_apps_tab_controls_busy_toggle(qapp: QApplication) -> None:
     tab._set_controls_busy(False)
     assert tab.install_btn.isEnabled() is True
     assert tab.refresh_btn.isEnabled() is True
+    assert tab.force_system_uninstall_check.isEnabled() is True
+
+
+def test_apps_tab_force_system_uninstall_checkbox(qapp: QApplication) -> None:
+    """Verify stronger system removal checkbox state and forwarding to PackageManager."""
+    from unittest.mock import patch
+
+    from a11yadbui.presentation.dialogs.confirmation_dialog import ConfirmationDialog
+
+    pkg = PackageInfo(package_name="com.miui.videoplayer", label="Mi Video", is_system_app=True)
+    tab, pkg_mgr, _, _ = _create_test_apps_tab(packages=[pkg])
+    if tab._current_worker is not None:
+        tab._current_worker.join(timeout=2.0)
+    qapp.processEvents()
+
+    assert tab.force_system_uninstall_check.isChecked() is False
+    assert tab.force_system_uninstall_check.isEnabled() is True
+    assert "stronger" in tab.force_system_uninstall_check.accessibleName().lower()
+
+    tab.table.selectRow(0)
+    qapp.processEvents()
+
+    pkg_mgr.uninstall_package = MagicMock(  # type: ignore[method-assign]
+        return_value=OperationResult(success=True, data="Done")
+    )
+    tab.force_system_uninstall_check.setChecked(True)
+
+    with patch.object(ConfirmationDialog, "confirm_action", return_value=True) as mock_confirm:
+        tab.on_uninstall_clicked()
+        assert "stronger removal commands" in mock_confirm.call_args.kwargs["message"].lower()
+
+    if tab._current_worker is not None:
+        tab._current_worker.join(timeout=2.0)
+    qapp.processEvents()
+
+    pkg_mgr.uninstall_package.assert_called_once_with(
+        serial="device123",
+        package_name="com.miui.videoplayer",
+        force_system=True,
+    )
