@@ -56,11 +56,13 @@ def test_inno_setup_script_structure() -> None:
     # 5. Post-install actions
     assert "[Run]" in content
     launch_run = (
-        'Filename: "{app}\\{#MyAppExeName}"; Description: "{cm:LaunchProgram}"; Flags: postinstall'
+        'Filename: "{app}\\{#MyAppExeName}"; Description: "{cm:LaunchProgram}"; '
+        "Flags: postinstall nowait skipifsilent"
     )
-    assert launch_run in content
+    assert f"{launch_run}\n" in content
     website_run = (
-        'Filename: "{#MyAppURL}"; Description: "{cm:VisitWebsite}"; Flags: postinstall shellexec'
+        'Filename: "{#MyAppURL}"; Description: "{cm:VisitWebsite}"; '
+        "Flags: postinstall shellexec skipifsilent unchecked"
     )
     assert website_run in content
 
