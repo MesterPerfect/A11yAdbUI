@@ -1,13 +1,13 @@
 """Apps tab displaying installed Android applications with accessible actions."""
 
 import dataclasses
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from PySide6.QtCore import QObject, QPoint, QSize, Qt, Signal
 from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
-    QCheckBox,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMenu,
+    QMessageBox,
     QPushButton,
     QTableWidgetItem,
     QVBoxLayout,
@@ -245,18 +246,6 @@ class AppsTab(QWidget):
 
         layout.addLayout(actions_layout)
 
-        options_layout = QHBoxLayout()
-        self.force_system_uninstall_check = QCheckBox(
-            _("Try stronger removal co&mmands for system apps"), self
-        )
-        self.force_system_uninstall_check.setAccessibleName(
-            _("Try stronger removal commands for system apps")
-        )
-        self.force_system_uninstall_check.setChecked(False)
-        options_layout.addWidget(self.force_system_uninstall_check)
-        options_layout.addStretch()
-        layout.addLayout(options_layout)
-
         self.apply_detailed_descriptions(self._enable_detailed_descriptions)
 
     def dispose(self) -> None:
@@ -285,10 +274,6 @@ class AppsTab(QWidget):
             self.clear_data_btn: _("Destructive action. Deletes application data and cache."),
             self.toggle_enable_btn: _("Enable or disable selected application."),
             self.uninstall_btn: _("Destructive action. Removes the application from the device."),
-            self.force_system_uninstall_check: _(
-                "When checked, uninstalling a protected system app also tries stronger "
-                "non-root commands such as removing or disabling it for the current user."
-            ),
         }
         apply_accessible_descriptions(descriptions, enabled=enabled)
 
@@ -312,7 +297,6 @@ class AppsTab(QWidget):
             self.install_btn.setEnabled(is_connected)
             self.search_input.setEnabled(is_connected)
             self.type_combo.setEnabled(is_connected)
-            self.force_system_uninstall_check.setEnabled(is_connected)
             self._on_table_selection_changed()
             self._focus_keeper.restore(alternatives=[self.install_btn])
 
@@ -335,7 +319,6 @@ class AppsTab(QWidget):
             self.clear_data_btn,
             self.toggle_enable_btn,
             self.uninstall_btn,
-            self.force_system_uninstall_check,
         ]
 
     def _subscribe_events(self) -> None:
@@ -379,19 +362,12 @@ class AppsTab(QWidget):
         is_connected = device is not None and device.state == DeviceState.CONNECTED
         if not is_connected:
             self._focus_keeper.park(
-                [
-                    self.refresh_btn,
-                    self.install_btn,
-                    self.search_input,
-                    self.type_combo,
-                    self.force_system_uninstall_check,
-                ]
+                [self.refresh_btn, self.install_btn, self.search_input, self.type_combo]
             )
         self.refresh_btn.setEnabled(is_connected)
         self.install_btn.setEnabled(is_connected)
         self.search_input.setEnabled(is_connected)
         self.type_combo.setEnabled(is_connected)
-        self.force_system_uninstall_check.setEnabled(is_connected)
 
         if not is_connected or device is None:
             self._clear_packages()
@@ -549,6 +525,13 @@ class AppsTab(QWidget):
                 self._set_status_message(
                     _("Operation failed: {error}").format(error=err_msg), is_alert=True
                 )
+                if op.type == "uninstall_package":
+                    details = (
+                        result.error.technical_details
+                        if result.error and result.error.technical_details
+                        else ""
+                    )
+                    self._show_uninstall_result(success=False, message=err_msg, details=details)
             else:
                 success_msg = (
                     result.data
@@ -564,6 +547,8 @@ class AppsTab(QWidget):
                     "clear_data",
                 }:
                     self.refresh_packages(silent=True)
+                if op.type == "uninstall_package":
+                    self._show_uninstall_result(success=True, message=success_msg)
         else:
             self._set_status_message(_("Operation completed successfully."), is_alert=True)
         self._run_pending_refresh()
@@ -577,8 +562,33 @@ class AppsTab(QWidget):
         self._list_op_serials.pop(op_id, None)
         self._clear_install_op(op_id)
         self._set_controls_busy(False)
-        self._set_status_message(_("Operation failed: {error}").format(error=error), is_alert=True)
+        fail_msg = _("Operation failed: {error}").format(error=error)
+        self._set_status_message(fail_msg, is_alert=True)
+        op = self.operation_manager.get_operation(op_id) if self.operation_manager else None
+        if op and op.type == "uninstall_package":
+            self._show_uninstall_result(success=False, message=fail_msg)
         self._run_pending_refresh()
+
+    def _show_uninstall_result(
+        self,
+        *,
+        success: bool,
+        message: str,
+        details: str = "",
+    ) -> None:
+        """Display uninstall outcome and optional technical details in a message box."""
+        box = QMessageBox(self)
+        box.setTextFormat(Qt.TextFormat.PlainText)
+        if success:
+            box.setIcon(QMessageBox.Icon.Information)
+            box.setWindowTitle(_("Uninstall Complete"))
+            box.setText(message)
+        else:
+            box.setIcon(QMessageBox.Icon.Warning)
+            box.setWindowTitle(_("Uninstall Failed"))
+            body = f"{message}\n\n{_('Technical details:')}\n{details}" if details else message
+            box.setText(body)
+        box.exec()
 
     def _clear_install_op(self, op_id: str) -> None:
         if op_id == self._install_op_id:
@@ -803,17 +813,39 @@ class AppsTab(QWidget):
         self.cancel_install_btn.setEnabled(True)
         self._run_async_operation(op, task)
 
-    def _confirm_destructive(self, *, title: str, message: str, confirm_text: str) -> bool:
+    def _confirm_destructive(
+        self,
+        *,
+        title: str,
+        message: str,
+        confirm_text: str,
+        checkbox_text: str | None = None,
+        checkbox_checked: bool = False,
+        checkbox_description: str | None = None,
+        on_checkbox_result: Callable[[bool], None] | None = None,
+    ) -> bool:
         """Ask for confirmation unless the user disabled confirmations in Settings."""
         if self.settings_manager is not None:
             if not self.settings_manager.get_settings().confirm_destructive_actions:
                 return True
+        if checkbox_text is None:
+            return ConfirmationDialog.confirm_action(
+                parent=self,
+                title=title,
+                message=message,
+                confirm_text=confirm_text,
+                enable_detailed_descriptions=self._enable_detailed_descriptions,
+            )
         return ConfirmationDialog.confirm_action(
             parent=self,
             title=title,
             message=message,
             confirm_text=confirm_text,
             enable_detailed_descriptions=self._enable_detailed_descriptions,
+            checkbox_text=checkbox_text,
+            checkbox_checked=checkbox_checked,
+            checkbox_description=checkbox_description,
+            on_checkbox_result=on_checkbox_result,
         )
 
     def on_launch_clicked(self) -> None:
@@ -985,20 +1017,27 @@ class AppsTab(QWidget):
         if not pkg or not serial or not self.package_manager or not self.operation_manager:
             return
 
-        force_system = self.force_system_uninstall_check.isChecked()
+        force_system = False
+
+        def _record_force_system(checked: bool) -> None:
+            nonlocal force_system
+            force_system = checked
+
         app_desc = _("system application") if pkg.is_system_app else _("user application")
         msg = _(
             "Are you sure you want to uninstall {app_type} '{name}' ({package})?\n\n"
             "The application and its associated user data will be removed from this device."
         ).format(app_type=app_desc, name=pkg.display_name, package=pkg.package_name)
-        if force_system:
-            msg += "\n\n" + _(
-                "Stronger removal commands will be attempted if standard uninstall is rejected."
-            )
         confirmed = self._confirm_destructive(
             title=_("Uninstall - {name}").format(name=pkg.display_name),
             message=msg,
             confirm_text=_("Uninstall"),
+            checkbox_text=_("Try stronger removal co&mmands for system apps"),
+            checkbox_description=_(
+                "When checked, uninstalling a protected system app also tries stronger "
+                "non-root commands such as removing or disabling it for the current user."
+            ),
+            on_checkbox_result=_record_force_system,
         )
         if not confirmed:
             return

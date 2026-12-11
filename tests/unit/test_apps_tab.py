@@ -123,12 +123,72 @@ def test_apps_tab_controls_busy_toggle(qapp: QApplication) -> None:
     tab._set_controls_busy(False)
     assert tab.install_btn.isEnabled() is True
     assert tab.refresh_btn.isEnabled() is True
-    assert tab.force_system_uninstall_check.isEnabled() is True
 
 
-def test_apps_tab_force_system_uninstall_checkbox(qapp: QApplication) -> None:
-    """Verify stronger system removal checkbox state and forwarding to PackageManager."""
+def test_confirmation_dialog_optional_checkbox_accessibility(qapp: QApplication) -> None:
+    """ConfirmationDialog supports an optional accessible checkbox and description."""
     from unittest.mock import patch
+
+    from PySide6.QtWidgets import QDialog
+
+    from a11yadbui.presentation.dialogs.confirmation_dialog import ConfirmationDialog
+
+    dlg = ConfirmationDialog(
+        title="Uninstall - Mi Video",
+        message="Confirm uninstall",
+        confirm_button_text="Uninstall",
+        checkbox_text="Try stronger removal co&mmands for system apps",
+        checkbox_description="Tries user-0 removal and disable fallbacks.",
+        enable_detailed_descriptions=True,
+    )
+    assert dlg.option_checkbox is not None
+    assert dlg.option_checked is False
+    assert dlg.option_checkbox.accessibleName() == "Try stronger removal commands for system apps"
+    assert "user-0" in dlg.option_checkbox.accessibleDescription()
+
+    dlg.apply_detailed_descriptions(False)
+    assert dlg.option_checkbox.accessibleDescription() == ""
+
+    dlg.option_checkbox.setChecked(True)
+    assert dlg.option_checked is True
+
+    results: list[bool] = []
+    with patch.object(ConfirmationDialog, "exec", return_value=QDialog.DialogCode.Accepted):
+        accepted = ConfirmationDialog.confirm_action(
+            parent=None,
+            title="t",
+            message="m",
+            checkbox_text="Try &option",
+            checkbox_checked=True,
+            on_checkbox_result=results.append,
+        )
+    assert accepted is True
+    assert results == [True]
+
+
+def _capture_msgboxes():  # type: ignore[no-untyped-def]
+    from unittest.mock import patch
+
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QMessageBox
+
+    real_cls = QMessageBox
+    captured: list[tuple[str, str, QMessageBox.Icon, Qt.TextFormat]] = []
+
+    class RecordingMessageBox(real_cls):  # type: ignore[misc, valid-type]
+        def exec(self) -> int:
+            captured.append((self.windowTitle(), self.text(), self.icon(), self.textFormat()))
+            return int(real_cls.StandardButton.Ok)
+
+    return captured, patch("a11yadbui.presentation.tabs.apps_tab.QMessageBox", RecordingMessageBox)
+
+
+def test_apps_tab_uninstall_dialog_checkbox_and_msgbox(qapp: QApplication) -> None:
+    """Uninstall shows checkbox in dialog, forwards choice, and displays result in QMessageBox."""
+    from unittest.mock import patch
+
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QMessageBox
 
     from a11yadbui.presentation.dialogs.confirmation_dialog import ConfirmationDialog
 
@@ -138,28 +198,82 @@ def test_apps_tab_force_system_uninstall_checkbox(qapp: QApplication) -> None:
         tab._current_worker.join(timeout=2.0)
     qapp.processEvents()
 
-    assert tab.force_system_uninstall_check.isChecked() is False
-    assert tab.force_system_uninstall_check.isEnabled() is True
-    assert "stronger" in tab.force_system_uninstall_check.accessibleName().lower()
+    assert not hasattr(tab, "force_system_uninstall_check")
 
     tab.table.selectRow(0)
     qapp.processEvents()
 
     pkg_mgr.uninstall_package = MagicMock(  # type: ignore[method-assign]
-        return_value=OperationResult(success=True, data="Done")
+        return_value=OperationResult(
+            success=True,
+            data="Package 'com.miui.videoplayer' uninstalled for the current user (user 0).",
+        )
     )
-    tab.force_system_uninstall_check.setChecked(True)
 
-    with patch.object(ConfirmationDialog, "confirm_action", return_value=True) as mock_confirm:
+    def _fake_confirm(*args: object, **kwargs: object) -> bool:
+        assert "stronger removal" in str(kwargs.get("checkbox_text", "")).lower()
+        cb = kwargs.get("on_checkbox_result")
+        if callable(cb):
+            cb(True)
+        return True
+
+    shown_boxes, msgbox_patch = _capture_msgboxes()
+
+    with (
+        patch.object(ConfirmationDialog, "confirm_action", side_effect=_fake_confirm),
+        msgbox_patch,
+    ):
         tab.on_uninstall_clicked()
-        assert "stronger removal commands" in mock_confirm.call_args.kwargs["message"].lower()
-
-    if tab._current_worker is not None:
-        tab._current_worker.join(timeout=2.0)
-    qapp.processEvents()
+        if tab._current_worker is not None:
+            tab._current_worker.join(timeout=2.0)
+        qapp.processEvents()
 
     pkg_mgr.uninstall_package.assert_called_once_with(
         serial="device123",
         package_name="com.miui.videoplayer",
         force_system=True,
     )
+    assert len(shown_boxes) == 1
+    title, body, icon, fmt = shown_boxes[0]
+    assert title == "Uninstall Complete"
+    assert "user 0" in body
+    assert icon == QMessageBox.Icon.Information
+    assert fmt == Qt.TextFormat.PlainText
+
+
+def test_apps_tab_uninstall_failure_shows_details_in_msgbox(qapp: QApplication) -> None:
+    """Failed uninstall displays both summary error and technical details in QMessageBox."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QMessageBox
+
+    pkg = PackageInfo(package_name="com.miui.videoplayer", label="Mi Video", is_system_app=True)
+    tab, _, op_mgr, _ = _create_test_apps_tab(packages=[pkg])
+    if tab._current_worker is not None:
+        tab._current_worker.join(timeout=2.0)
+    qapp.processEvents()
+
+    op = op_mgr.create_operation(
+        type="uninstall_package", cancellable=False, message="Uninstalling"
+    )
+    tab._active_op_ids.add(op.id)
+
+    shown_boxes, msgbox_patch = _capture_msgboxes()
+
+    fail_result = OperationResult(
+        success=False,
+        error=OperationError(
+            message="Could not remove or disable 'com.miui.videoplayer'.",
+            technical_details="pm uninstall --user 0: Failure [-1000]",
+        ),
+    )
+
+    with msgbox_patch:
+        tab._on_operation_completed_ui(op.id, fail_result)
+
+    assert len(shown_boxes) == 1
+    title, body, icon, fmt = shown_boxes[0]
+    assert title == "Uninstall Failed"
+    assert "Could not remove or disable 'com.miui.videoplayer'." in body
+    assert "pm uninstall --user 0: Failure [-1000]" in body
+    assert icon == QMessageBox.Icon.Warning
+    assert fmt == Qt.TextFormat.PlainText
