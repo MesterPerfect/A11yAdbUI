@@ -67,7 +67,7 @@ msgstr "سجل النظام (&L)"
 msgid "&Not Now"
 msgstr "ليس الآن (&N)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:274
+#: src/a11yadbui/presentation/tabs/devices_tab.py:300
 msgid "&Pair Device"
 msgstr "اقتران الجهاز (&P)"
 
@@ -75,7 +75,7 @@ msgstr "اقتران الجهاز (&P)"
 msgid "&Refresh"
 msgstr "تحديث (&R)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:129
+#: src/a11yadbui/presentation/tabs/devices_tab.py:131
 msgid "&Refresh Devices"
 msgstr "تحديث الأجهزة (&R)"
 
@@ -131,15 +131,15 @@ msgstr "مستجدات البرنامج (&W) (F2)"
 msgid "--- ADB Version Output ---"
 msgstr "--- مخرجات إصدار ADB ---"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:260
+#: src/a11yadbui/presentation/tabs/devices_tab.py:286
 msgid "6 digits"
 msgstr "6 أرقام"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:257
+#: src/a11yadbui/presentation/tabs/devices_tab.py:283
 msgid "6-Digit Pairin&g Code:"
 msgstr "رمز الاقتران المكون من 6 أرقام (&G):"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:261
+#: src/a11yadbui/presentation/tabs/devices_tab.py:287
 msgid "6-Digit Wi-Fi Pairing Code"
 msgstr "رمز الاقتران عبر Wi-Fi المكون من 6 أرقام"
 
@@ -161,7 +161,7 @@ msgstr ""
 msgid "A newer version of this application is already installed. Android does not permit installing older versions without uninstalling first."
 msgstr "هناك إصدار أحدث من هذا التطبيق مثبت بالفعل. لا يسمح أندرويد بتثبيت إصدار أقدم دون إلغاء تثبيت الإصدار الحالي أولاً."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:620 src/a11yadbui/presentation/tabs/devices_tab.py:675
+#: src/a11yadbui/presentation/tabs/devices_tab.py:659 src/a11yadbui/presentation/tabs/devices_tab.py:714
 msgid "A wireless operation is already running."
 msgstr "توجد عملية لاسلكية قيد التشغيل بالفعل."
 
@@ -753,19 +753,19 @@ msgstr "تأكيد ومتابعة {action}."
 msgid "Confirmation description"
 msgstr "وصف التأكيد"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:201
+#: src/a11yadbui/presentation/tabs/devices_tab.py:222
 msgid "Connect &Wirelessly"
 msgstr "اتصال لاسلكي (&W)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:202
+#: src/a11yadbui/presentation/tabs/devices_tab.py:223
 msgid "Connect Wirelessly"
 msgstr "اتصال لاسلكي"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:171
+#: src/a11yadbui/presentation/tabs/devices_tab.py:192
 msgid "Connect to or disconnect from an Android device over your Wi-Fi network."
 msgstr "الاتصال بجهاز أندرويد أو قطع الاتصال به عبر شبكة Wi-Fi."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:341
+#: src/a11yadbui/presentation/tabs/devices_tab.py:375
 msgid "Connect to the Android device at the specified IP address and port."
 msgstr "الاتصال بجهاز أندرويد عبر عنوان IP والمنفذ المحددين."
 
@@ -773,11 +773,11 @@ msgstr "الاتصال بجهاز أندرويد عبر عنوان IP والمن
 msgid "Connected / Authorized"
 msgstr "متصل / مصرح"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:145
+#: src/a11yadbui/presentation/tabs/devices_tab.py:148
 msgid "Connected Android Devices"
 msgstr "أجهزة أندرويد المتصلة"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:115 src/a11yadbui/presentation/tabs/devices_tab.py:116
+#: src/a11yadbui/presentation/tabs/devices_tab.py:117 src/a11yadbui/presentation/tabs/devices_tab.py:118
 msgid "Connected Devices & Discovery"
 msgstr "الأجهزة المتصلة واكتشاف الأجهزة"
 
@@ -789,7 +789,7 @@ msgstr "حالة الجهاز المتصل"
 msgid "Connected to the companion app. Loading app names and icons."
 msgstr "تم الاتصال بالتطبيق المرافق. جارٍ تحميل أسماء التطبيقات وأيقوناتها."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:600 src/a11yadbui/presentation/tabs/devices_tab.py:617
+#: src/a11yadbui/presentation/tabs/devices_tab.py:639 src/a11yadbui/presentation/tabs/devices_tab.py:656
 msgid "Connecting to {target}..."
 msgstr "جارٍ الاتصال بـ {target}..."
 
@@ -797,9 +797,13 @@ msgstr "جارٍ الاتصال بـ {target}..."
 msgid "Connecting..."
 msgstr "جارٍ الاتصال..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:144
+#: src/a11yadbui/presentation/tabs/devices_tab.py:147
 msgid "Connection"
 msgstr "الاتصال"
+
+#: src/a11yadbui/presentation/tabs/devices_tab.py:157
+msgid "Connection Methods"
+msgstr "طرق الاتصال"
 
 #: src/a11yadbui/presentation/tabs/apps_tab.py:682
 msgid "Context menu for managing the selected application."
@@ -941,11 +945,11 @@ msgstr "تفاصيل - {name}"
 msgid "Details loaded for {name}."
 msgstr "تم تحميل تفاصيل {name}."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:179
+#: src/a11yadbui/presentation/tabs/devices_tab.py:200
 msgid "Device IP / &Host:"
 msgstr "عنوان IP / اسم المضيف للجهاز (&H):"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:182
+#: src/a11yadbui/presentation/tabs/devices_tab.py:203
 msgid "Device IP Address or Hostname"
 msgstr "عنوان IP أو اسم المضيف للجهاز"
 
@@ -965,7 +969,7 @@ msgstr "تم فصل الجهاز أثناء التسجيل. تم إيقاف ال
 msgid "Device disconnected during recording. Recording was aborted. Temporary file may remain on device."
 msgstr "تم فصل الجهاز أثناء التسجيل. تم إيقاف التسجيل. قد يبقى ملف مؤقت على الجهاز."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:523 src/a11yadbui/presentation/tabs/devices_tab.py:579 src/a11yadbui/presentation/tabs/devices_tab.py:635 src/a11yadbui/presentation/tabs/devices_tab.py:696 src/a11yadbui/presentation/tabs/devices_tab.py:760
+#: src/a11yadbui/presentation/tabs/devices_tab.py:562 src/a11yadbui/presentation/tabs/devices_tab.py:618 src/a11yadbui/presentation/tabs/devices_tab.py:674 src/a11yadbui/presentation/tabs/devices_tab.py:735 src/a11yadbui/presentation/tabs/devices_tab.py:799
 msgid "Device manager unavailable."
 msgstr "مدير الأجهزة غير متوفر."
 
@@ -973,7 +977,7 @@ msgstr "مدير الأجهزة غير متوفر."
 msgid "Device status banner"
 msgstr "شريط حالة الجهاز"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:124
+#: src/a11yadbui/presentation/tabs/devices_tab.py:126
 msgid "Device status summary"
 msgstr "ملخص حالة الجهاز"
 
@@ -997,7 +1001,7 @@ msgstr "الجهاز: لا يوجد"
 msgid "Device: {serial} ({model})"
 msgstr "الجهاز: {serial} ({model})"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:85
+#: src/a11yadbui/presentation/tabs/devices_tab.py:87
 msgid "Devices Tab"
 msgstr "تبويب الأجهزة"
 
@@ -1039,15 +1043,15 @@ msgstr ""
 msgid "Disabling {name}..."
 msgstr "جارٍ تعطيل {name}..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:205
+#: src/a11yadbui/presentation/tabs/devices_tab.py:226
 msgid "Disco&nnect Wireless"
 msgstr "قطع الاتصال اللاسلكي (&N)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:206
+#: src/a11yadbui/presentation/tabs/devices_tab.py:227
 msgid "Disconnect Wireless"
 msgstr "قطع الاتصال اللاسلكي"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:344
+#: src/a11yadbui/presentation/tabs/devices_tab.py:378
 msgid "Disconnect the specified wireless device or all wireless devices."
 msgstr "قطع الاتصال بالجهاز اللاسلكي المحدد أو بكافة الأجهزة اللاسلكية."
 
@@ -1063,7 +1067,7 @@ msgstr "تم قطع الاتصال بكافة الأجهزة اللاسلكية.
 msgid "Disconnected from {target}"
 msgstr "تم قطع الاتصال بـ {target}"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:656 src/a11yadbui/presentation/tabs/devices_tab.py:672
+#: src/a11yadbui/presentation/tabs/devices_tab.py:695 src/a11yadbui/presentation/tabs/devices_tab.py:711
 msgid "Disconnecting wireless device..."
 msgstr "جارٍ قطع الاتصال بالجهاز اللاسلكي..."
 
@@ -1131,7 +1135,7 @@ msgstr "الوقت المنقضي: 00:00"
 msgid "Elapsed Time: {minutes:02d}:{seconds:02d}"
 msgstr "الوقت المنقضي: {minutes:02d}:{seconds:02d}"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:571
+#: src/a11yadbui/presentation/tabs/devices_tab.py:610
 msgid "Emulator"
 msgstr "محاكي"
 
@@ -1167,7 +1171,7 @@ msgstr "مفعل"
 msgid "Enabling {name}..."
 msgstr "جارٍ تفعيل {name}..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:353
+#: src/a11yadbui/presentation/tabs/devices_tab.py:387
 msgid "Enter IP address displayed in Wireless Debugging pairing dialog on device."
 msgstr "أدخل عنوان IP المعروض في نافذة اقتران تصحيح الأخطاء اللاسلكي على الجهاز."
 
@@ -1179,11 +1183,11 @@ msgstr "أدخل الأمر هنا... (اضغط Enter للتنفيذ)"
 msgid "Enter command. Press Enter or Ctrl+Enter to execute, Up/Down arrow keys to navigate history."
 msgstr "أدخل الأمر. اضغط Enter أو Ctrl+Enter للتنفيذ، ومفتاحي السهم للأعلى وللأسفل لتصفح السجل."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:359
+#: src/a11yadbui/presentation/tabs/devices_tab.py:393
 msgid "Enter the 6-digit numeric pairing code displayed on device screen."
 msgstr "أدخل رمز الاقتران الرقمي المكون من 6 أرقام والمعروض على شاشة الجهاز."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:337
+#: src/a11yadbui/presentation/tabs/devices_tab.py:371
 msgid "Enter the IPv4 address or hostname of the target Android device."
 msgstr "أدخل عنوان IPv4 أو اسم المضيف لجهاز أندرويد المستهدف."
 
@@ -1215,15 +1219,15 @@ msgstr "خطأ: يتطلب الأمر '{command}' جهاز أندرويد متص
 msgid "Error: Command is empty."
 msgstr "خطأ: الأمر فارغ."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:432
+#: src/a11yadbui/presentation/tabs/devices_tab.py:466
 msgid "Error: Companion app installer is unavailable."
 msgstr "خطأ: مثبّت التطبيق المرافق غير متاح."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:419
+#: src/a11yadbui/presentation/tabs/devices_tab.py:453
 msgid "Error: Device manager unavailable."
 msgstr "خطأ: مدير الأجهزة غير متاح."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:425
+#: src/a11yadbui/presentation/tabs/devices_tab.py:459
 msgid "Error: Please connect and select an Android device first."
 msgstr "خطأ: يرجى توصيل جهاز أندرويد وتحديده أولاً."
 
@@ -1235,7 +1239,7 @@ msgstr "خطأ: يتطلب استخدام الأنابيب وإعادة التو
 msgid "Error: Shell command is empty."
 msgstr "خطأ: أمر الطرفية فارغ."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:357 src/a11yadbui/presentation/tabs/devices_tab.py:688 src/a11yadbui/presentation/tabs/devices_tab.py:780 src/a11yadbui/presentation/tabs/settings_tab.py:750
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:357 src/a11yadbui/presentation/tabs/devices_tab.py:727 src/a11yadbui/presentation/tabs/devices_tab.py:819 src/a11yadbui/presentation/tabs/settings_tab.py:750
 msgid "Error: {message}"
 msgstr "خطأ: {message}"
 
@@ -1255,7 +1259,7 @@ msgstr "تنفيذ أوامر ADB والوصول إلى طرفية جهاز أن
 msgid "Execute command"
 msgstr "تنفيذ الأمر"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:362
+#: src/a11yadbui/presentation/tabs/devices_tab.py:396
 msgid "Execute secure wireless pairing with the Android 11+ device."
 msgstr "تنفيذ الاقتران اللاسلكي الآمن بجهاز أندرويد 11+."
 
@@ -1447,7 +1451,11 @@ msgstr "لا يمكن أن يكون عنوان IP أو اسم المضيف فا�
 msgid "Info"
 msgstr "معلومات (Info)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:331
+#: src/a11yadbui/presentation/tabs/devices_tab.py:364
+msgid "Information about connecting Android devices via USB cable."
+msgstr "معلومات حول توصيل أجهزة أندرويد عبر كابل USB."
+
+#: src/a11yadbui/presentation/tabs/devices_tab.py:365
 msgid "Information explaining automatic discovery of USB debugging devices."
 msgstr "معلومات تشرح الاكتشاف التلقائي لأجهزة تصحيح أخطاء USB."
 
@@ -1463,15 +1471,15 @@ msgstr "تثبيت APK (&P)..."
 msgid "Install APK"
 msgstr "تثبيت APK"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:134
+#: src/a11yadbui/presentation/tabs/devices_tab.py:136
 msgid "Install Co&mpanion App"
 msgstr "تثبيت التطبيق المرافق (&M)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:135
+#: src/a11yadbui/presentation/tabs/devices_tab.py:137
 msgid "Install Companion App"
 msgstr "تثبيت التطبيق المرافق"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:321
+#: src/a11yadbui/presentation/tabs/devices_tab.py:349
 msgid "Install or update the A11yAdbUI Android Bridge companion app on the selected device."
 msgstr "تثبيت أو تحديث التطبيق المرافق A11yAdbUI Android Bridge على الجهاز المحدد."
 
@@ -1655,7 +1663,7 @@ msgstr "أمر ADB الفرعي مفقود بعد 'adb'."
 msgid "Missing ADB subcommand."
 msgstr "أمر ADB الفرعي مفقود."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:144
+#: src/a11yadbui/presentation/tabs/devices_tab.py:147
 msgid "Model"
 msgstr "الطراز"
 
@@ -1671,7 +1679,7 @@ msgstr "مربع حوار يتوفر تحديث جديد"
 msgid "No ADB output available."
 msgstr "لا تتوفر مخرجات من ADB."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:530
+#: src/a11yadbui/presentation/tabs/devices_tab.py:569
 msgid "No Android devices connected."
 msgstr "لا توجد أجهزة أندرويد متصلة."
 
@@ -1703,7 +1711,7 @@ msgstr "لا يوجد جهاز متصل. يمكن فقط تشغيل أوامر A
 msgid "No device connected. Screen tools require an active Android device."
 msgstr "لا يوجد جهاز متصل. تتطلب أدوات الشاشة جهاز أندرويد نشطاً."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:122
+#: src/a11yadbui/presentation/tabs/devices_tab.py:124
 msgid "No devices detected."
 msgstr "لم يتم اكتشاف أجهزة."
 
@@ -1723,7 +1731,7 @@ msgstr "غير مسجل"
 msgid "Not available"
 msgstr "غير متوفر"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:152
+#: src/a11yadbui/presentation/tabs/devices_tab.py:169
 msgid "Note: Devices connected via USB cable are discovered automatically when USB Debugging is enabled on the device."
 msgstr "ملاحظة: يتم اكتشاف الأجهزة المتصلة عبر كابل USB تلقائياً عند تفعيل تصحيح أخطاء USB على الجهاز."
 
@@ -1761,7 +1769,7 @@ msgstr "فتح مستجدات البرنامج في المتصفح"
 msgid "Open What's New release notes in your default web browser. Shortcut: F2."
 msgstr "فتح ملاحظات مستجدات البرنامج في متصفح الويب الافتراضي. الاختصار: F2."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:363
+#: src/a11yadbui/presentation/tabs/devices_tab.py:397
 msgid "Open a QR code dialog to pair with an Android 11+ device by scanning it."
 msgstr "فتح نافذة رمز QR للاقتران بجهاز أندرويد 11+ عبر مسحه بالكاميرا."
 
@@ -1805,7 +1813,7 @@ msgstr "العملية قيد التنفيذ: {op_type}..."
 msgid "Operation started..."
 msgstr "بدأت العملية..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:572
+#: src/a11yadbui/presentation/tabs/devices_tab.py:611
 msgid "Other ({connection_type})"
 msgstr "أخرى ({connection_type})"
 
@@ -1825,7 +1833,7 @@ msgstr "المخرجات:"
 msgid "P&ID:"
 msgstr "معرف العملية (PID) (&I):"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:185
+#: src/a11yadbui/presentation/tabs/devices_tab.py:206
 msgid "P&ort:"
 msgstr "المنفذ (&O):"
 
@@ -1849,7 +1857,7 @@ msgstr "تم إلغاء تثبيت الحزمة '{package_name}' بنجاح."
 msgid "Package ID: {package}"
 msgstr "معرف الحزمة: {package}"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:275
+#: src/a11yadbui/presentation/tabs/devices_tab.py:301
 msgid "Pair Device"
 msgstr "اقتران الجهاز"
 
@@ -1857,15 +1865,15 @@ msgstr "اقتران الجهاز"
 msgid "Pair Device with QR Code"
 msgstr "اقتران الجهاز عبر رمز QR"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:278
+#: src/a11yadbui/presentation/tabs/devices_tab.py:304
 msgid "Pair with &QR Code..."
 msgstr "الاقتران عبر رمز QR (&Q)..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:279
+#: src/a11yadbui/presentation/tabs/devices_tab.py:305
 msgid "Pair with QR Code"
 msgstr "الاقتران عبر رمز QR"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:231
+#: src/a11yadbui/presentation/tabs/devices_tab.py:257
 msgid "Pair with an Android 11+ device using the 6-digit Wi-Fi pairing code displayed under Developer Options > Wireless Debugging > Pair device with pairing code."
 msgstr "الاقتران بجهاز أندرويد 11+ باستخدام رمز الاقتران المكون من 6 أرقام والمعروض في خيارات المطور > تصحيح الأخطاء اللاسلكي > اقتران الجهاز برمز الاقتران."
 
@@ -1877,23 +1885,23 @@ msgstr "تم الاقتران بـ {target}. إذا لم يتصل الجهاز �
 msgid "Paired with {target}. Waiting for connection..."
 msgstr "تم الاقتران بـ {target}. جارٍ انتظار الاتصال..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:243
+#: src/a11yadbui/presentation/tabs/devices_tab.py:269
 msgid "Pairing &IP / Host:"
 msgstr "عنوان IP / اسم المضيف للاقتران (&I):"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:246
+#: src/a11yadbui/presentation/tabs/devices_tab.py:272
 msgid "Pairing IP Address or Hostname"
 msgstr "عنوان IP أو اسم المضيف للاقتران"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:249
+#: src/a11yadbui/presentation/tabs/devices_tab.py:275
 msgid "Pairing Por&t:"
 msgstr "منفذ الاقتران (&T):"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:254
+#: src/a11yadbui/presentation/tabs/devices_tab.py:280
 msgid "Pairing Port"
 msgstr "منفذ الاقتران"
 
-#: src/a11yadbui/application/managers/device_manager.py:369 src/a11yadbui/presentation/tabs/devices_tab.py:713
+#: src/a11yadbui/application/managers/device_manager.py:369 src/a11yadbui/presentation/tabs/devices_tab.py:752
 msgid "Pairing code must be exactly 6 numeric digits."
 msgstr "يجب أن يتكون رمز الاقتران من 6 أرقام بالضبط."
 
@@ -1901,15 +1909,15 @@ msgstr "يجب أن يتكون رمز الاقتران من 6 أرقام بال�
 msgid "Pairing failed."
 msgstr "فشل الاقتران."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:739
+#: src/a11yadbui/presentation/tabs/devices_tab.py:778
 msgid "Pairing is already in progress."
 msgstr "الاقتران قيد التنفيذ بالفعل."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:351 src/a11yadbui/presentation/tabs/devices_tab.py:748
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:351 src/a11yadbui/presentation/tabs/devices_tab.py:787
 msgid "Pairing successful! Secure pairing is established."
 msgstr "نجح الاقتران! تم إنشاء الاقتران الآمن بنجاح."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:720 src/a11yadbui/presentation/tabs/devices_tab.py:736
+#: src/a11yadbui/presentation/tabs/devices_tab.py:759 src/a11yadbui/presentation/tabs/devices_tab.py:775
 msgid "Pairing with {target}..."
 msgstr "جارٍ الاقتران بـ {target}..."
 
@@ -1929,11 +1937,11 @@ msgstr "المنصة: {platform}"
 msgid "Please enter a command to execute."
 msgstr "يرجى إدخال أمر لتنفيذه."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:587
+#: src/a11yadbui/presentation/tabs/devices_tab.py:626
 msgid "Please enter a device IP address or host."
 msgstr "يرجى إدخال عنوان IP للجهاز أو اسم المضيف."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:704
+#: src/a11yadbui/presentation/tabs/devices_tab.py:743
 msgid "Please enter pairing IP address or host."
 msgstr "يرجى إدخال عنوان IP أو اسم المضيف للاقتران."
 
@@ -1941,15 +1949,15 @@ msgstr "يرجى إدخال عنوان IP أو اسم المضيف للاقتر�
 msgid "Please specify an ADB executable path to test."
 msgstr "يرجى تحديد مسار ملف ADB التنفيذي لاختباره."
 
-#: src/a11yadbui/application/managers/device_manager.py:247 src/a11yadbui/application/managers/device_manager.py:360 src/a11yadbui/presentation/tabs/devices_tab.py:592 src/a11yadbui/presentation/tabs/devices_tab.py:708
+#: src/a11yadbui/application/managers/device_manager.py:247 src/a11yadbui/application/managers/device_manager.py:360 src/a11yadbui/presentation/tabs/devices_tab.py:631 src/a11yadbui/presentation/tabs/devices_tab.py:747
 msgid "Port must be between 1 and 65535."
 msgstr "يجب أن يكون المنفذ بين 1 و 65535."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:356
+#: src/a11yadbui/presentation/tabs/devices_tab.py:390
 msgid "Port number displayed in Wireless Debugging pairing dialog on device."
 msgstr "رقم المنفذ المعروض في نافذة اقتران تصحيح الأخطاء اللاسلكي على الجهاز."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:340
+#: src/a11yadbui/presentation/tabs/devices_tab.py:374
 msgid "Port number for wireless ADB connection. Default is 5555."
 msgstr "رقم المنفذ لاتصال ADB اللاسلكي. الافتراضي هو 5555."
 
@@ -2073,7 +2081,7 @@ msgstr "جارٍ تسجيل الشاشة... اضغط على 'إيقاف التس
 msgid "Recovery"
 msgstr "الاسترداد (Recovery)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:130
+#: src/a11yadbui/presentation/tabs/devices_tab.py:132
 msgid "Refresh Devices"
 msgstr "تحديث قائمة الأجهزة"
 
@@ -2081,7 +2089,7 @@ msgstr "تحديث قائمة الأجهزة"
 msgid "Refresh applications list"
 msgstr "تحديث قائمة التطبيقات"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:412
+#: src/a11yadbui/presentation/tabs/devices_tab.py:446
 msgid "Refreshing devices..."
 msgstr "جارٍ تحديث الأجهزة..."
 
@@ -2187,7 +2195,7 @@ msgstr "حفظ السجلات المصفاة حالياً في ملف نصي."
 msgid "Save the captured screenshot to a PNG file on your computer"
 msgstr "حفظ لقطة الشاشة الملتقطة في ملف PNG على جهازك"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:320
+#: src/a11yadbui/presentation/tabs/devices_tab.py:348
 msgid "Scan for connected Android devices. Keyboard shortcut: Alt+R."
 msgstr "البحث عن أجهزة أندرويد المتصلة. اختصار لوحة المفاتيح: Alt+R."
 
@@ -2271,15 +2279,15 @@ msgstr "البحث في الرسائل..."
 msgid "Search:"
 msgstr "البحث:"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:328
+#: src/a11yadbui/presentation/tabs/devices_tab.py:357
 msgid "Section displaying detected Android devices connected via USB or Wi-Fi."
 msgstr "قسم يعرض أجهزة أندرويد المكتشفة والمتصلة عبر USB أو Wi-Fi."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:334
+#: src/a11yadbui/presentation/tabs/devices_tab.py:368
 msgid "Section to establish or terminate classic TCP/IP wireless ADB connections."
 msgstr "قسم لإنشاء أو إنهاء اتصالات ADB اللاسلكية عبر TCP/IP."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:350
+#: src/a11yadbui/presentation/tabs/devices_tab.py:384
 msgid "Section to securely pair with an Android 11+ device using Wi-Fi pairing code."
 msgstr "قسم للاقتران الآمن بجهاز أندرويد 11+ باستخدام رمز الاقتران عبر Wi-Fi."
 
@@ -2335,7 +2343,7 @@ msgstr "اختر المجلد للقطات الشاشة المحفوظة."
 msgid "Select whether to use the bundled ADB executable or a custom ADB binary."
 msgstr "حدد ما إذا كنت تريد استخدام ملف ADB المضمن أو ملف ADB تنفيذي مخصص."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:144
+#: src/a11yadbui/presentation/tabs/devices_tab.py:147
 msgid "Serial"
 msgstr "الرقم التسلسلي"
 
@@ -2415,7 +2423,7 @@ msgstr "بدء تسجيل الشاشة"
 msgid "Starting logcat on {serial}..."
 msgstr "جارٍ بدء سجل النظام على {serial}..."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:144
+#: src/a11yadbui/presentation/tabs/devices_tab.py:147
 msgid "State"
 msgstr "الحالة"
 
@@ -2431,7 +2439,7 @@ msgstr "إعلان الحالة"
 msgid "Status bar"
 msgstr "شريط الحالة"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:366
+#: src/a11yadbui/presentation/tabs/devices_tab.py:400
 msgid "Status messages for Android 11+ wireless pairing."
 msgstr "رسائل الحالة للاقتران اللاسلكي بنظام أندرويد 11+."
 
@@ -2439,7 +2447,7 @@ msgstr "رسائل الحالة للاقتران اللاسلكي بنظام أ�
 msgid "Status messages for settings actions."
 msgstr "رسائل الحالة لإجراءات الإعدادات."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:347
+#: src/a11yadbui/presentation/tabs/devices_tab.py:381
 msgid "Status messages for wireless connection and disconnection."
 msgstr "رسائل الحالة للاتصال وقطع الاتصال اللاسلكي."
 
@@ -2539,7 +2547,7 @@ msgstr "السمة (&H):"
 msgid "Ta&g:"
 msgstr "الوسم (&G):"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:324
+#: src/a11yadbui/presentation/tabs/devices_tab.py:353
 msgid "Table of detected Android devices. Use Up and Down arrow keys to navigate and select."
 msgstr "جدول أجهزة أندرويد المكتشفة. استخدم مفتاحي السهمين للأعلى وللأسفل للتنقل والاختيار."
 
@@ -2709,11 +2717,15 @@ msgstr "اكتب نصاً لتصفية جدول التطبيقات."
 msgid "Type: {type}"
 msgstr "النوع: {type}"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:563
+#: src/a11yadbui/presentation/tabs/devices_tab.py:180 src/a11yadbui/presentation/tabs/devices_tab.py:602
 msgid "USB"
 msgstr "USB"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:159
+#: src/a11yadbui/presentation/tabs/devices_tab.py:164 src/a11yadbui/presentation/tabs/devices_tab.py:165
+msgid "USB Connection"
+msgstr "اتصال USB"
+
+#: src/a11yadbui/presentation/tabs/devices_tab.py:176
 msgid "USB Discovery information"
 msgstr "معلومات اكتشاف USB"
 
@@ -2741,11 +2753,11 @@ msgstr "إلغاء تثبيت التطبيق"
 msgid "Uninstalling {name}..."
 msgstr "جارٍ إلغاء تثبيت {name}..."
 
-#: src/a11yadbui/presentation/helpers/labels.py:19 src/a11yadbui/presentation/tabs/devices_tab.py:556
+#: src/a11yadbui/presentation/helpers/labels.py:19 src/a11yadbui/presentation/tabs/devices_tab.py:595
 msgid "Unknown"
 msgstr "غير معروف"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:492
+#: src/a11yadbui/presentation/tabs/devices_tab.py:526
 msgid "Unknown Model"
 msgstr "طراز غير معروف"
 
@@ -2797,6 +2809,10 @@ msgstr "تحديث التطبيق المرافق"
 msgid "Use Left and Right arrow keys or Control Tab to switch between application sections."
 msgstr "استخدم مفتاحي السهمين الأيمن والأيسر أو مفتاحي Control وTab للتنقل بين أقسام التطبيق."
 
+#: src/a11yadbui/presentation/tabs/devices_tab.py:360
+msgid "Use Left and Right arrow keys to switch between USB, Wireless TCP/IP, and Wireless Pairing connection methods."
+msgstr "استخدم مفتاحي السهم الأيمن والأيسر للتبديل بين طرق الاتصال: USB، والاتصال اللاسلكي TCP/IP، والاقتران اللاسلكي."
+
 #: src/a11yadbui/presentation/tabs/settings_tab.py:407
 msgid "Use a custom user-specified ADB binary on disk."
 msgstr "استخدام ملف ADB تنفيذي مخصص محدد على القرص."
@@ -2845,7 +2861,7 @@ msgstr "عرض نافذة تفاصيل التطبيق."
 msgid "View application version, license, repository details, and ADB environment information."
 msgstr "عرض إصدار التطبيق والترخيص وتفاصيل المستودع ومعلومات بيئة ADB."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:316
+#: src/a11yadbui/presentation/tabs/devices_tab.py:344
 msgid "View connected Android devices, refresh connections, and manage wireless connections."
 msgstr "عرض أجهزة أندرويد المتصلة وتحديث الاتصالات وإدارة الاتصالات اللاسلكية."
 
@@ -2885,31 +2901,35 @@ msgstr "عند التفعيل، توفر الأزرار وحقول الإدخا�
 msgid "When enabled, the application checks for new releases on startup."
 msgstr "عند التفعيل، يتحقق البرنامج من وجود إصدارات جديدة عند بدء التشغيل."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:569
+#: src/a11yadbui/presentation/tabs/devices_tab.py:608
 msgid "Wireless (Pairing)"
 msgstr "لاسلكي (اقتران)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:567
+#: src/a11yadbui/presentation/tabs/devices_tab.py:245
+msgid "Wireless (TCP/IP)"
+msgstr "لاسلكي (TCP/IP)"
+
+#: src/a11yadbui/presentation/tabs/devices_tab.py:606
 msgid "Wireless (mDNS / TLS)"
 msgstr "لاسلكي (mDNS / TLS)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:165 src/a11yadbui/presentation/tabs/devices_tab.py:166
+#: src/a11yadbui/presentation/tabs/devices_tab.py:186 src/a11yadbui/presentation/tabs/devices_tab.py:187
 msgid "Wireless Connection (TCP/IP)"
 msgstr "الاتصال اللاسلكي (TCP/IP)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:190
+#: src/a11yadbui/presentation/tabs/devices_tab.py:211
 msgid "Wireless Connection Port"
 msgstr "منفذ الاتصال اللاسلكي"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:225 src/a11yadbui/presentation/tabs/devices_tab.py:226
+#: src/a11yadbui/presentation/tabs/devices_tab.py:251 src/a11yadbui/presentation/tabs/devices_tab.py:252 src/a11yadbui/presentation/tabs/devices_tab.py:323
 msgid "Wireless Pairing (Android 11+)"
 msgstr "الاقتران اللاسلكي (أندرويد 11 فما فوق)"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:565
+#: src/a11yadbui/presentation/tabs/devices_tab.py:604
 msgid "Wireless TCP/IP"
 msgstr "لاسلكي TCP/IP"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:218
+#: src/a11yadbui/presentation/tabs/devices_tab.py:239
 msgid "Wireless connection status"
 msgstr "حالة الاتصال اللاسلكي"
 
@@ -2917,7 +2937,7 @@ msgstr "حالة الاتصال اللاسلكي"
 msgid "Wireless debugging QR code image"
 msgstr "صورة رمز QR لتصحيح الأخطاء اللاسلكي"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:291
+#: src/a11yadbui/presentation/tabs/devices_tab.py:317
 msgid "Wireless pairing status"
 msgstr "حالة الاقتران اللاسلكي"
 
@@ -2953,7 +2973,7 @@ msgstr ""
 msgid "[Exit Code: {code} | Status: {status} | Time: {time:.2f}s]"
 msgstr "[رمز الخروج: {code} | الحالة: {status} | الوقت: {time:.2f}ث]"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:181 src/a11yadbui/presentation/tabs/devices_tab.py:245
+#: src/a11yadbui/presentation/tabs/devices_tab.py:202 src/a11yadbui/presentation/tabs/devices_tab.py:271
 msgid "e.g. 192.168.1.100"
 msgstr "مثال: 192.168.1.100"
 
@@ -2977,7 +2997,7 @@ msgstr "إجراء {action}"
 msgid "{message} {progress}%"
 msgstr "{message} {progress}%"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:488
+#: src/a11yadbui/presentation/tabs/devices_tab.py:522
 msgid "{serial} (Active)"
 msgstr "{serial} (نشط)"
 
@@ -2991,7 +3011,7 @@ msgstr[3] "عرض {shown} من أصل {total} تطبيقات."
 msgstr[4] "عرض {shown} من أصل {total} تطبيقًا."
 msgstr[5] "عرض {shown} من أصل {total} تطبيق."
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:534
+#: src/a11yadbui/presentation/tabs/devices_tab.py:573
 msgid "{count} device detected. Active: {serial} ({state})"
 msgid_plural "{count} devices detected. Active: {serial} ({state})"
 msgstr[0] "عدد الأجهزة المكتشفة: {count}. النشط: {serial} ({state})"
@@ -3001,7 +3021,7 @@ msgstr[3] "تم اكتشاف {count} أجهزة. النشط: {serial} ({state})"
 msgstr[4] "تم اكتشاف {count} جهازًا. النشط: {serial} ({state})"
 msgstr[5] "تم اكتشاف {count} جهاز. النشط: {serial} ({state})"
 
-#: src/a11yadbui/presentation/tabs/devices_tab.py:542
+#: src/a11yadbui/presentation/tabs/devices_tab.py:581
 msgid "{count} device detected. No active device selected."
 msgid_plural "{count} devices detected. No active device selected."
 msgstr[0] "عدد الأجهزة المكتشفة: {count}. لم يتم تحديد جهاز نشط."

@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSpinBox,
     QTableWidgetItem,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -149,22 +150,40 @@ class DevicesTab(QWidget):
         self.table.itemSelectionChanged.connect(self._on_selection_changed)
         devices_layout.addWidget(self.table)
 
-        # USB Discovery explanation note
+        layout.addWidget(self.devices_group)
+
+        # --- Connection Methods Sub-Tabs ---
+        self.connection_tabs = QTabWidget(content_widget)
+        self.connection_tabs.setAccessibleName(_("Connection Methods"))
+        self.connection_tabs.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+
+        # Sub-tab 1: USB Connection
+        self.usb_tab = QWidget(self.connection_tabs)
+        usb_tab_layout = QVBoxLayout(self.usb_tab)
+        usb_tab_layout.setContentsMargins(8, 8, 8, 8)
+        self.usb_group = QGroupBox(_("USB Connection"), self.usb_tab)
+        self.usb_group.setAccessibleName(_("USB Connection"))
+        usb_group_layout = QVBoxLayout(self.usb_group)
+        usb_group_layout.setSpacing(8)
         self.usb_info_label = QLabel(
             _(
                 "Note: Devices connected via USB cable are discovered automatically "
                 "when USB Debugging is enabled on the device."
             ),
-            self.devices_group,
+            self.usb_group,
         )
         self.usb_info_label.setWordWrap(True)
         self.usb_info_label.setAccessibleName(_("USB Discovery information"))
-        devices_layout.addWidget(self.usb_info_label)
+        usb_group_layout.addWidget(self.usb_info_label)
+        usb_tab_layout.addWidget(self.usb_group)
+        usb_tab_layout.addStretch()
+        self.connection_tabs.addTab(self.usb_tab, _("USB"))
 
-        layout.addWidget(self.devices_group)
-
-        # --- Section 2: Wireless TCP/IP Connection ---
-        self.wireless_group = QGroupBox(_("Wireless Connection (TCP/IP)"), content_widget)
+        # Sub-tab 2: Wireless TCP/IP Connection
+        self.wireless_tab = QWidget(self.connection_tabs)
+        wireless_tab_layout = QVBoxLayout(self.wireless_tab)
+        wireless_tab_layout.setContentsMargins(8, 8, 8, 8)
+        self.wireless_group = QGroupBox(_("Wireless Connection (TCP/IP)"), self.wireless_tab)
         self.wireless_group.setAccessibleName(_("Wireless Connection (TCP/IP)"))
         wireless_layout = QVBoxLayout(self.wireless_group)
         wireless_layout.setSpacing(8)
@@ -221,10 +240,15 @@ class DevicesTab(QWidget):
         wireless_layout.addWidget(self.wireless_status_label)
         self._wireless_focus = FocusKeeper(self.wireless_status_label)
 
-        layout.addWidget(self.wireless_group)
+        wireless_tab_layout.addWidget(self.wireless_group)
+        wireless_tab_layout.addStretch()
+        self.connection_tabs.addTab(self.wireless_tab, _("Wireless (TCP/IP)"))
 
-        # --- Section 3: Secure Wireless Pairing (Android 11+) ---
-        self.pair_group = QGroupBox(_("Wireless Pairing (Android 11+)"), content_widget)
+        # Sub-tab 3: Secure Wireless Pairing (Android 11+)
+        self.pair_tab = QWidget(self.connection_tabs)
+        pair_tab_layout = QVBoxLayout(self.pair_tab)
+        pair_tab_layout.setContentsMargins(8, 8, 8, 8)
+        self.pair_group = QGroupBox(_("Wireless Pairing (Android 11+)"), self.pair_tab)
         self.pair_group.setAccessibleName(_("Wireless Pairing (Android 11+)"))
         pair_layout = QVBoxLayout(self.pair_group)
         pair_layout.setSpacing(8)
@@ -294,9 +318,11 @@ class DevicesTab(QWidget):
         pair_layout.addWidget(self.pair_status_label)
         self._pair_focus = FocusKeeper(self.pair_status_label)
 
-        layout.addWidget(self.pair_group)
+        pair_tab_layout.addWidget(self.pair_group)
+        pair_tab_layout.addStretch()
+        self.connection_tabs.addTab(self.pair_tab, _("Wireless Pairing (Android 11+)"))
 
-        layout.addStretch()
+        layout.addWidget(self.connection_tabs)
 
         scroll.setWidget(content_widget)
         main_layout.addWidget(scroll)
@@ -331,6 +357,11 @@ class DevicesTab(QWidget):
             self.devices_group: _(
                 "Section displaying detected Android devices connected via USB or Wi-Fi."
             ),
+            self.connection_tabs: _(
+                "Use Left and Right arrow keys to switch between USB, Wireless TCP/IP, "
+                "and Wireless Pairing connection methods."
+            ),
+            self.usb_group: _("Information about connecting Android devices via USB cable."),
             self.usb_info_label: _(
                 "Information explaining automatic discovery of USB debugging devices."
             ),

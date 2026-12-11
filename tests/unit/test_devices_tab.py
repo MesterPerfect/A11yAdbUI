@@ -63,6 +63,12 @@ def test_devices_tab_ui_initialization(qapp: QApplication) -> None:
     assert tab.wireless_port_spin.text() == "5555"
 
     assert tab.devices_group is not None
+    assert tab.connection_tabs is not None
+    assert tab.connection_tabs.count() == 3
+    assert tab.connection_tabs.tabText(0) == "USB"
+    assert tab.connection_tabs.tabText(1) == "Wireless (TCP/IP)"
+    assert tab.connection_tabs.tabText(2) == "Wireless Pairing (Android 11+)"
+    assert tab.usb_group is not None
     assert tab.wireless_group is not None
     assert tab.pair_group is not None
     assert tab.usb_info_label is not None
