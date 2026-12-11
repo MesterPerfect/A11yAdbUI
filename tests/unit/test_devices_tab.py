@@ -411,19 +411,37 @@ def test_devices_tab_detailed_descriptions_toggle(qapp: QApplication) -> None:
 
 
 def test_devices_tab_install_bridge_button(qapp: QApplication) -> None:
-    """Install Companion App button warns without device and invokes callback with device."""
+    """Install Companion App button is disabled when empty and invokes callback when connected."""
     called: list[str] = []
-    tab_no_dev, _, _ = _create_test_devices_tab([])
+    tab_standalone = DevicesTab()
+    assert tab_standalone.install_bridge_btn.isEnabled() is False
+
+    tab_no_dev, _, client = _create_test_devices_tab([])
     tab_no_dev.set_install_bridge_callback(lambda: called.append("ran"))
     assert tab_no_dev.install_bridge_btn.accessibleName() == "Install Companion App"
+    assert tab_no_dev.install_bridge_btn.isEnabled() is False
 
     tab_no_dev.install_bridge_btn.click()
     assert called == []
+
+    # Unauthorized device enables the button (list is non-empty) and warns on click.
+    unauth_dev = Device(serial="DEV_UNAUTH", state=DeviceState.UNAUTHORIZED, model="Pixel")
+    client.devices = [unauth_dev]
+    tab_no_dev.refresh_btn.click()
+    assert tab_no_dev.install_bridge_btn.isEnabled() is True
+    tab_no_dev.install_bridge_btn.click()
+    assert called == []
     assert "connect and select" in tab_no_dev.status_label.text().lower()
+
+    # Disconnecting all devices disables the button again.
+    client.devices = []
+    tab_no_dev.refresh_btn.click()
+    assert tab_no_dev.install_bridge_btn.isEnabled() is False
 
     dev = Device(serial="DEV1", state=DeviceState.CONNECTED, model="Pixel")
     tab_with_dev, mgr_with_dev, _ = _create_test_devices_tab([dev])
     mgr_with_dev.select_device("DEV1")
     tab_with_dev.set_install_bridge_callback(lambda: called.append("ran"))
+    assert tab_with_dev.install_bridge_btn.isEnabled() is True
     tab_with_dev.install_bridge_btn.click()
     assert called == ["ran"]

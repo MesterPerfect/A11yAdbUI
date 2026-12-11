@@ -4,6 +4,7 @@ from collections.abc import Callable
 
 from PySide6.QtCore import QLocale, QObject, Qt, Signal
 from PySide6.QtWidgets import (
+    QApplication,
     QGroupBox,
     QHBoxLayout,
     QHeaderView,
@@ -133,6 +134,7 @@ class DevicesTab(QWidget):
 
         self.install_bridge_btn = QPushButton(_("Install Co&mpanion App"), self.devices_group)
         self.install_bridge_btn.setAccessibleName(_("Install Companion App"))
+        self.install_bridge_btn.setEnabled(False)
         self.install_bridge_btn.clicked.connect(self._on_install_bridge_clicked)
         header_layout.addWidget(self.install_bridge_btn)
 
@@ -512,6 +514,11 @@ class DevicesTab(QWidget):
 
         if active_row >= 0:
             self.table.selectRow(active_row)
+
+        has_devices = bool(devices)
+        if not has_devices and QApplication.focusWidget() is self.install_bridge_btn:
+            self.refresh_btn.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.install_bridge_btn.setEnabled(has_devices)
 
     def _highlight_current_device(self, device: Device | None) -> None:
         if self.device_manager is None:
