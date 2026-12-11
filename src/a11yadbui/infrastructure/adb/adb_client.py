@@ -1,7 +1,9 @@
 """Standard implementation of AdbClient using AdbTransport."""
 
 import logging
+import os
 import re
+import socket
 from collections.abc import Iterator
 
 from a11yadbui.core.commands.adb_command import AdbCommand
@@ -13,6 +15,32 @@ from a11yadbui.core.models.device import Device
 from a11yadbui.core.operations.cancellation import CancellationToken
 
 logger = logging.getLogger(__name__)
+
+_DEFAULT_ADB_SERVER_PORT = 5037
+
+
+def resolve_adb_server_port() -> int:
+    """Return the ADB server TCP port from ANDROID_ADB_SERVER_PORT or 5037."""
+    raw = os.environ.get("ANDROID_ADB_SERVER_PORT", "").strip()
+    if raw.isdigit():
+        port = int(raw)
+        if 1 <= port <= 65535:
+            return port
+    return _DEFAULT_ADB_SERVER_PORT
+
+
+def is_adb_server_running(
+    host: str = "127.0.0.1",
+    port: int | None = None,
+    timeout: float = 0.15,
+) -> bool:
+    """Return True if an ADB server is currently accepting TCP connections."""
+    target_port = port if port is not None else resolve_adb_server_port()
+    try:
+        with socket.create_connection((host, target_port), timeout=timeout):
+            return True
+    except OSError:
+        return False
 
 
 class StandardAdbClient(AdbClient):
@@ -161,6 +189,20 @@ class StandardAdbClient(AdbClient):
             model,
         )
         return device
+
+    def kill_server(self, timeout: float | None = 2.0) -> bool:
+        """Stop the background ADB server daemon cleanly via 'adb kill-server'."""
+        logger.debug("AdbClient executing 'adb kill-server' (timeout=%s)", timeout)
+        result = self.transport.execute(AdbCommand(command="kill-server"), timeout=timeout)
+        if result.success:
+            logger.info("ADB server stopped cleanly")
+            return True
+        logger.warning(
+            "AdbClient 'adb kill-server' returned exit_code=%s: %s",
+            result.exit_code,
+            (result.stderr or result.stdout).strip(),
+        )
+        return False
 
     def close(self) -> None:
         """Close ADB client and underlying transport/processes."""

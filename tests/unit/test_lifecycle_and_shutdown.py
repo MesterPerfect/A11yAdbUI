@@ -395,3 +395,153 @@ def test_timeout_handling_without_hang() -> None:
 
     # Must return without hanging
     assert elapsed < 1.0
+
+
+def test_standard_adb_client_kill_server_executes_command() -> None:
+    """StandardAdbClient.kill_server sends 'kill-server' through transport with timeout."""
+    from a11yadbui.core.interfaces.adb import AdbResult
+    from a11yadbui.infrastructure.adb.adb_client import StandardAdbClient
+    from tests.mocks.fake_adb import FakeAdbTransport
+
+    transport = FakeAdbTransport(default_result=AdbResult(exit_code=0, stdout="", stderr=""))
+    client = StandardAdbClient(transport)
+    assert client.kill_server(timeout=1.5) is True
+    assert len(transport.executed_commands) == 1
+    assert transport.executed_commands[0][0].command == "kill-server"
+
+    failing_transport = FakeAdbTransport(
+        default_result=AdbResult(exit_code=1, stdout="", stderr="cannot connect")
+    )
+    failing_client = StandardAdbClient(failing_transport)
+    assert failing_client.kill_server() is False
+
+
+def test_adb_server_tcp_probe_and_port_resolution(monkeypatch: object) -> None:
+    """is_adb_server_running detects a listening loopback socket and respects port env."""
+    import socket
+
+    import pytest
+
+    from a11yadbui.infrastructure.adb.adb_client import (
+        is_adb_server_running,
+        resolve_adb_server_port,
+    )
+
+    assert isinstance(monkeypatch, pytest.MonkeyPatch)
+    monkeypatch.delenv("ANDROID_ADB_SERVER_PORT", raising=False)
+    assert resolve_adb_server_port() == 5037
+
+    monkeypatch.setenv("ANDROID_ADB_SERVER_PORT", "5042")
+    assert resolve_adb_server_port() == 5042
+
+    monkeypatch.setenv("ANDROID_ADB_SERVER_PORT", "invalid")
+    assert resolve_adb_server_port() == 5037
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:
+        srv.bind(("127.0.0.1", 0))
+        srv.listen(1)
+        port = srv.getsockname()[1]
+        assert is_adb_server_running(port=port) is True
+
+    assert is_adb_server_running(port=port) is False
+
+
+def test_shutdown_auto_kills_adb_server_only_when_started_by_app(tmp_path: Path) -> None:
+    """AUTO stops ADB server only if it wasn't running at startup and is running at exit."""
+    from a11yadbui.core.enums.settings_enums import AdbShutdownMode
+    from a11yadbui.core.models.settings import AppSettings
+    from a11yadbui.infrastructure.settings.json_settings_repository import JsonSettingsRepository
+
+    # 1. Server did NOT exist on startup, exists on shutdown -> kill_server before close()
+    repo = JsonSettingsRepository(file_path=tmp_path / "settings1.json")
+    repo.save(AppSettings(adb_shutdown_mode=AdbShutdownMode.AUTO))
+
+    events: list[str] = []
+
+    class TrackingFakeClient(FakeAdbClient):
+        def kill_server(self) -> bool:
+            events.append("kill_server")
+            return super().kill_server()
+
+        def close(self) -> None:
+            events.append("client_close")
+
+    class TrackingFakeRunner(FakeProcessRunner):
+        def close(self) -> None:
+            events.append("runner_close")
+            super().close()
+
+    probe_states = iter([False, True])
+    ctx = create_app(
+        adb_client=TrackingFakeClient(),
+        process_runner=TrackingFakeRunner(),
+        adb_resolver=FakeAdbResolver(),
+        settings_repository=repo,
+        adb_server_probe=lambda: next(probe_states),
+    )
+    ctx.shutdown()
+    assert events == ["kill_server", "client_close", "runner_close"]
+
+    # 2. Server ALREADY existed on startup -> AUTO leaves it running
+    repo2 = JsonSettingsRepository(file_path=tmp_path / "settings2.json")
+    repo2.save(AppSettings(adb_shutdown_mode=AdbShutdownMode.AUTO))
+    client2 = FakeAdbClient()
+    ctx2 = create_app(
+        adb_client=client2,
+        process_runner=FakeProcessRunner(),
+        adb_resolver=FakeAdbResolver(),
+        settings_repository=repo2,
+        adb_server_probe=lambda: True,
+    )
+    ctx2.shutdown()
+    assert client2.kill_server_calls == 0
+
+    # 3. Server never started (not running at shutdown) -> skips kill_server
+    repo3 = JsonSettingsRepository(file_path=tmp_path / "settings3.json")
+    repo3.save(AppSettings(adb_shutdown_mode=AdbShutdownMode.AUTO))
+    client3 = FakeAdbClient()
+    ctx3 = create_app(
+        adb_client=client3,
+        process_runner=FakeProcessRunner(),
+        adb_resolver=FakeAdbResolver(),
+        settings_repository=repo3,
+        adb_server_probe=lambda: False,
+    )
+    ctx3.shutdown()
+    assert client3.kill_server_calls == 0
+
+
+def test_shutdown_always_and_never_adb_server_modes(tmp_path: Path) -> None:
+    """ALWAYS kills even pre-existing ADB server; NEVER skips kill_server."""
+    from a11yadbui.core.enums.settings_enums import AdbShutdownMode
+    from a11yadbui.core.models.settings import AppSettings
+    from a11yadbui.infrastructure.settings.json_settings_repository import JsonSettingsRepository
+
+    # ALWAYS stops pre-existing server
+    repo_always = JsonSettingsRepository(file_path=tmp_path / "always.json")
+    repo_always.save(AppSettings(adb_shutdown_mode=AdbShutdownMode.ALWAYS))
+    client_always = FakeAdbClient()
+    ctx_always = create_app(
+        adb_client=client_always,
+        process_runner=FakeProcessRunner(),
+        adb_resolver=FakeAdbResolver(),
+        settings_repository=repo_always,
+        adb_server_probe=lambda: True,
+    )
+    ctx_always.shutdown()
+    assert client_always.kill_server_calls == 1
+
+    # NEVER leaves server running even if app started it
+    repo_never = JsonSettingsRepository(file_path=tmp_path / "never.json")
+    repo_never.save(AppSettings(adb_shutdown_mode=AdbShutdownMode.NEVER))
+    client_never = FakeAdbClient()
+    probe_states = iter([False, True])
+    ctx_never = create_app(
+        adb_client=client_never,
+        process_runner=FakeProcessRunner(),
+        adb_resolver=FakeAdbResolver(),
+        settings_repository=repo_never,
+        adb_server_probe=lambda: next(probe_states),
+    )
+    ctx_never.shutdown()
+    assert client_never.kill_server_calls == 0

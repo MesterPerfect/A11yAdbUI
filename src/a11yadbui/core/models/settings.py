@@ -4,7 +4,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from a11yadbui.core.enums.settings_enums import AdbProviderType, LoggingLevel, ThemeMode
+from a11yadbui.core.enums.settings_enums import (
+    AdbProviderType,
+    AdbShutdownMode,
+    LoggingLevel,
+    ThemeMode,
+)
 
 
 @dataclass(frozen=True)
@@ -13,6 +18,7 @@ class AppSettings:
 
     adb_provider: AdbProviderType = AdbProviderType.BUNDLED
     custom_adb_path: str = ""
+    adb_shutdown_mode: AdbShutdownMode = AdbShutdownMode.AUTO
     language: str = "en"
     theme: ThemeMode = ThemeMode.SYSTEM
     default_save_directory: str = ""
@@ -40,6 +46,7 @@ class AppSettings:
         logging_level: LoggingLevel | str = LoggingLevel.INFO,
         check_for_updates_on_startup: bool = True,
         offer_bridge_install: bool = True,
+        adb_shutdown_mode: AdbShutdownMode | str = AdbShutdownMode.AUTO,
         *,
         default_save_folder: str | None = None,
         logcat_buffer_size: int | None = None,
@@ -77,8 +84,20 @@ class AppSettings:
         else:
             resolved_logging_level = LoggingLevel.INFO
 
+        resolved_shutdown_mode: AdbShutdownMode
+        if isinstance(adb_shutdown_mode, AdbShutdownMode):
+            resolved_shutdown_mode = adb_shutdown_mode
+        elif isinstance(adb_shutdown_mode, str):
+            try:
+                resolved_shutdown_mode = AdbShutdownMode(adb_shutdown_mode.strip().lower())
+            except ValueError:
+                resolved_shutdown_mode = AdbShutdownMode.AUTO
+        else:
+            resolved_shutdown_mode = AdbShutdownMode.AUTO
+
         object.__setattr__(self, "adb_provider", adb_provider)
         object.__setattr__(self, "custom_adb_path", custom_adb_path or "")
+        object.__setattr__(self, "adb_shutdown_mode", resolved_shutdown_mode)
         object.__setattr__(self, "language", language)
         object.__setattr__(self, "theme", theme)
         object.__setattr__(self, "default_save_directory", save_dir)
@@ -120,6 +139,7 @@ class AppSettings:
         return {
             "adb_provider": self.adb_provider.value,
             "custom_adb_path": self.custom_adb_path,
+            "adb_shutdown_mode": self.adb_shutdown_mode.value,
             "language": self.language,
             "theme": self.theme.value,
             "default_save_directory": self.default_save_directory,
@@ -202,9 +222,16 @@ class AppSettings:
         except ValueError:
             logging_level = LoggingLevel.INFO
 
+        raw_shutdown_mode = str(data.get("adb_shutdown_mode", "auto")).strip().lower()
+        try:
+            adb_shutdown_mode = AdbShutdownMode(raw_shutdown_mode)
+        except ValueError:
+            adb_shutdown_mode = AdbShutdownMode.AUTO
+
         return cls(
             adb_provider=adb_provider,
             custom_adb_path=custom_path,
+            adb_shutdown_mode=adb_shutdown_mode,
             language=language,
             theme=theme,
             default_save_directory=save_dir,

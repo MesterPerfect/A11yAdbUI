@@ -130,6 +130,10 @@ class AdbClient(Protocol):
         """Stream an ADB command's output lines against the target device."""
         ...
 
+    def kill_server(self) -> bool:
+        """Stop the background ADB server daemon cleanly."""
+        ...
+
     def close(self) -> None:
         """Close ADB client and associated transport/processes."""
         ...

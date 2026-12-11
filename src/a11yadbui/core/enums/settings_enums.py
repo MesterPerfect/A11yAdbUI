@@ -89,3 +89,19 @@ class LoggingLevel(str, Enum):
         if self == LoggingLevel.DEBUG:
             return 10  # logging.DEBUG
         return 20  # logging.INFO
+
+
+class AdbShutdownMode(str, Enum):
+    """Behavior for stopping the background ADB server when A11yAdbUI exits."""
+
+    AUTO = "auto"
+    ALWAYS = "always"
+    NEVER = "never"
+
+    @property
+    def label(self) -> str:
+        if self == AdbShutdownMode.ALWAYS:
+            return _("Always stop ADB server on exit")
+        if self == AdbShutdownMode.NEVER:
+            return _("Never stop ADB server on exit")
+        return _("Automatic (only if started by A11yAdbUI)")

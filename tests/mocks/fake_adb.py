@@ -160,6 +160,7 @@ class FakeAdbClient(AdbClient):
             installed_path="/fake/path/adb",
         )
         self.executed_commands: list[AdbCommand] = []
+        self.kill_server_calls: int = 0
 
     def get_version(self) -> AdbVersion:
         return self.version_info
@@ -194,6 +195,11 @@ class FakeAdbClient(AdbClient):
             if cancellation_token and cancellation_token.is_cancelled:
                 break
             yield line
+
+    def kill_server(self) -> bool:
+        self.kill_server_calls += 1
+        self.executed_commands.append(AdbCommand(command="kill-server"))
+        return True
 
     def close(self) -> None:
         pass

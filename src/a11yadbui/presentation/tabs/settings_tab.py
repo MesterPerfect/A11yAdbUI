@@ -30,7 +30,12 @@ from a11yadbui import __version__
 from a11yadbui.application.managers.operation_manager import OperationManager
 from a11yadbui.application.managers.settings_manager import SettingsManager
 from a11yadbui.application.services.language_service import LanguageService
-from a11yadbui.core.enums.settings_enums import AdbProviderType, LoggingLevel, ThemeMode
+from a11yadbui.core.enums.settings_enums import (
+    AdbProviderType,
+    AdbShutdownMode,
+    LoggingLevel,
+    ThemeMode,
+)
 from a11yadbui.core.events.event_bus import EventBus
 from a11yadbui.core.models.settings import AppSettings
 from a11yadbui.core.models.update_info import UpdateInfo
@@ -180,6 +185,26 @@ class SettingsTab(QWidget):
         path_layout.addWidget(self.browse_adb_btn)
         path_layout.addWidget(self.test_adb_btn)
         provider_layout.addLayout(path_layout)
+
+        # ADB server shutdown behavior row
+        adb_shutdown_layout = QHBoxLayout()
+        self.adb_shutdown_label = QLabel(_("Stop ADB server on exit:"), self.provider_group)
+        self.adb_shutdown_combo = QComboBox(self.provider_group)
+        self.adb_shutdown_combo.setAccessibleName(_("Stop ADB server on exit"))
+        self.adb_shutdown_combo.addItem(
+            _("Automatic (only if started by A11yAdbUI)"), AdbShutdownMode.AUTO.value
+        )
+        self.adb_shutdown_combo.addItem(
+            _("Always stop ADB server on exit"), AdbShutdownMode.ALWAYS.value
+        )
+        self.adb_shutdown_combo.addItem(
+            _("Never stop ADB server on exit"), AdbShutdownMode.NEVER.value
+        )
+        self.adb_shutdown_label.setBuddy(self.adb_shutdown_combo)
+        adb_shutdown_layout.addWidget(self.adb_shutdown_label)
+        adb_shutdown_layout.addWidget(self.adb_shutdown_combo)
+        adb_shutdown_layout.addStretch()
+        provider_layout.addLayout(adb_shutdown_layout)
 
         layout.addWidget(self.provider_group)
 
@@ -408,6 +433,9 @@ class SettingsTab(QWidget):
             self.custom_path_edit: _("Full path to the custom adb.exe or adb binary on disk."),
             self.browse_adb_btn: _("Open file dialog to locate custom ADB binary."),
             self.test_adb_btn: _("Verify the selected ADB executable by checking its version."),
+            self.adb_shutdown_combo: _(
+                "Choose whether A11yAdbUI stops the background ADB server when closing."
+            ),
             self.language_combo: _(
                 "Select application user interface language. "
                 "Changing language requires application restart to take effect."
@@ -469,6 +497,10 @@ class SettingsTab(QWidget):
             self.bundled_radio.setChecked(True)
 
         self.custom_path_edit.setText(settings.custom_adb_path or "")
+
+        shutdown_idx = self.adb_shutdown_combo.findData(settings.adb_shutdown_mode.value)
+        if shutdown_idx >= 0:
+            self.adb_shutdown_combo.setCurrentIndex(shutdown_idx)
 
         # Language
         idx = self.language_combo.findData(settings.language)
@@ -643,6 +675,12 @@ class SettingsTab(QWidget):
             AdbProviderType.CUSTOM if self.custom_radio.isChecked() else AdbProviderType.BUNDLED
         )
         custom_path = self.custom_path_edit.text().strip()
+        shutdown_data = self.adb_shutdown_combo.currentData()
+        shutdown_val = str(shutdown_data) if shutdown_data else AdbShutdownMode.AUTO.value
+        try:
+            adb_shutdown_mode = AdbShutdownMode(shutdown_val)
+        except ValueError:
+            adb_shutdown_mode = AdbShutdownMode.AUTO
         lang_data = self.language_combo.currentData()
         lang = str(lang_data) if lang_data else "en"
 
@@ -671,6 +709,7 @@ class SettingsTab(QWidget):
         new_settings = AppSettings(
             adb_provider=provider,
             custom_adb_path=custom_path,
+            adb_shutdown_mode=adb_shutdown_mode,
             language=lang,
             theme=theme,
             default_save_directory=save_folder,

@@ -260,3 +260,34 @@ def test_update_settings_controls(tmp_path: Path, qapp: QApplication) -> None:
 
     saved = manager.get_settings()
     assert saved.check_for_updates_on_startup is True
+
+
+def test_adb_shutdown_mode_combo_populated_and_saved_without_restart(
+    tmp_path: Path, qapp: QApplication
+) -> None:
+    """Verify adb_shutdown_combo populates from settings, saves, and requires no restart."""
+    from a11yadbui.core.enums.settings_enums import AdbShutdownMode
+
+    initial = AppSettings(adb_shutdown_mode=AdbShutdownMode.NEVER)
+    mock_restart = MagicMock()
+    tab, manager, _ = _create_test_settings_tab(
+        tmp_path, initial_settings=initial, restart_callback=mock_restart
+    )
+
+    assert tab.adb_shutdown_combo.currentData() == AdbShutdownMode.NEVER.value
+    assert tab.adb_shutdown_combo.accessibleName() == "Stop ADB server on exit"
+    assert tab.adb_shutdown_label.buddy() == tab.adb_shutdown_combo
+
+    idx = tab.adb_shutdown_combo.findData(AdbShutdownMode.ALWAYS.value)
+    assert idx >= 0
+    tab.adb_shutdown_combo.setCurrentIndex(idx)
+
+    with patch.object(tab, "_prompt_restart") as mock_prompt:
+        tab.save_btn.click()
+
+        mock_prompt.assert_not_called()
+        mock_restart.assert_not_called()
+
+        saved = manager.get_settings()
+        assert saved.adb_shutdown_mode == AdbShutdownMode.ALWAYS
+        assert "successfully" in tab.status_label.text().lower()

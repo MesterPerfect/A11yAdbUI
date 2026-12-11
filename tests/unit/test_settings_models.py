@@ -2,7 +2,13 @@
 
 from pathlib import Path
 
-from a11yadbui.core.enums.settings_enums import AdbProviderType, LoggingLevel, RebootMode, ThemeMode
+from a11yadbui.core.enums.settings_enums import (
+    AdbProviderType,
+    AdbShutdownMode,
+    LoggingLevel,
+    RebootMode,
+    ThemeMode,
+)
 from a11yadbui.core.models.settings import AppSettings
 
 
@@ -12,6 +18,7 @@ def test_app_settings_defaults() -> None:
     assert settings.adb_provider == AdbProviderType.BUNDLED
     assert settings.adb_provider == AdbProviderType.SYSTEM
     assert settings.custom_adb_path == ""
+    assert settings.adb_shutdown_mode == AdbShutdownMode.AUTO
     assert settings.language == "en"
     assert settings.theme == ThemeMode.SYSTEM
     assert settings.default_save_folder == ""
@@ -32,6 +39,7 @@ def test_app_settings_to_from_dict_round_trip() -> None:
     original = AppSettings(
         adb_provider=AdbProviderType.CUSTOM,
         custom_adb_path="C:\\Android\\platform-tools\\adb.exe",
+        adb_shutdown_mode=AdbShutdownMode.ALWAYS,
         language="ar",
         theme=ThemeMode.DARK,
         default_save_folder="D:\\A11yCaptures",
@@ -45,6 +53,7 @@ def test_app_settings_to_from_dict_round_trip() -> None:
     raw = original.to_dict()
     assert raw["adb_provider"] == "custom"
     assert raw["custom_adb_path"] == "C:\\Android\\platform-tools\\adb.exe"
+    assert raw["adb_shutdown_mode"] == "always"
     assert raw["language"] == "ar"
     assert raw["theme"] == "dark"
     assert raw["default_save_folder"] == "D:\\A11yCaptures"
@@ -68,6 +77,7 @@ def test_app_settings_from_dict_with_invalid_values() -> None:
     corrupted = {
         "adb_provider": "invalid_provider",
         "custom_adb_path": 12345,  # wrong type
+        "adb_shutdown_mode": "unknown_mode",
         "language": 12345,  # invalid type
         "theme": "neon_blue",  # invalid theme
         "confirm_destructive_actions": "not_a_bool",
@@ -77,6 +87,7 @@ def test_app_settings_from_dict_with_invalid_values() -> None:
     settings = AppSettings.from_dict(corrupted)
     assert settings.adb_provider == AdbProviderType.BUNDLED
     assert settings.custom_adb_path == ""
+    assert settings.adb_shutdown_mode == AdbShutdownMode.AUTO
     assert settings.language == "en"
     assert settings.theme == ThemeMode.SYSTEM
     assert settings.screenshot_save_folder == ""
@@ -202,3 +213,13 @@ def test_has_restart_required_changes() -> None:
     # Both changed
     both_diff = AppSettings(language="ar", enable_detailed_accessible_descriptions=False)
     assert base.has_restart_required_changes(both_diff) is True
+
+
+def test_adb_shutdown_mode_enum() -> None:
+    """Verify AdbShutdownMode enum values and labels."""
+    assert AdbShutdownMode.AUTO.value == "auto"
+    assert "Automatic" in AdbShutdownMode.AUTO.label
+    assert AdbShutdownMode.ALWAYS.value == "always"
+    assert "Always" in AdbShutdownMode.ALWAYS.label
+    assert AdbShutdownMode.NEVER.value == "never"
+    assert "Never" in AdbShutdownMode.NEVER.label

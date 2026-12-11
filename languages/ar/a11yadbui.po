@@ -55,7 +55,7 @@ msgstr "إيقاف إجباري (&F)"
 msgid "&Install"
 msgstr "تثبيت (&I)"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:113 src/a11yadbui/presentation/dialogs/update_dialog.py:202 src/a11yadbui/presentation/tabs/settings_tab.py:628
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:113 src/a11yadbui/presentation/dialogs/update_dialog.py:202 src/a11yadbui/presentation/tabs/settings_tab.py:660
 msgid "&Later"
 msgstr "لاحقاً (&L)"
 
@@ -83,11 +83,11 @@ msgstr "تحديث الأجهزة (&R)"
 msgid "&Regenerate QR Code"
 msgstr "إعادة توليد رمز QR (&R)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:364
+#: src/a11yadbui/presentation/tabs/settings_tab.py:389
 msgid "&Reset to Defaults"
 msgstr "إعادة التعيين للافتراضي (&R)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:627
+#: src/a11yadbui/presentation/tabs/settings_tab.py:659
 msgid "&Restart Now"
 msgstr "إعادة التشغيل الآن (&R)"
 
@@ -99,7 +99,7 @@ msgstr "الطرفية (&S)"
 msgid "&Take Screenshot"
 msgstr "التقاط لقطة شاشة (&T)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:174
+#: src/a11yadbui/presentation/tabs/settings_tab.py:179
 msgid "&Test ADB"
 msgstr "اختبار ADB (&T)"
 
@@ -143,7 +143,7 @@ msgstr "رمز الاقتران المكون من 6 أرقام (&G):"
 msgid "6-Digit Wi-Fi Pairing Code"
 msgstr "رمز الاقتران عبر Wi-Fi المكون من 6 أرقام"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:59 src/a11yadbui/presentation/tabs/settings_tab.py:774 src/a11yadbui/presentation/windows/main_window.py:440
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:59 src/a11yadbui/presentation/tabs/settings_tab.py:813 src/a11yadbui/presentation/windows/main_window.py:440
 msgid "A new version is available: v{version}"
 msgstr "يتوفر إصدار جديد: v{version}"
 
@@ -177,11 +177,11 @@ msgstr "تمرير تلقائي (&U)"
 msgid "A11yAdbUI Main Window"
 msgstr "نافذة A11yAdbUI الرئيسية"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:74
+#: src/a11yadbui/presentation/tabs/settings_tab.py:79
 msgid "A11yAdbUI could not be restarted automatically. Please close and reopen the application to apply the changes."
 msgstr "تعذّرت إعادة تشغيل A11yAdbUI تلقائيًا. يُرجى إغلاق التطبيق وإعادة فتحه لتطبيق التغييرات."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:781 src/a11yadbui/presentation/windows/main_window.py:446
+#: src/a11yadbui/presentation/tabs/settings_tab.py:820 src/a11yadbui/presentation/windows/main_window.py:446
 msgid "A11yAdbUI is up to date (version {version})."
 msgstr "A11yAdbUI محدث إلى آخر إصدار (الإصدار {version})."
 
@@ -209,7 +209,7 @@ msgstr "تفاصيل بيئة ADB (&V):"
 msgid "ADB Environment Information Details"
 msgstr "تفاصيل معلومات بيئة ADB"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:165
+#: src/a11yadbui/presentation/tabs/settings_tab.py:170
 msgid "ADB Executable &Path:"
 msgstr "مسار ملف ADB التنفيذي (&P):"
 
@@ -221,11 +221,11 @@ msgstr "مسار ملف ADB التنفيذي: {path}"
 msgid "ADB Information"
 msgstr "معلومات ADB"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:147
+#: src/a11yadbui/presentation/tabs/settings_tab.py:152
 msgid "ADB Provider"
 msgstr "مزود ADB"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:148
+#: src/a11yadbui/presentation/tabs/settings_tab.py:153
 msgid "ADB Provider configuration"
 msgstr "تهيئة مزود ADB"
 
@@ -233,11 +233,11 @@ msgstr "تهيئة مزود ADB"
 msgid "ADB Provider: {provider}"
 msgstr "مزود ADB: {provider}"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:606
+#: src/a11yadbui/presentation/tabs/settings_tab.py:638
 msgid "ADB Test Failed: {message}"
 msgstr "فشل اختبار ADB: {message}"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:602
+#: src/a11yadbui/presentation/tabs/settings_tab.py:634
 msgid "ADB Test Succeeded: {message}"
 msgstr "نجح اختبار ADB: {message}"
 
@@ -305,11 +305,15 @@ msgstr "الكل (مفصل)"
 msgid "All Applications"
 msgstr "كافة التطبيقات"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:511
+#: src/a11yadbui/presentation/tabs/settings_tab.py:543
 msgid "All Files (*)"
 msgstr "كافة الملفات (*)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:594
+#: src/a11yadbui/core/enums/settings_enums.py:104 src/a11yadbui/presentation/tabs/settings_tab.py:198
+msgid "Always stop ADB server on exit"
+msgstr "إيقاف خادم ADB دائمًا عند الخروج"
+
+#: src/a11yadbui/presentation/tabs/settings_tab.py:626
 msgid "An ADB test is already running."
 msgstr "يوجد اختبار ADB قيد التشغيل بالفعل."
 
@@ -361,7 +365,7 @@ msgstr "معلومات التطبيق"
 msgid "Application Information Details"
 msgstr "تفاصيل معلومات التطبيق"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:196
+#: src/a11yadbui/presentation/tabs/settings_tab.py:221
 msgid "Application Language, requires restart"
 msgstr "لغة التطبيق، تتطلب إعادة التشغيل"
 
@@ -373,7 +377,7 @@ msgstr "اسم التطبيق: {name}"
 msgid "Application Sections"
 msgstr "أقسام التطبيق"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:208
+#: src/a11yadbui/presentation/tabs/settings_tab.py:233
 msgid "Application Theme"
 msgstr "سمة التطبيق"
 
@@ -437,6 +441,10 @@ msgstr ""
 msgid "Auto-scroll output"
 msgstr "تمرير تلقائي للمخرجات"
 
+#: src/a11yadbui/core/enums/settings_enums.py:107 src/a11yadbui/presentation/tabs/settings_tab.py:195
+msgid "Automatic (only if started by A11yAdbUI)"
+msgstr "تلقائي (فقط إذا بدأه A11yAdbUI)"
+
 #: src/a11yadbui/presentation/tabs/logcat_tab.py:215
 msgid "Begin streaming logcat output from the active device."
 msgstr "بدء تدفق مخرجات سجل النظام من الجهاز النشط."
@@ -445,43 +453,43 @@ msgstr "بدء تدفق مخرجات سجل النظام من الجهاز ال�
 msgid "Bootloader / Fastboot"
 msgstr "محمل الإقلاع / Fastboot"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:170
+#: src/a11yadbui/presentation/tabs/settings_tab.py:175
 msgid "Browse ADB..."
 msgstr "استعراض ADB..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:264
+#: src/a11yadbui/presentation/tabs/settings_tab.py:289
 msgid "Browse Folder..."
 msgstr "استعراض المجلد..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:265
+#: src/a11yadbui/presentation/tabs/settings_tab.py:290
 msgid "Browse General Save Directory"
 msgstr "استعراض دليل الحفظ العام"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:248
+#: src/a11yadbui/presentation/tabs/settings_tab.py:273
 msgid "Browse Recording Save Folder"
 msgstr "استعراض مجلد حفظ التسجيلات"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:247
+#: src/a11yadbui/presentation/tabs/settings_tab.py:272
 msgid "Browse Recordings..."
 msgstr "استعراض التسجيلات..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:227
+#: src/a11yadbui/presentation/tabs/settings_tab.py:252
 msgid "Browse Screensh&ots..."
 msgstr "استعراض لقطات الشاشة (&O)..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:228
+#: src/a11yadbui/presentation/tabs/settings_tab.py:253
 msgid "Browse Screenshot Save Folder"
 msgstr "استعراض مجلد حفظ لقطات الشاشة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:171
+#: src/a11yadbui/presentation/tabs/settings_tab.py:176
 msgid "Browse for ADB executable"
 msgstr "استعراض لاختيار ملف ADB التنفيذي"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:299
+#: src/a11yadbui/presentation/tabs/settings_tab.py:324
 msgid "Buffer Si&ze (lines):"
 msgstr "سعة الذاكرة المؤقتة (أسطر) (&Z):"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:153
+#: src/a11yadbui/presentation/tabs/settings_tab.py:158
 msgid "Bundled / S&ystem PATH"
 msgstr "مضمّن / مسار النظام PATH (&Y)"
 
@@ -581,29 +589,33 @@ msgstr "التقاط لقطات الشاشة وتسجيل شاشة الجهاز.
 msgid "Capturing screenshot..."
 msgstr "جارٍ التقاط لقطة الشاشة..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:337
+#: src/a11yadbui/presentation/tabs/settings_tab.py:362
 msgid "Chec&k for updates automatically on startup"
 msgstr "التحقق من وجود تحديثات تلقائياً عند بدء التشغيل (&K)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:440
+#: src/a11yadbui/presentation/tabs/settings_tab.py:468
 msgid "Check GitHub for newer versions of A11yAdbUI."
 msgstr "التحقق من GitHub بحثاً عن إصدارات أحدث من A11yAdbUI."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:783 src/a11yadbui/presentation/windows/main_window.py:449
+#: src/a11yadbui/presentation/tabs/settings_tab.py:822 src/a11yadbui/presentation/windows/main_window.py:449
 msgid "Check for Updates"
 msgstr "التحقق من وجود تحديثات"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:343
+#: src/a11yadbui/presentation/tabs/settings_tab.py:368
 msgid "Check for Updates No&w (F3)"
 msgstr "التحقق من وجود تحديثات الآن (&W) (F3)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:344
+#: src/a11yadbui/presentation/tabs/settings_tab.py:369
 msgid "Check for Updates Now"
 msgstr "التحقق من وجود تحديثات الآن"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:758 src/a11yadbui/presentation/windows/main_window.py:432
+#: src/a11yadbui/presentation/tabs/settings_tab.py:797 src/a11yadbui/presentation/windows/main_window.py:432
 msgid "Checking for updates..."
 msgstr "جارٍ التحقق من وجود تحديثات..."
+
+#: src/a11yadbui/presentation/tabs/settings_tab.py:436
+msgid "Choose whether A11yAdbUI stops the background ADB server when closing."
+msgstr "اختر ما إذا كان A11yAdbUI يوقف خادم ADB في الخلفية عند الإغلاق."
 
 #: src/a11yadbui/presentation/tabs/shell_tab.py:259
 msgid "Clear &Input"
@@ -729,15 +741,15 @@ msgstr "التطبيق المرافق"
 msgid "Completed"
 msgstr "مكتمل"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:400
+#: src/a11yadbui/presentation/tabs/settings_tab.py:425
 msgid "Configure application preferences, theme, language, and ADB provider."
 msgstr "تهيئة تفضيلات التطبيق والسمة واللغة ومزود ADB."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:436
+#: src/a11yadbui/presentation/tabs/settings_tab.py:464
 msgid "Configure automatic update checks and check for new releases."
 msgstr "تكوين التحقق التلقائي من التحديثات والبحث عن إصدارات جديدة."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:275
+#: src/a11yadbui/presentation/tabs/settings_tab.py:300
 msgid "Confir&m destructive actions (e.g. app uninstall, device reboot)"
 msgstr "تأكيد الإجراءات الهامة (مثل إلغاء تثبيت التطبيقات، إعادة تشغيل الجهاز) (&M)"
 
@@ -889,11 +901,11 @@ msgstr "إنشاء اختصار على سطح المكتب"
 msgid "Current target device"
 msgstr "الجهاز المستهدف الحالي"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:167
+#: src/a11yadbui/presentation/tabs/settings_tab.py:172
 msgid "Custom ADB Executable Path"
 msgstr "مسار ملف ADB التنفيذي المخصص"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:159
+#: src/a11yadbui/presentation/tabs/settings_tab.py:164
 msgid "Custom E&xecutable"
 msgstr "ملف تنفيذي مخصص (&X)"
 
@@ -905,23 +917,23 @@ msgstr "ملف تنفيذي مخصص"
 msgid "D&isable"
 msgstr "تعطيل (&I)"
 
-#: src/a11yadbui/core/enums/settings_enums.py:35 src/a11yadbui/presentation/tabs/settings_tab.py:211
+#: src/a11yadbui/core/enums/settings_enums.py:35 src/a11yadbui/presentation/tabs/settings_tab.py:236
 msgid "Dark"
 msgstr "داكن"
 
-#: src/a11yadbui/core/enums/settings_enums.py:80 src/a11yadbui/presentation/tabs/logcat_tab.py:146 src/a11yadbui/presentation/tabs/settings_tab.py:320
+#: src/a11yadbui/core/enums/settings_enums.py:80 src/a11yadbui/presentation/tabs/logcat_tab.py:146 src/a11yadbui/presentation/tabs/settings_tab.py:345
 msgid "Debug"
 msgstr "تصحيح (Debug)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:261
+#: src/a11yadbui/presentation/tabs/settings_tab.py:286
 msgid "Default: Documents/A11yAdbUI"
 msgstr "الافتراضي: المستندات/A11yAdbUI"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:224
+#: src/a11yadbui/presentation/tabs/settings_tab.py:249
 msgid "Default: Pictures"
 msgstr "الافتراضي: الصور"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:244
+#: src/a11yadbui/presentation/tabs/settings_tab.py:269
 msgid "Default: Videos"
 msgstr "الافتراضي: مقاطع الفيديو"
 
@@ -1095,7 +1107,7 @@ msgstr "يعرض مخرجات التنفيذ والمخرجات القياسية
 msgid "Displays incoming device logcat entries. Use arrow keys to review lines."
 msgstr "يعرض مدخلات سجل النظام الواردة من الجهاز. استخدم مفاتيح الأسهم لمراجعة الأسطر."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:441
+#: src/a11yadbui/presentation/tabs/settings_tab.py:469
 msgid "Displays the status of the update check."
 msgstr "يعرض حالة التحقق من التحديث."
 
@@ -1147,11 +1159,11 @@ msgstr "تفعيل التطبيق {name}"
 msgid "Enable compound commands, pipes, and redirection. Use caution."
 msgstr "تمكين الأوامر المركبة والأنابيب وإعادة التوجيه. استخدمه بحذر."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:282
+#: src/a11yadbui/presentation/tabs/settings_tab.py:307
 msgid "Enable detailed accessible descriptions (re&quires restart)"
 msgstr "تفعيل الأوصاف التفصيلية لإمكانية الوصول (تتطلب إعادة التشغيل) (&Q)"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:285
+#: src/a11yadbui/presentation/tabs/settings_tab.py:310
 msgid "Enable detailed accessible descriptions, requires restart"
 msgstr "تفعيل الأوصاف التفصيلية لإمكانية الوصول، تتطلب إعادة التشغيل"
 
@@ -1191,7 +1203,7 @@ msgstr "أدخل رمز الاقتران الرقمي المكون من 6 أرق
 msgid "Enter the IPv4 address or hostname of the target Android device."
 msgstr "أدخل عنوان IPv4 أو اسم المضيف لجهاز أندرويد المستهدف."
 
-#: src/a11yadbui/core/enums/settings_enums.py:76 src/a11yadbui/presentation/tabs/logcat_tab.py:149 src/a11yadbui/presentation/tabs/settings_tab.py:317
+#: src/a11yadbui/core/enums/settings_enums.py:76 src/a11yadbui/presentation/tabs/logcat_tab.py:149 src/a11yadbui/presentation/tabs/settings_tab.py:342
 msgid "Error"
 msgstr "خطأ (Error)"
 
@@ -1239,11 +1251,11 @@ msgstr "خطأ: يتطلب استخدام الأنابيب وإعادة التو
 msgid "Error: Shell command is empty."
 msgstr "خطأ: أمر الطرفية فارغ."
 
-#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:357 src/a11yadbui/presentation/tabs/devices_tab.py:727 src/a11yadbui/presentation/tabs/devices_tab.py:819 src/a11yadbui/presentation/tabs/settings_tab.py:750
+#: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:357 src/a11yadbui/presentation/tabs/devices_tab.py:727 src/a11yadbui/presentation/tabs/devices_tab.py:819 src/a11yadbui/presentation/tabs/settings_tab.py:789
 msgid "Error: {message}"
 msgstr "خطأ: {message}"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:509
+#: src/a11yadbui/presentation/tabs/settings_tab.py:541
 msgid "Executable Files (*.exe);;All Files (*)"
 msgstr "ملفات تنفيذية (*.exe);;كافة الملفات (*)"
 
@@ -1407,23 +1419,23 @@ msgstr "تم إيقاف '{package_name}' إجبارياً."
 msgid "Force stopping {name}..."
 msgstr "جارٍ إيقاف {name} إجبارياً..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:408
+#: src/a11yadbui/presentation/tabs/settings_tab.py:433
 msgid "Full path to the custom adb.exe or adb binary on disk."
 msgstr "المسار الكامل لملف adb.exe أو ملف adb التنفيذي على القرص."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:188
+#: src/a11yadbui/presentation/tabs/settings_tab.py:213
 msgid "General Application Preferences"
 msgstr "تفضيلات التطبيق العامة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:187
+#: src/a11yadbui/presentation/tabs/settings_tab.py:212
 msgid "General Preferences"
 msgstr "التفضيلات العامة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:258
+#: src/a11yadbui/presentation/tabs/settings_tab.py:283
 msgid "General Save D&irectory:"
 msgstr "دليل الحفظ العام (&I):"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:260
+#: src/a11yadbui/presentation/tabs/settings_tab.py:285
 msgid "General Save Directory"
 msgstr "دليل الحفظ العام"
 
@@ -1435,7 +1447,7 @@ msgstr "توليد رمز QR جديد وإعادة بدء انتظار مسحه 
 msgid "GitHub Repository: {url}"
 msgstr "مستودع GitHub: {url}"
 
-#: src/a11yadbui/core/enums/settings_enums.py:37 src/a11yadbui/presentation/tabs/settings_tab.py:212
+#: src/a11yadbui/core/enums/settings_enums.py:37 src/a11yadbui/presentation/tabs/settings_tab.py:237
 msgid "High Contrast"
 msgstr "تباين عالٍ"
 
@@ -1447,7 +1459,7 @@ msgstr "معمارية الجهاز المضيف: {architecture}"
 msgid "Host/IP address cannot be empty."
 msgstr "لا يمكن أن يكون عنوان IP أو اسم المضيف فارغاً."
 
-#: src/a11yadbui/core/enums/settings_enums.py:81 src/a11yadbui/presentation/tabs/logcat_tab.py:147 src/a11yadbui/presentation/tabs/settings_tab.py:319
+#: src/a11yadbui/core/enums/settings_enums.py:81 src/a11yadbui/presentation/tabs/logcat_tab.py:147 src/a11yadbui/presentation/tabs/settings_tab.py:344
 msgid "Info"
 msgstr "معلومات (Info)"
 
@@ -1527,7 +1539,7 @@ msgstr "مسار وجهة غير صالح: {error}"
 msgid "Issue Tracker: {url}"
 msgstr "متتبع المشكلات: {url}"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:194
+#: src/a11yadbui/presentation/tabs/settings_tab.py:219
 msgid "Lang&uage (requires restart):"
 msgstr "اللغة (تتطلب إعادة التشغيل) (&U):"
 
@@ -1563,7 +1575,7 @@ msgstr "المستوى (&V):"
 msgid "License: {license}"
 msgstr "الترخيص: {license}"
 
-#: src/a11yadbui/core/enums/settings_enums.py:33 src/a11yadbui/presentation/tabs/settings_tab.py:210
+#: src/a11yadbui/core/enums/settings_enums.py:33 src/a11yadbui/presentation/tabs/settings_tab.py:235
 msgid "Light"
 msgstr "فاتح"
 
@@ -1591,7 +1603,7 @@ msgstr "تم مسح مخرجات السجل المحلي."
 msgid "Log Out&put:"
 msgstr "مخرجات السجل (&P):"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:301
+#: src/a11yadbui/presentation/tabs/settings_tab.py:326
 msgid "Logcat Buffer Capacity"
 msgstr "سعة ذاكرة سجل النظام"
 
@@ -1619,11 +1631,11 @@ msgstr "توقف Logcat لأن الجهاز النشط تغيّر إلى {serial
 msgid "Logcat streaming stopped."
 msgstr "تم إيقاف تدفق سجل النظام."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:314
+#: src/a11yadbui/presentation/tabs/settings_tab.py:339
 msgid "Loggi&ng Level:"
 msgstr "مستوى تسجيل العمليات (&N):"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:316
+#: src/a11yadbui/presentation/tabs/settings_tab.py:341
 msgid "Logging Level"
 msgstr "مستوى تسجيل العمليات"
 
@@ -1643,7 +1655,7 @@ msgstr "نافذة التطبيق الرئيسية التي تحتوي على ت
 msgid "Manage installed Android applications, install APKs, uninstall, and view details."
 msgstr "إدارة تطبيقات أندرويد المثبتة وتثبيت حزم APK وإلغاء التثبيت وعرض التفاصيل."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:428
+#: src/a11yadbui/presentation/tabs/settings_tab.py:456
 msgid "Maximum number of Logcat entries kept in memory."
 msgstr "الحد الأقصى لعدد مدخلات سجل النظام المحفوظة في الذاكرة."
 
@@ -1666,6 +1678,10 @@ msgstr "أمر ADB الفرعي مفقود."
 #: src/a11yadbui/presentation/tabs/devices_tab.py:147
 msgid "Model"
 msgstr "الطراز"
+
+#: src/a11yadbui/core/enums/settings_enums.py:106 src/a11yadbui/presentation/tabs/settings_tab.py:201
+msgid "Never stop ADB server on exit"
+msgstr "عدم إيقاف خادم ADB عند الخروج أبدًا"
 
 #: src/a11yadbui/presentation/dialogs/update_dialog.py:45
 msgid "New Update Available"
@@ -1735,7 +1751,7 @@ msgstr "غير متوفر"
 msgid "Note: Devices connected via USB cable are discovered automatically when USB Debugging is enabled on the device."
 msgstr "ملاحظة: يتم اكتشاف الأجهزة المتصلة عبر كابل USB تلقائياً عند تفعيل تصحيح أخطاء USB على الجهاز."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:292
+#: src/a11yadbui/presentation/tabs/settings_tab.py:317
 msgid "Offer to install the companion app on connected devices"
 msgstr "عرض تثبيت التطبيق المرافق على الأجهزة المتصلة"
 
@@ -1743,7 +1759,7 @@ msgstr "عرض تثبيت التطبيق المرافق على الأجهزة ا
 msgid "On your Android 11+ phone, open Developer options > Wireless debugging > Pair device with QR code, then scan the code below. Ensure both devices are on the same Wi-Fi network."
 msgstr "على هاتفك بنظام أندرويد 11+، افتح خيارات المطور > تصحيح الأخطاء اللاسلكي > إقران الجهاز باستخدام رمز استجابة سريعة، ثم امسح الرمز أدناه. تأكد من اتصال الجهازين بنفس شبكة Wi-Fi."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:618
+#: src/a11yadbui/presentation/tabs/settings_tab.py:650
 msgid ""
 "One or more settings you changed require restarting A11yAdbUI to take effect.\n"
 "\n"
@@ -1777,7 +1793,7 @@ msgstr "فتح نافذة رمز QR للاقتران بجهاز أندرويد 1
 msgid "Open comprehensive user guide in your default web browser. Shortcut: F1."
 msgstr "فتح دليل المستخدم الشامل في متصفح الويب الافتراضي. الاختصار: F1."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:409
+#: src/a11yadbui/presentation/tabs/settings_tab.py:434
 msgid "Open file dialog to locate custom ADB binary."
 msgstr "فتح نافذة لاختيار ملف ADB تنفيذي مخصص."
 
@@ -1921,7 +1937,7 @@ msgstr "نجح الاقتران! تم إنشاء الاقتران الآمن ب�
 msgid "Pairing with {target}..."
 msgstr "جارٍ الاقتران بـ {target}..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:433
+#: src/a11yadbui/presentation/tabs/settings_tab.py:461
 msgid "Persist and apply the updated settings."
 msgstr "حفظ وتطبيق الإعدادات المحدثة."
 
@@ -1945,7 +1961,7 @@ msgstr "يرجى إدخال عنوان IP للجهاز أو اسم المضيف.
 msgid "Please enter pairing IP address or host."
 msgstr "يرجى إدخال عنوان IP أو اسم المضيف للاقتران."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:564
+#: src/a11yadbui/presentation/tabs/settings_tab.py:596
 msgid "Please specify an ADB executable path to test."
 msgstr "يرجى تحديد مسار ملف ADB التنفيذي لاختباره."
 
@@ -1977,7 +1993,7 @@ msgstr "فشلت العملية برمز الخروج {code}"
 msgid "Progress: {progress}%"
 msgstr "التقدم: {progress}%"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:418
+#: src/a11yadbui/presentation/tabs/settings_tab.py:446
 msgid "Prompt for confirmation before performing irreversible operations."
 msgstr "طلب التأكيد قبل تنفيذ العمليات التي لا يمكن التراجع عنها."
 
@@ -2037,7 +2053,7 @@ msgstr "جاهز - لا يوجد جهاز نشط"
 msgid "Ready."
 msgstr "جاهز."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:241
+#: src/a11yadbui/presentation/tabs/settings_tab.py:266
 msgid "Recordin&g Folder:"
 msgstr "مجلد التسجيلات (&G):"
 
@@ -2049,7 +2065,7 @@ msgstr "جارٍ التسجيل"
 msgid "Recording Elapsed Time"
 msgstr "الوقت المنقضي للتسجيل"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:243
+#: src/a11yadbui/presentation/tabs/settings_tab.py:268
 msgid "Recording Save Folder"
 msgstr "مجلد حفظ التسجيلات"
 
@@ -2121,15 +2137,15 @@ msgstr "إزالة إعدادات وبيانات مستخدم A11yAdbUI"
 msgid "Requesting command cancellation..."
 msgstr "جارٍ طلب إلغاء الأمر..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:713
+#: src/a11yadbui/presentation/tabs/settings_tab.py:752
 msgid "Reset"
 msgstr "استعادة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:365 src/a11yadbui/presentation/tabs/settings_tab.py:708
+#: src/a11yadbui/presentation/tabs/settings_tab.py:390 src/a11yadbui/presentation/tabs/settings_tab.py:747
 msgid "Reset to Defaults"
 msgstr "إعادة التعيين للافتراضي"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:612
+#: src/a11yadbui/presentation/tabs/settings_tab.py:644
 msgid ""
 "Resetting settings restored values that require restarting A11yAdbUI to take effect.\n"
 "\n"
@@ -2139,19 +2155,19 @@ msgstr ""
 "\n"
 "هل ترغب في إعادة تشغيل التطبيق الآن؟"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:73
+#: src/a11yadbui/presentation/tabs/settings_tab.py:78
 msgid "Restart Failed"
 msgstr "فشلت إعادة التشغيل"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:624
+#: src/a11yadbui/presentation/tabs/settings_tab.py:656
 msgid "Restart Required"
 msgstr "إعادة التشغيل مطلوبة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:434
+#: src/a11yadbui/presentation/tabs/settings_tab.py:462
 msgid "Restore all settings to their default values."
 msgstr "استعادة كافة الإعدادات إلى قيمها الافتراضية."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:709
+#: src/a11yadbui/presentation/tabs/settings_tab.py:748
 msgid "Restore all settings to their default values? Your current preferences will be replaced."
 msgstr "هل تريد استعادة جميع الإعدادات إلى قيمها الافتراضية؟ سيتم استبدال تفضيلاتك الحالية."
 
@@ -2171,7 +2187,7 @@ msgstr "إيقاف سجل النظام (&T)"
 msgid "Sa&ve Screenshot..."
 msgstr "حفظ لقطة الشاشة (&V)..."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:360
+#: src/a11yadbui/presentation/tabs/settings_tab.py:385
 msgid "Sa&ve Settings"
 msgstr "حفظ الإعدادات (&V)"
 
@@ -2183,7 +2199,7 @@ msgstr "حفظ تسجيل الشاشة"
 msgid "Save Screenshot"
 msgstr "حفظ لقطة الشاشة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:361
+#: src/a11yadbui/presentation/tabs/settings_tab.py:386
 msgid "Save Settings"
 msgstr "حفظ الإعدادات"
 
@@ -2227,7 +2243,7 @@ msgstr "حالة أدوات الشاشة"
 msgid "Screenshot"
 msgstr "لقطة الشاشة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:221
+#: src/a11yadbui/presentation/tabs/settings_tab.py:246
 msgid "Screenshot &Folder:"
 msgstr "مجلد لقطات الشاشة (&F):"
 
@@ -2235,7 +2251,7 @@ msgstr "مجلد لقطات الشاشة (&F):"
 msgid "Screenshot Controls"
 msgstr "عناصر التحكم بلقطة الشاشة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:223
+#: src/a11yadbui/presentation/tabs/settings_tab.py:248
 msgid "Screenshot Save Folder"
 msgstr "مجلد حفظ لقطات الشاشة"
 
@@ -2291,7 +2307,7 @@ msgstr "قسم لإنشاء أو إنهاء اتصالات ADB اللاسلكي�
 msgid "Section to securely pair with an Android 11+ device using Wi-Fi pairing code."
 msgstr "قسم للاقتران الآمن بجهاز أندرويد 11+ باستخدام رمز الاقتران عبر Wi-Fi."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:517
+#: src/a11yadbui/presentation/tabs/settings_tab.py:549
 msgid "Select ADB Executable"
 msgstr "اختر ملف ADB التنفيذي"
 
@@ -2299,15 +2315,15 @@ msgstr "اختر ملف ADB التنفيذي"
 msgid "Select APK to Install"
 msgstr "اختر ملف APK لتثبيته"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:554
+#: src/a11yadbui/presentation/tabs/settings_tab.py:586
 msgid "Select Default Save Directory"
 msgstr "اختر دليل الحفظ الافتراضي"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:542
+#: src/a11yadbui/presentation/tabs/settings_tab.py:574
 msgid "Select Recording Save Folder"
 msgstr "اختر مجلد حفظ التسجيلات"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:530
+#: src/a11yadbui/presentation/tabs/settings_tab.py:562
 msgid "Select Screenshot Save Folder"
 msgstr "اختر مجلد حفظ لقطات الشاشة"
 
@@ -2315,11 +2331,11 @@ msgstr "اختر مجلد حفظ لقطات الشاشة"
 msgid "Select and install an APK file onto the device."
 msgstr "اختيار ملف APK وتثبيته على الجهاز."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:411
+#: src/a11yadbui/presentation/tabs/settings_tab.py:439
 msgid "Select application user interface language. Changing language requires application restart to take effect."
 msgstr "اختيار لغة واجهة مستخدم التطبيق. يتطلب تغيير اللغة إعادة تشغيل التطبيق ليصبح ساري المفعول."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:417
+#: src/a11yadbui/presentation/tabs/settings_tab.py:445
 msgid "Select default general folder for application files."
 msgstr "اختر المجلد العام الافتراضي لملفات التطبيق."
 
@@ -2327,19 +2343,19 @@ msgstr "اختر المجلد العام الافتراضي لملفات الت�
 msgid "Select destination and begin recording the Android device screen"
 msgstr "اختيار الوجهة وبدء تسجيل شاشة جهاز أندرويد"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:429
+#: src/a11yadbui/presentation/tabs/settings_tab.py:457
 msgid "Select diagnostic logging verbosity level. Info is recommended for daily use; Debug provides full diagnostic traces."
 msgstr "اختر مستوى تفاصيل السجل التشخيصي. يُوصى بمستوى معلومات للاستخدام اليومي؛ ويوفر تصحيح الأخطاء تتبعاً تشخيصياً كاملاً."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:416
+#: src/a11yadbui/presentation/tabs/settings_tab.py:444
 msgid "Select folder for saved screen recordings."
 msgstr "اختر المجلد لتسجيلات الشاشة المحفوظة."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:230 src/a11yadbui/presentation/tabs/settings_tab.py:415
+#: src/a11yadbui/presentation/tabs/settings_tab.py:255 src/a11yadbui/presentation/tabs/settings_tab.py:443
 msgid "Select folder for saved screenshots."
 msgstr "اختر المجلد للقطات الشاشة المحفوظة."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:401
+#: src/a11yadbui/presentation/tabs/settings_tab.py:426
 msgid "Select whether to use the bundled ADB executable or a custom ADB binary."
 msgstr "حدد ما إذا كنت تريد استخدام ملف ADB المضمن أو ملف ADB تنفيذي مخصص."
 
@@ -2347,31 +2363,31 @@ msgstr "حدد ما إذا كنت تريد استخدام ملف ADB المضم�
 msgid "Serial"
 msgstr "الرقم التسلسلي"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:376
+#: src/a11yadbui/presentation/tabs/settings_tab.py:401
 msgid "Settings Status"
 msgstr "حالة الإعدادات"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:124
+#: src/a11yadbui/presentation/tabs/settings_tab.py:129
 msgid "Settings Tab"
 msgstr "تبويب الإعدادات"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:568 src/a11yadbui/presentation/tabs/settings_tab.py:637 src/a11yadbui/presentation/tabs/settings_tab.py:720
+#: src/a11yadbui/presentation/tabs/settings_tab.py:600 src/a11yadbui/presentation/tabs/settings_tab.py:669 src/a11yadbui/presentation/tabs/settings_tab.py:759
 msgid "Settings manager unavailable."
 msgstr "مدير الإعدادات غير متوفر."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:745
+#: src/a11yadbui/presentation/tabs/settings_tab.py:784
 msgid "Settings reset to defaults."
 msgstr "تمت إعادة تعيين الإعدادات إلى الافتراضيات."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:736
+#: src/a11yadbui/presentation/tabs/settings_tab.py:775
 msgid "Settings reset to defaults. Some changes will take effect after restarting the application."
 msgstr "تمت استعادة الإعدادات الافتراضية. ستصبح بعض التغييرات سارية المفعول بعد إعادة تشغيل التطبيق."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:702
+#: src/a11yadbui/presentation/tabs/settings_tab.py:741
 msgid "Settings saved successfully."
 msgstr "تم حفظ الإعدادات بنجاح."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:694
+#: src/a11yadbui/presentation/tabs/settings_tab.py:733
 msgid "Settings saved. Some changes will take effect after restarting the application."
 msgstr "تم حفظ الإعدادات. ستصبح بعض التغييرات سارية المفعول بعد إعادة تشغيل التطبيق."
 
@@ -2395,7 +2411,7 @@ msgstr "عرض رسائل السجل التي تطابق هذا المستوى �
 msgid "Show:"
 msgstr "عرض:"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:331 src/a11yadbui/presentation/tabs/settings_tab.py:332
+#: src/a11yadbui/presentation/tabs/settings_tab.py:356 src/a11yadbui/presentation/tabs/settings_tab.py:357
 msgid "Software Updates"
 msgstr "تحديثات البرنامج"
 
@@ -2443,7 +2459,7 @@ msgstr "شريط الحالة"
 msgid "Status messages for Android 11+ wireless pairing."
 msgstr "رسائل الحالة للاقتران اللاسلكي بنظام أندرويد 11+."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:435
+#: src/a11yadbui/presentation/tabs/settings_tab.py:463
 msgid "Status messages for settings actions."
 msgstr "رسائل الحالة لإجراءات الإعدادات."
 
@@ -2466,6 +2482,14 @@ msgstr "الحالة: {status}"
 #: src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:190
 msgid "Step-by-step instructions for pairing your Android device with this QR code."
 msgstr "تعليمات خطوة بخطوة لاقتران جهاز أندرويد الخاص بك باستخدام رمز QR هذا."
+
+#: src/a11yadbui/presentation/tabs/settings_tab.py:193
+msgid "Stop ADB server on exit"
+msgstr "إيقاف خادم ADB عند الخروج"
+
+#: src/a11yadbui/presentation/tabs/settings_tab.py:191
+msgid "Stop ADB server on exit:"
+msgstr "إيقاف خادم ADB عند الخروج:"
 
 #: src/a11yadbui/presentation/tabs/logcat_tab.py:112
 msgid "Stop Logcat streaming"
@@ -2535,11 +2559,11 @@ msgstr "نظام"
 msgid "System Applications"
 msgstr "تطبيقات النظام"
 
-#: src/a11yadbui/core/enums/settings_enums.py:38 src/a11yadbui/presentation/tabs/settings_tab.py:209
+#: src/a11yadbui/core/enums/settings_enums.py:38 src/a11yadbui/presentation/tabs/settings_tab.py:234
 msgid "System Default"
 msgstr "افتراضي النظام"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:206
+#: src/a11yadbui/presentation/tabs/settings_tab.py:231
 msgid "T&heme:"
 msgstr "السمة (&H):"
 
@@ -2559,11 +2583,11 @@ msgstr "مرشح الوسم"
 msgid "Take Screenshot"
 msgstr "التقاط لقطة شاشة"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:175
+#: src/a11yadbui/presentation/tabs/settings_tab.py:180
 msgid "Test ADB Executable"
 msgstr "اختبار ملف ADB التنفيذي"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:573 src/a11yadbui/presentation/tabs/settings_tab.py:591
+#: src/a11yadbui/presentation/tabs/settings_tab.py:605 src/a11yadbui/presentation/tabs/settings_tab.py:623
 msgid "Testing ADB executable..."
 msgstr "جارٍ اختبار ملف ADB التنفيذي..."
 
@@ -2587,7 +2611,7 @@ msgstr "التطبيق مثبت بالفعل على الجهاز. لم يتم ت
 msgid "The companion app is installed. If your device asks to allow notifications, accept the request."
 msgstr "تم تثبيت التطبيق المرافق. إذا طلب جهازك السماح بالإشعارات فوافق على الطلب."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:425
+#: src/a11yadbui/presentation/tabs/settings_tab.py:453
 msgid "The companion app lets A11yAdbUI show real application names and icons."
 msgstr "يتيح التطبيق المرافق لـ A11yAdbUI عرض الأسماء الحقيقية للتطبيقات وأيقوناتها."
 
@@ -2773,7 +2797,7 @@ msgstr "فشل اتصال غير معروف."
 msgid "Unknown error"
 msgstr "خطأ غير معروف"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:788 src/a11yadbui/presentation/windows/main_window.py:454
+#: src/a11yadbui/presentation/tabs/settings_tab.py:827 src/a11yadbui/presentation/windows/main_window.py:454
 msgid "Update Check Failed"
 msgstr "فشل التحقق من التحديث"
 
@@ -2785,7 +2809,7 @@ msgstr "تم تنزيل التحديث"
 msgid "Update Error"
 msgstr "خطأ في التحديث"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:93 src/a11yadbui/presentation/tabs/settings_tab.py:352
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:93 src/a11yadbui/presentation/tabs/settings_tab.py:377
 msgid "Update Status"
 msgstr "حالة التحديث"
 
@@ -2813,11 +2837,11 @@ msgstr "استخدم مفتاحي السهمين الأيمن والأيسر أ�
 msgid "Use Left and Right arrow keys to switch between USB, Wireless TCP/IP, and Wireless Pairing connection methods."
 msgstr "استخدم مفتاحي السهم الأيمن والأيسر للتبديل بين طرق الاتصال: USB، والاتصال اللاسلكي TCP/IP، والاقتران اللاسلكي."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:407
+#: src/a11yadbui/presentation/tabs/settings_tab.py:432
 msgid "Use a custom user-specified ADB binary on disk."
 msgstr "استخدام ملف ADB تنفيذي مخصص محدد على القرص."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:404
+#: src/a11yadbui/presentation/tabs/settings_tab.py:429
 msgid "Use bundled Android platform tools or adb found in system PATH."
 msgstr "استخدام أدوات منصة أندرويد المضمنة أو adb الموجود في مسار النظام PATH."
 
@@ -2833,7 +2857,7 @@ msgstr "تطبيقات المستخدم"
 msgid "User Guide"
 msgstr "دليل الاستخدام"
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:410
+#: src/a11yadbui/presentation/tabs/settings_tab.py:435
 msgid "Verify the selected ADB executable by checking its version."
 msgstr "التحقق من ملف ADB التنفيذي المحدد عبر فحص إصداره."
 
@@ -2881,7 +2905,7 @@ msgstr "جارٍ انتظار مسح الهاتف لرمز QR..."
 msgid "Waiting for phone to scan the QR code..."
 msgstr "جارٍ انتظار مسح الهاتف لرمز QR..."
 
-#: src/a11yadbui/core/enums/settings_enums.py:78 src/a11yadbui/presentation/tabs/logcat_tab.py:148 src/a11yadbui/presentation/tabs/settings_tab.py:318
+#: src/a11yadbui/core/enums/settings_enums.py:78 src/a11yadbui/presentation/tabs/logcat_tab.py:148 src/a11yadbui/presentation/tabs/settings_tab.py:343
 msgid "Warning"
 msgstr "تحذير (Warning)"
 
@@ -2893,11 +2917,11 @@ msgstr "مستجدات البرنامج"
 msgid "When checked, automatically scroll to the latest log line."
 msgstr "عند التحديد، يتم التمرير تلقائياً إلى أحدث سطر في السجل."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:421
+#: src/a11yadbui/presentation/tabs/settings_tab.py:449
 msgid "When enabled, buttons and inputs provide extended guidance descriptions for screen readers. Requires application restart."
 msgstr "عند التفعيل، توفر الأزرار وحقول الإدخال أوصافاً إرشادية موسعة لقارئات الشاشة. تتطلب إعادة تشغيل التطبيق."
 
-#: src/a11yadbui/presentation/tabs/settings_tab.py:437
+#: src/a11yadbui/presentation/tabs/settings_tab.py:465
 msgid "When enabled, the application checks for new releases on startup."
 msgstr "عند التفعيل، يتحقق البرنامج من وجود إصدارات جديدة عند بدء التشغيل."
 

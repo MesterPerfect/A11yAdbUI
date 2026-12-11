@@ -6,9 +6,9 @@ import os
 import platform
 import sys
 import threading
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Sequence
 
 from PySide6.QtWidgets import QApplication
 
@@ -23,6 +23,7 @@ from a11yadbui.application.managers.settings_manager import SettingsManager
 from a11yadbui.application.services.command_history import CommandHistory
 from a11yadbui.application.services.device_monitor import DeviceMonitor
 from a11yadbui.application.services.language_service import LanguageService
+from a11yadbui.core.enums.settings_enums import AdbShutdownMode
 from a11yadbui.core.events.event import SettingsChangedEvent
 from a11yadbui.core.events.event_bus import EventBus
 from a11yadbui.core.interfaces.adb import AdbClient, ProcessRunner
@@ -30,7 +31,7 @@ from a11yadbui.core.interfaces.adb_resolver import AdbResolver
 from a11yadbui.core.interfaces.settings_repository import SettingsRepository
 from a11yadbui.core.models.settings import AppSettings
 from a11yadbui.core.state.application_state import ApplicationState
-from a11yadbui.infrastructure.adb.adb_client import StandardAdbClient
+from a11yadbui.infrastructure.adb.adb_client import StandardAdbClient, is_adb_server_running
 from a11yadbui.infrastructure.adb.adb_resolver import DefaultAdbResolver
 from a11yadbui.infrastructure.adb.subprocess_transport import SubprocessAdbTransport
 from a11yadbui.infrastructure.bridge import (
@@ -74,8 +75,28 @@ class AppContext:
     process_runner: ProcessRunner
     main_window: MainWindow
     qapp: QApplication
+    adb_server_probe: Callable[[], bool] = is_adb_server_running
+    _adb_server_existed_on_startup: bool = False
     _is_shutdown: bool = False
     _shutdown_lock: threading.Lock = field(default_factory=threading.Lock)
+
+    def _maybe_kill_adb_server(self) -> None:
+        """Stop the background ADB server if policy and server ownership warrant it."""
+        mode = self.settings_manager.get_settings().adb_shutdown_mode
+        if mode == AdbShutdownMode.NEVER:
+            logger.debug("Skipping ADB server shutdown (mode=never)")
+            return
+        if mode == AdbShutdownMode.AUTO and self._adb_server_existed_on_startup:
+            logger.debug(
+                "Skipping ADB server shutdown (mode=auto, server was running before startup)"
+            )
+            return
+        if not self.adb_server_probe():
+            logger.debug("Skipping ADB server shutdown (no ADB server listening)")
+            return
+        if hasattr(self.adb_client, "kill_server"):
+            logger.info("Stopping ADB server daemon (mode=%s)", mode.value)
+            self.adb_client.kill_server()
 
     def shutdown(self, timeout: float = 3.0) -> None:
         """Gracefully shut down all application services, active operations, and processes."""
@@ -114,7 +135,13 @@ class AppContext:
         except Exception as e:
             logger.warning("Error shutting down screen manager: %s", e)
 
-        # 5. Close ADB client and transport
+        # 5. Stop ADB server daemon when appropriate (before closing transport/runner)
+        try:
+            self._maybe_kill_adb_server()
+        except Exception as e:
+            logger.warning("Error stopping ADB server: %s", e)
+
+        # 6. Close ADB client and transport
         try:
             if hasattr(self.adb_client, "close"):
                 logger.debug("Closing ADB client")
@@ -122,7 +149,7 @@ class AppContext:
         except Exception as e:
             logger.warning("Error closing ADB client: %s", e)
 
-        # 6. Terminate any remaining child processes owned by ProcessRunner
+        # 7. Terminate any remaining child processes owned by ProcessRunner
         try:
             if hasattr(self.process_runner, "close"):
                 logger.debug("Closing ProcessRunner")
@@ -141,6 +168,7 @@ def create_app(
     adb_resolver: AdbResolver | None = None,
     settings_repository: SettingsRepository | None = None,
     command_history_file: Path | None = None,
+    adb_server_probe: Callable[[], bool] | None = None,
 ) -> AppContext:
     """Create and assemble the application components (Composition Root)."""
     # 0. Initialize Settings Repository & Diagnostic Logging
@@ -160,6 +188,13 @@ def create_app(
     # 1. Initialize Core
     state = ApplicationState()
     event_bus = EventBus()
+
+    probe = adb_server_probe or is_adb_server_running
+    try:
+        adb_server_existed = bool(probe())
+    except Exception:
+        adb_server_existed = False
+    logger.debug("Pre-existing ADB server detected on startup: %s", adb_server_existed)
 
     # Subscribe for dynamic runtime logging level updates
     def _on_settings_changed_for_logging(event: SettingsChangedEvent) -> None:
@@ -297,6 +332,8 @@ def create_app(
         process_runner=process_runner,
         main_window=main_window,
         qapp=qapp,
+        adb_server_probe=probe,
+        _adb_server_existed_on_startup=adb_server_existed,
     )
 
     # Wire graceful shutdown callback to main window
