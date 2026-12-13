@@ -5,6 +5,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from PySide6.QtCore import QObject, Qt, Signal
 from PySide6.QtWidgets import (
@@ -54,6 +55,22 @@ from a11yadbui.presentation.helpers.background import OP_ADB_PATH_TEST, run_in_b
 logger = logging.getLogger(__name__)
 
 
+def _detached_process_options(platform: str | None = None) -> dict[str, Any]:
+    """Return Popen options that detach the restarted instance from this process.
+
+    On Windows the new instance gets its own process group without a console. On
+    Linux and macOS it starts a new session, so closing the terminal that launched
+    the old instance (or a Ctrl+C sent to it) does not also kill the new one.
+    """
+    current = platform if platform is not None else sys.platform
+    if current == "win32":
+        # getattr keeps type checking happy when it runs for Linux or macOS.
+        detached = getattr(subprocess, "DETACHED_PROCESS", 0)
+        new_group = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        return {"creationflags": detached | new_group}
+    return {"start_new_session": True}
+
+
 def restart_application() -> bool:
     """Spawn a new instance of the application and terminate the current one.
 
@@ -65,12 +82,8 @@ def restart_application() -> bool:
     else:
         args = [sys.executable, *sys.argv]
 
-    creationflags = 0
-    if sys.platform == "win32":
-        creationflags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-
     try:
-        subprocess.Popen(args, creationflags=creationflags, close_fds=True)
+        subprocess.Popen(args, close_fds=True, **_detached_process_options())
     except Exception:
         logger.exception("Failed to start a new A11yAdbUI instance for restart")
         QMessageBox.critical(

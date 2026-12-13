@@ -61,3 +61,10 @@ def test_save_reports_manual_restart_when_restart_fails(qapp: QApplication) -> N
         tab.save_btn.click()
     manager.save_settings.assert_called_once()
     assert "after restarting" in tab.status_label.text()
+
+
+def test_restart_detaches_new_instance_per_platform() -> None:
+    windows = settings_tab._detached_process_options("win32")
+    assert set(windows) == {"creationflags"}
+    for platform in ("linux", "darwin"):
+        assert settings_tab._detached_process_options(platform) == {"start_new_session": True}
