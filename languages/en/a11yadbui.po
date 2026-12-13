@@ -23,7 +23,7 @@ msgstr "&Application Details:"
 msgid "&Apps"
 msgstr "&Apps"
 
-#: src/a11yadbui/presentation/dialogs/confirmation_dialog.py:73 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:172 src/a11yadbui/presentation/dialogs/update_dialog.py:130
+#: src/a11yadbui/presentation/dialogs/confirmation_dialog.py:73 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:172 src/a11yadbui/presentation/dialogs/update_dialog.py:134
 msgid "&Cancel"
 msgstr "&Cancel"
 
@@ -35,7 +35,7 @@ msgstr "&Close"
 msgid "&Copy Information"
 msgstr "&Copy Information"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:100
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:104
 msgid "&Copy Notes"
 msgstr "&Copy Notes"
 
@@ -55,7 +55,7 @@ msgstr "&Force Stop"
 msgid "&Install"
 msgstr "&Install"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:113 src/a11yadbui/presentation/dialogs/update_dialog.py:202 src/a11yadbui/presentation/tabs/settings_tab.py:660
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:117 src/a11yadbui/presentation/dialogs/update_dialog.py:212 src/a11yadbui/presentation/tabs/settings_tab.py:660
 msgid "&Later"
 msgstr "&Later"
 
@@ -111,7 +111,7 @@ msgstr "&Uninstall"
 msgid "&Update"
 msgstr "&Update"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:107
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:111
 msgid "&Update Now"
 msgstr "&Update Now"
 
@@ -143,7 +143,7 @@ msgstr "6-Digit Pairin&g Code:"
 msgid "6-Digit Wi-Fi Pairing Code"
 msgstr "6-Digit Wi-Fi Pairing Code"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:59 src/a11yadbui/presentation/tabs/settings_tab.py:813 src/a11yadbui/presentation/windows/main_window.py:440
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:63 src/a11yadbui/presentation/tabs/settings_tab.py:813 src/a11yadbui/presentation/windows/main_window.py:440
 msgid "A new version is available: v{version}"
 msgstr "A new version is available: v{version}"
 
@@ -533,7 +533,7 @@ msgstr "Cancel the currently executing command."
 msgid "Cancel this action and close the dialog."
 msgstr "Cancel this action and close the dialog."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:131
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:135
 msgid "Cancel update download"
 msgstr "Cancel update download"
 
@@ -841,7 +841,7 @@ msgstr "Copy Application Information"
 msgid "Copy Information"
 msgstr "Copy Information"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:101
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:105
 msgid "Copy Release Notes to Clipboard"
 msgstr "Copy Release Notes to Clipboard"
 
@@ -1103,7 +1103,7 @@ msgstr "Disconnection failed."
 msgid "Discovering installed packages..."
 msgstr "Discovering installed packages..."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:114 src/a11yadbui/presentation/dialogs/update_dialog.py:203
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:118 src/a11yadbui/presentation/dialogs/update_dialog.py:213
 msgid "Dismiss update for now"
 msgstr "Dismiss update for now"
 
@@ -1123,7 +1123,7 @@ msgstr "Displays incoming device logcat entries. Use arrow keys to review lines.
 msgid "Displays the status of the update check."
 msgstr "Displays the status of the update check."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:108
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:112
 msgid "Download and install update now"
 msgstr "Download and install update now"
 
@@ -1131,11 +1131,11 @@ msgstr "Download and install update now"
 msgid "Downloaded update failed security integrity check (SHA-256 mismatch). Download cancelled."
 msgstr "Downloaded update failed security integrity check (SHA-256 mismatch). Download cancelled."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:138
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:142
 msgid "Downloading update... Please wait."
 msgstr "Downloading update... Please wait."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:159
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:163
 msgid "Downloading update: {percent}%"
 msgstr "Downloading update: {percent}%"
 
@@ -1695,11 +1695,11 @@ msgstr "Model"
 msgid "Never stop ADB server on exit"
 msgstr "Never stop ADB server on exit"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:45
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:49
 msgid "New Update Available"
 msgstr "New Update Available"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:49
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:53
 msgid "New Update Available Dialog"
 msgstr "New Update Available Dialog"
 
@@ -1743,7 +1743,7 @@ msgstr "No device connected. Screen tools require an active Android device."
 msgid "No devices detected."
 msgstr "No devices detected."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:78
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:82
 msgid "No release notes provided."
 msgstr "No release notes provided."
 
@@ -2129,15 +2129,15 @@ msgstr "Refreshing devices..."
 msgid "Regenerate QR Code"
 msgstr "Regenerate QR Code"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:71
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:75
 msgid "Release Notes & What's New:"
 msgstr "Release Notes & What's New:"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:75
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:79
 msgid "Release Notes and Changelog"
 msgstr "Release Notes and Changelog"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:123
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:127
 msgid "Release notes copied to clipboard."
 msgstr "Release notes copied to clipboard."
 
@@ -2659,7 +2659,7 @@ msgstr ""
 "The documentation file was not found:\n"
 "{path}"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:190
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:200
 msgid "The downloaded update could not be started: {path}"
 msgstr "The downloaded update could not be started: {path}"
 
@@ -2695,7 +2695,7 @@ msgstr "The update has no valid integrity checksum. Download cancelled."
 msgid "The update information failed a security check and was ignored. Please download updates manually from the official releases page."
 msgstr "The update information failed a security check and was ignored. Please download updates manually from the official releases page."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:177
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:187
 msgid ""
 "The update was downloaded and verified successfully.\n"
 "The folder containing it will now open. Extract it to replace your current copy."
@@ -2703,7 +2703,15 @@ msgstr ""
 "The update was downloaded and verified successfully.\n"
 "The folder containing it will now open. Extract it to replace your current copy."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:172
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:181
+msgid ""
+"The update was downloaded and verified successfully.\n"
+"The installer will now open. Restart A11yAdbUI after the installation finishes."
+msgstr ""
+"The update was downloaded and verified successfully.\n"
+"The installer will now open. Restart A11yAdbUI after the installation finishes."
+
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:176
 msgid ""
 "The update was downloaded and verified successfully.\n"
 "The installer will now start and the application will close."
@@ -2833,15 +2841,15 @@ msgstr "Unknown error"
 msgid "Update Check Failed"
 msgstr "Update Check Failed"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:183
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:193
 msgid "Update Downloaded"
 msgstr "Update Downloaded"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:194 src/a11yadbui/presentation/dialogs/update_dialog.py:189
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:204 src/a11yadbui/presentation/dialogs/update_dialog.py:199
 msgid "Update Error"
 msgstr "Update Error"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:93 src/a11yadbui/presentation/tabs/settings_tab.py:377
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:97 src/a11yadbui/presentation/tabs/settings_tab.py:377
 msgid "Update Status"
 msgstr "Update Status"
 
@@ -2853,7 +2861,7 @@ msgstr "Update channel '{channel}' was not found."
 msgid "Update check already in progress..."
 msgstr "Update check already in progress..."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:86
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:90
 msgid "Update download progress"
 msgstr "Update download progress"
 

@@ -6,7 +6,12 @@ import pytest
 
 from a11yadbui.core.models.update_info import UpdateInfo
 from a11yadbui.infrastructure.updates.update_downloader import UpdateDownloader
-from a11yadbui.infrastructure.updates.update_installer import build_installer_command
+from a11yadbui.infrastructure.updates.update_installer import (
+    UpdateFileKind,
+    build_installer_command,
+    build_open_command,
+    classify_update_file,
+)
 from a11yadbui.infrastructure.updates.update_security import (
     is_allowed_download_url,
     is_installed_build,
@@ -95,9 +100,44 @@ def test_select_download_uses_matching_variant() -> None:
 def test_is_installed_build_detects_inno_uninstaller(tmp_path: Path) -> None:
     exe = tmp_path / "A11yAdbUI.exe"
     exe.write_bytes(b"")
-    assert is_installed_build(str(exe)) is False
+    assert is_installed_build(str(exe), platform="win32") is False
     (tmp_path / "unins000.exe").write_bytes(b"")
-    assert is_installed_build(str(exe)) is True
+    assert is_installed_build(str(exe), platform="win32") is True
+
+
+def test_is_installed_build_detects_linux_deb_location(tmp_path: Path) -> None:
+    from a11yadbui.infrastructure.updates import update_security
+
+    exe = tmp_path / "A11yAdbUI"
+    exe.write_bytes(b"")
+    assert is_installed_build(str(exe), platform="linux") is False
+    original = update_security.LINUX_PACKAGE_DIR
+    update_security.LINUX_PACKAGE_DIR = tmp_path.resolve()
+    try:
+        assert is_installed_build(str(exe), platform="linux") is True
+    finally:
+        update_security.LINUX_PACKAGE_DIR = original
+
+
+def test_macos_builds_are_treated_as_portable(tmp_path: Path) -> None:
+    exe = tmp_path / "A11yAdbUI"
+    exe.write_bytes(b"")
+    (tmp_path / "unins000.exe").write_bytes(b"")
+    assert is_installed_build(str(exe), platform="darwin") is False
+
+
+def test_update_files_are_classified_per_platform_package() -> None:
+    assert classify_update_file("C:/t/Setup.EXE") == UpdateFileKind.WINDOWS_INSTALLER
+    assert classify_update_file("/tmp/a11yadbui.deb") == UpdateFileKind.SYSTEM_PACKAGE
+    assert classify_update_file("/tmp/A11yAdbUI.dmg") == UpdateFileKind.SYSTEM_PACKAGE
+    assert classify_update_file("/tmp/A11yAdbUI.tar.gz") == UpdateFileKind.ARCHIVE
+    assert classify_update_file("/tmp/A11yAdbUI.zip") == UpdateFileKind.ARCHIVE
+
+
+def test_system_open_command_per_platform() -> None:
+    assert build_open_command("/x/y.dmg", platform="darwin") == ["open", "/x/y.dmg"]
+    assert build_open_command("/x/y.deb", platform="linux") == ["xdg-open", "/x/y.deb"]
+    assert build_open_command("C:/x", platform="win32") is None
 
 
 def test_installer_is_not_launched_silently() -> None:

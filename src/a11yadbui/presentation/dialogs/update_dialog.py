@@ -22,7 +22,11 @@ from a11yadbui.infrastructure.updates.update_downloader import (
     PROGRESS_UNKNOWN,
     UpdateDownloader,
 )
-from a11yadbui.infrastructure.updates.update_installer import launch_update_file
+from a11yadbui.infrastructure.updates.update_installer import (
+    UpdateFileKind,
+    classify_update_file,
+    launch_update_file,
+)
 from a11yadbui.localization import _
 from a11yadbui.presentation.widgets.accessible_text_edit import AccessibleTextEditReadOnly
 
@@ -167,11 +171,17 @@ class UpdateDialog(QDialog):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(100)
 
-        is_installer = file_path.lower().endswith(".exe")
-        if is_installer:
+        kind = classify_update_file(file_path)
+        if kind == UpdateFileKind.WINDOWS_INSTALLER:
             message = _(
                 "The update was downloaded and verified successfully.\n"
                 "The installer will now start and the application will close."
+            )
+        elif kind == UpdateFileKind.SYSTEM_PACKAGE:
+            message = _(
+                "The update was downloaded and verified successfully.\n"
+                "The installer will now open. Restart A11yAdbUI after the "
+                "installation finishes."
             )
         else:
             message = _(

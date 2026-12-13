@@ -63,15 +63,28 @@ def safe_download_filename(url: str, target_version: str) -> str:
     return candidate[:120]
 
 
-def is_installed_build(executable: str | None = None) -> bool:
-    """Return True when running from an Inno Setup installation (vs. portable/source).
+# Install location used by the Linux .deb package built in release.yml.
+LINUX_PACKAGE_DIR = Path("/opt/A11yAdbUI")
 
-    Inno Setup always places its uninstaller (unins000.exe) next to the application.
+
+def is_installed_build(executable: str | None = None, platform: str | None = None) -> bool:
+    """Return True when running from an installer-managed copy (vs. portable/source).
+
+    * Windows: Inno Setup always places its uninstaller (unins000.exe) next to the
+      application.
+    * Linux: the .deb package installs the application into /opt/A11yAdbUI.
+    * macOS: the .dmg only carries a copy of the portable folder, so every macOS
+      build is treated as portable.
     """
     if not getattr(sys, "frozen", False) and executable is None:
         return False
+    current = platform if platform is not None else sys.platform
     exe_dir = Path(executable or sys.executable).resolve().parent
-    return any(exe_dir.glob("unins*.exe"))
+    if current == "win32":
+        return any(exe_dir.glob("unins*.exe"))
+    if current.startswith("linux"):
+        return exe_dir == LINUX_PACKAGE_DIR
+    return False
 
 
 def select_download(os_downloads: dict[str, Any], prefer_installed: bool) -> tuple[str, str]:

@@ -23,7 +23,7 @@ msgstr "تفاصيل التطبيق (&A):"
 msgid "&Apps"
 msgstr "التطبيقات (&A)"
 
-#: src/a11yadbui/presentation/dialogs/confirmation_dialog.py:73 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:172 src/a11yadbui/presentation/dialogs/update_dialog.py:130
+#: src/a11yadbui/presentation/dialogs/confirmation_dialog.py:73 src/a11yadbui/presentation/dialogs/qr_pair_dialog.py:172 src/a11yadbui/presentation/dialogs/update_dialog.py:134
 msgid "&Cancel"
 msgstr "إلغاء (&C)"
 
@@ -35,7 +35,7 @@ msgstr "إغلاق (&C)"
 msgid "&Copy Information"
 msgstr "نسخ المعلومات (&C)"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:100
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:104
 msgid "&Copy Notes"
 msgstr "نسخ الملاحظات (&C)"
 
@@ -55,7 +55,7 @@ msgstr "إيقاف إجباري (&F)"
 msgid "&Install"
 msgstr "تثبيت (&I)"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:113 src/a11yadbui/presentation/dialogs/update_dialog.py:202 src/a11yadbui/presentation/tabs/settings_tab.py:660
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:117 src/a11yadbui/presentation/dialogs/update_dialog.py:212 src/a11yadbui/presentation/tabs/settings_tab.py:660
 msgid "&Later"
 msgstr "لاحقاً (&L)"
 
@@ -111,7 +111,7 @@ msgstr "إلغاء التثبيت (&U)"
 msgid "&Update"
 msgstr "تحديث (&U)"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:107
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:111
 msgid "&Update Now"
 msgstr "التحديث الآن (&U)"
 
@@ -143,7 +143,7 @@ msgstr "رمز الاقتران المكون من 6 أرقام (&G):"
 msgid "6-Digit Wi-Fi Pairing Code"
 msgstr "رمز الاقتران عبر Wi-Fi المكون من 6 أرقام"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:59 src/a11yadbui/presentation/tabs/settings_tab.py:813 src/a11yadbui/presentation/windows/main_window.py:440
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:63 src/a11yadbui/presentation/tabs/settings_tab.py:813 src/a11yadbui/presentation/windows/main_window.py:440
 msgid "A new version is available: v{version}"
 msgstr "يتوفر إصدار جديد: v{version}"
 
@@ -533,7 +533,7 @@ msgstr "إلغاء الأمر الجاري تنفيذه حالياً."
 msgid "Cancel this action and close the dialog."
 msgstr "إلغاء هذا الإجراء وإغلاق النافذة."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:131
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:135
 msgid "Cancel update download"
 msgstr "إلغاء تنزيل التحديث"
 
@@ -841,7 +841,7 @@ msgstr "نسخ معلومات التطبيق"
 msgid "Copy Information"
 msgstr "نسخ المعلومات"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:101
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:105
 msgid "Copy Release Notes to Clipboard"
 msgstr "نسخ ملاحظات الإصدار إلى الحافظة"
 
@@ -1103,7 +1103,7 @@ msgstr "فشل قطع الاتصال."
 msgid "Discovering installed packages..."
 msgstr "جارٍ استكشاف الحزم المثبتة..."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:114 src/a11yadbui/presentation/dialogs/update_dialog.py:203
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:118 src/a11yadbui/presentation/dialogs/update_dialog.py:213
 msgid "Dismiss update for now"
 msgstr "تجاهل التحديث في الوقت الحالي"
 
@@ -1123,7 +1123,7 @@ msgstr "يعرض مدخلات سجل النظام الواردة من الجها
 msgid "Displays the status of the update check."
 msgstr "يعرض حالة التحقق من التحديث."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:108
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:112
 msgid "Download and install update now"
 msgstr "تنزيل التحديث وتثبيته الآن"
 
@@ -1131,11 +1131,11 @@ msgstr "تنزيل التحديث وتثبيته الآن"
 msgid "Downloaded update failed security integrity check (SHA-256 mismatch). Download cancelled."
 msgstr "فشل فحص الأمان للتحديث المنزل (عدم تطابق بصمة SHA-256). تم إلغاء التنزيل."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:138
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:142
 msgid "Downloading update... Please wait."
 msgstr "جارٍ تنزيل التحديث... يرجى الانتظار."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:159
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:163
 msgid "Downloading update: {percent}%"
 msgstr "جارٍ تنزيل التحديث: {percent}%"
 
@@ -1695,11 +1695,11 @@ msgstr "الطراز"
 msgid "Never stop ADB server on exit"
 msgstr "عدم إيقاف خادم ADB عند الخروج أبدًا"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:45
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:49
 msgid "New Update Available"
 msgstr "يتوفر تحديث جديد"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:49
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:53
 msgid "New Update Available Dialog"
 msgstr "مربع حوار يتوفر تحديث جديد"
 
@@ -1743,7 +1743,7 @@ msgstr "لا يوجد جهاز متصل. تتطلب أدوات الشاشة جه
 msgid "No devices detected."
 msgstr "لم يتم اكتشاف أجهزة."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:78
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:82
 msgid "No release notes provided."
 msgstr "لم يتم تقديم ملاحظات إصدار."
 
@@ -2129,15 +2129,15 @@ msgstr "جارٍ تحديث الأجهزة..."
 msgid "Regenerate QR Code"
 msgstr "إعادة توليد رمز QR"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:71
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:75
 msgid "Release Notes & What's New:"
 msgstr "ملاحظات الإصدار والمستجدات:"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:75
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:79
 msgid "Release Notes and Changelog"
 msgstr "ملاحظات الإصدار وسجل التغييرات"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:123
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:127
 msgid "Release notes copied to clipboard."
 msgstr "تم نسخ ملاحظات الإصدار إلى الحافظة."
 
@@ -2659,7 +2659,7 @@ msgstr ""
 "لم يتم العثور على ملف التوثيق:\n"
 "{path}"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:190
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:200
 msgid "The downloaded update could not be started: {path}"
 msgstr "تعذّر تشغيل التحديث الذي تم تنزيله: {path}"
 
@@ -2695,7 +2695,7 @@ msgstr "لا يحتوي التحديث على بصمة تحقق صالحة. تم
 msgid "The update information failed a security check and was ignored. Please download updates manually from the official releases page."
 msgstr "فشلت معلومات التحديث في الفحص الأمني وتم تجاهلها. يُرجى تنزيل التحديثات يدويًا من صفحة الإصدارات الرسمية."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:177
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:187
 msgid ""
 "The update was downloaded and verified successfully.\n"
 "The folder containing it will now open. Extract it to replace your current copy."
@@ -2703,7 +2703,15 @@ msgstr ""
 "تم تنزيل التحديث والتحقق منه بنجاح.\n"
 "سيتم الآن فتح المجلد الذي يحتويه. قم باستخراجه لاستبدال نسختك الحالية."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:172
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:181
+msgid ""
+"The update was downloaded and verified successfully.\n"
+"The installer will now open. Restart A11yAdbUI after the installation finishes."
+msgstr ""
+"تم تنزيل التحديث والتحقق منه بنجاح.\n"
+"سيُفتح المثبت الآن. أعد تشغيل A11yAdbUI بعد انتهاء التثبيت."
+
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:176
 msgid ""
 "The update was downloaded and verified successfully.\n"
 "The installer will now start and the application will close."
@@ -2833,15 +2841,15 @@ msgstr "خطأ غير معروف"
 msgid "Update Check Failed"
 msgstr "فشل التحقق من التحديث"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:183
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:193
 msgid "Update Downloaded"
 msgstr "تم تنزيل التحديث"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:194 src/a11yadbui/presentation/dialogs/update_dialog.py:189
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:204 src/a11yadbui/presentation/dialogs/update_dialog.py:199
 msgid "Update Error"
 msgstr "خطأ في التحديث"
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:93 src/a11yadbui/presentation/tabs/settings_tab.py:377
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:97 src/a11yadbui/presentation/tabs/settings_tab.py:377
 msgid "Update Status"
 msgstr "حالة التحديث"
 
@@ -2853,7 +2861,7 @@ msgstr "لم يتم العثور على قناة التحديث '{channel}'."
 msgid "Update check already in progress..."
 msgstr "التحقق من التحديث قيد التنفيذ بالفعل..."
 
-#: src/a11yadbui/presentation/dialogs/update_dialog.py:86
+#: src/a11yadbui/presentation/dialogs/update_dialog.py:90
 msgid "Update download progress"
 msgstr "تقدم تنزيل التحديث"
 
