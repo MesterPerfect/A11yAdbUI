@@ -273,9 +273,11 @@ class AppSettings:
             return candidate
         if self.default_save_directory:
             return Path(self.default_save_directory)
-        videos = Path.home() / "Videos"
-        if videos.exists():
-            return videos
+        # Windows and Linux name the folder "Videos"; macOS names it "Movies".
+        for folder_name in ("Videos", "Movies"):
+            videos = Path.home() / folder_name
+            if videos.exists():
+                return videos
         return Path.home()
 
     def has_restart_required_changes(self, other: "AppSettings") -> bool:

@@ -53,6 +53,7 @@ from a11yadbui.presentation.helpers.background import (
     OP_PACKAGE_DETAILS,
     run_in_background,
 )
+from a11yadbui.presentation.helpers.message_box import set_message_box_content
 from a11yadbui.presentation.helpers.subscriptions import EventSubscriptions
 from a11yadbui.presentation.widgets.accessible_table import AccessibleTableWidget
 
@@ -581,13 +582,11 @@ class AppsTab(QWidget):
         box.setTextFormat(Qt.TextFormat.PlainText)
         if success:
             box.setIcon(QMessageBox.Icon.Information)
-            box.setWindowTitle(_("Uninstall Complete"))
-            box.setText(message)
+            set_message_box_content(box, _("Uninstall Complete"), message)
         else:
             box.setIcon(QMessageBox.Icon.Warning)
-            box.setWindowTitle(_("Uninstall Failed"))
             body = f"{message}\n\n{_('Technical details:')}\n{details}" if details else message
-            box.setText(body)
+            set_message_box_content(box, _("Uninstall Failed"), body)
         box.exec()
 
     def _clear_install_op(self, op_id: str) -> None:

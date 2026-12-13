@@ -50,6 +50,7 @@ from a11yadbui.infrastructure.settings.json_settings_repository import (
     JsonSettingsRepository,
     get_default_settings_path,
 )
+from a11yadbui.presentation.accessibility.mnemonics import enable_keyboard_mnemonics
 from a11yadbui.presentation.theme import apply_theme
 from a11yadbui.presentation.windows.main_window import MainWindow
 
@@ -284,6 +285,8 @@ def create_app(
     )
 
     # 4. Initialize Qt Application
+    # Alt+letter shortcuts must be enabled before any widget is created (macOS).
+    enable_keyboard_mnemonics()
     app = QApplication.instance()
     if app is None:
         qapp = QApplication(list(args) if args is not None else sys.argv)

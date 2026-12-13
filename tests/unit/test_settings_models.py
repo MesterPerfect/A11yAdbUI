@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from a11yadbui.core.enums.settings_enums import (
     AdbProviderType,
     AdbShutdownMode,
@@ -108,6 +110,7 @@ def test_get_effective_save_directories(tmp_path: Path) -> None:
     )
     assert settings.get_effective_recording_directory() in (
         Path.home() / "Videos",
+        Path.home() / "Movies",
         Path.home(),
     )
 
@@ -223,3 +226,18 @@ def test_adb_shutdown_mode_enum() -> None:
     assert "Always" in AdbShutdownMode.ALWAYS.label
     assert AdbShutdownMode.NEVER.value == "never"
     assert "Never" in AdbShutdownMode.NEVER.label
+
+
+def test_recording_directory_falls_back_to_macos_movies_folder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """macOS names the videos folder "Movies"; it is used when "Videos" is absent."""
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path))
+    settings = AppSettings()
+    assert settings.get_effective_recording_directory() == tmp_path
+
+    (tmp_path / "Movies").mkdir()
+    assert settings.get_effective_recording_directory() == tmp_path / "Movies"
+
+    (tmp_path / "Videos").mkdir()
+    assert settings.get_effective_recording_directory() == tmp_path / "Videos"

@@ -1,5 +1,6 @@
 """Headless Qt integration tests for ScreenTab."""
 
+import threading
 from pathlib import Path
 from unittest.mock import patch
 
@@ -160,6 +161,10 @@ def test_screen_tab_take_and_save_screenshot(tmp_path: Path) -> None:
 def test_screen_tab_recording_lifecycle_and_timer(tmp_path: Path) -> None:
     _get_qapp()
     save_dest = tmp_path / "video_record.mp4"
+    # A real screenrecord runs until it is stopped. Without this the fake returned
+    # at once and, on fast machines, the worker moved on to transferring before the
+    # test could observe the recording state.
+    stop_requested = threading.Event()
 
     def fake_execute(
         command: object,
@@ -169,7 +174,10 @@ def test_screen_tab_recording_lifecycle_and_timer(tmp_path: Path) -> None:
         binary: bool = False,
     ) -> AdbResult:
         cmd_str = f"{getattr(command, 'command', '')} {' '.join(getattr(command, 'arguments', []))}"
-        if "screenrecord" in cmd_str:
+        if "pkill" in cmd_str or "kill" in cmd_str.split():
+            stop_requested.set()
+        if "screenrecord" in cmd_str and "pkill" not in cmd_str:
+            stop_requested.wait(timeout=5.0)
             return AdbResult(exit_code=0, stdout="", stderr="")
         if "pull" in cmd_str:
             save_dest.write_bytes(b"dummy_video_payload")

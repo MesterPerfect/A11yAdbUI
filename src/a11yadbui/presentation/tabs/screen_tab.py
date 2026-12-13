@@ -31,6 +31,7 @@ from a11yadbui.core.events.event import (
 from a11yadbui.core.events.event_bus import EventBus
 from a11yadbui.core.models.device import Device
 from a11yadbui.core.models.screen_models import ScreenshotResult
+from a11yadbui.core.models.settings import AppSettings
 from a11yadbui.core.operations.operation_result import OperationResult
 from a11yadbui.localization import _
 from a11yadbui.presentation.accessibility import (
@@ -471,8 +472,7 @@ class ScreenTab(QWidget):
         if self.settings_manager is not None:
             default_dir = self.settings_manager.get_settings().get_effective_recording_directory()
         else:
-            videos = Path.home() / "Videos"
-            default_dir = videos if videos.exists() else Path.home()
+            default_dir = AppSettings().get_effective_recording_directory()
         if not default_dir.exists():
             default_dir = Path.home()
         default_path = default_dir / default_name
