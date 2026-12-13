@@ -19,7 +19,7 @@ def test_adb_transport_command_without_device() -> None:
     assert result.success is True
     assert len(runner.recorded_calls) == 1
     call = runner.recorded_calls[0]
-    assert call["executable"] == "C:\\bin\\adb.exe"
+    assert call["executable"] == str(Path("C:/bin/adb.exe"))
     assert call["args"] == ["version"]
 
 

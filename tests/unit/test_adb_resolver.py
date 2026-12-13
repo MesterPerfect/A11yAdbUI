@@ -39,13 +39,15 @@ def test_resolver_bundled_path_resolution(tmp_path: Path) -> None:
     assert resolved == bundled_binary
 
 
-def test_resolver_system_path_fallback() -> None:
+def test_resolver_system_path_fallback(tmp_path: Path) -> None:
     """Verify system PATH fallback via shutil.which when no bundled/custom binary exists."""
     resolver = DefaultAdbResolver(bundled_search_dirs=[])
+    # A native absolute path, so the test behaves the same on Windows, Linux and macOS.
+    system_adb = tmp_path / "system" / "platform-tools" / "adb"
 
-    with patch("shutil.which", return_value="C:\\system\\platform-tools\\adb.exe"):
+    with patch("shutil.which", return_value=str(system_adb)):
         resolved = resolver.resolve_adb_path()
-        assert resolved == Path("C:\\system\\platform-tools\\adb.exe")
+        assert resolved == system_adb
 
 
 def test_resolver_not_found(monkeypatch: pytest.MonkeyPatch) -> None:

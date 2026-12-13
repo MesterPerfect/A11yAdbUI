@@ -2,7 +2,7 @@
 
 import sys
 import threading
-from pathlib import Path
+from pathlib import PureWindowsPath
 
 from a11yadbui.application.managers.device_manager import DeviceManager
 from a11yadbui.application.managers.operation_manager import (
@@ -122,4 +122,5 @@ def test_concurrent_device_refreshes_publish_consistent_events() -> None:
 def test_taskkill_path_is_absolute() -> None:
     from a11yadbui.infrastructure.processes.subprocess_runner import _taskkill_path
 
-    assert Path(_taskkill_path()).is_absolute()
+    # taskkill is a Windows path, so check it with Windows path rules on every OS.
+    assert PureWindowsPath(_taskkill_path()).is_absolute()
