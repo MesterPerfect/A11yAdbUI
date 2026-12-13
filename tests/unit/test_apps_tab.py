@@ -177,7 +177,9 @@ def _capture_msgboxes():  # type: ignore[no-untyped-def]
 
     class RecordingMessageBox(real_cls):  # type: ignore[misc, valid-type]
         def exec(self) -> int:
-            captured.append((self.windowTitle(), self.text(), self.icon(), self.textFormat()))
+            # macOS shows the heading as the text and the body as informative text.
+            body = f"{self.text()}\n{self.informativeText()}".strip()
+            captured.append((self.windowTitle(), body, self.icon(), self.textFormat()))
             return int(real_cls.StandardButton.Ok)
 
     return captured, patch("a11yadbui.presentation.tabs.apps_tab.QMessageBox", RecordingMessageBox)
@@ -235,7 +237,8 @@ def test_apps_tab_uninstall_dialog_checkbox_and_msgbox(qapp: QApplication) -> No
     )
     assert len(shown_boxes) == 1
     title, body, icon, fmt = shown_boxes[0]
-    assert title == "Uninstall Complete"
+    # macOS has no title bar text for message boxes; the heading leads the text there.
+    assert "Uninstall Complete" in (title, body.splitlines()[0])
     assert "user 0" in body
     assert icon == QMessageBox.Icon.Information
     assert fmt == Qt.TextFormat.PlainText
@@ -272,8 +275,27 @@ def test_apps_tab_uninstall_failure_shows_details_in_msgbox(qapp: QApplication) 
 
     assert len(shown_boxes) == 1
     title, body, icon, fmt = shown_boxes[0]
-    assert title == "Uninstall Failed"
+    # macOS has no title bar text for message boxes; the heading leads the text there.
+    assert "Uninstall Failed" in (title, body.splitlines()[0])
     assert "Could not remove or disable 'com.miui.videoplayer'." in body
     assert "pm uninstall --user 0: Failure [-1000]" in body
     assert icon == QMessageBox.Icon.Warning
     assert fmt == Qt.TextFormat.PlainText
+
+
+def test_message_box_heading_is_visible_on_macos(qapp: QApplication) -> None:
+    """macOS ignores message box titles, so the heading must also be in the text."""
+    from PySide6.QtWidgets import QMessageBox
+
+    from a11yadbui.presentation.helpers.message_box import set_message_box_content
+
+    mac_box = QMessageBox()
+    set_message_box_content(mac_box, "Uninstall Failed", "details", platform="darwin")
+    assert mac_box.text() == "Uninstall Failed"
+    assert mac_box.informativeText() == "details"
+
+    windows_box = QMessageBox()
+    set_message_box_content(windows_box, "Uninstall Failed", "details", platform="win32")
+    assert windows_box.windowTitle() == "Uninstall Failed"
+    assert windows_box.text() == "details"
+    assert windows_box.informativeText() == ""
