@@ -18,6 +18,10 @@ logger = logging.getLogger(__name__)
 # Number of trailing stderr lines kept from streaming processes for diagnostics.
 _STREAM_STDERR_TAIL_LINES = 20
 
+# Suppresses the console window of child processes on Windows. The flag only exists
+# on Windows; elsewhere it is 0 (getattr keeps type checking working on every OS).
+_NO_WINDOW_FLAGS: int = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
+
 
 def _taskkill_path() -> str:
     """Return the absolute path of taskkill.exe so it cannot be hijacked via CWD/PATH."""
@@ -69,7 +73,7 @@ class SubprocessProcessRunner(ProcessRunner):
                         subprocess.run(
                             [_taskkill_path(), "/F", "/T", "/PID", str(process.pid)],
                             capture_output=True,
-                            creationflags=subprocess.CREATE_NO_WINDOW,
+                            creationflags=_NO_WINDOW_FLAGS,
                             timeout=timeout,
                         )
                     except Exception:
@@ -156,7 +160,7 @@ class SubprocessProcessRunner(ProcessRunner):
             )
 
         cmd = [str(executable), *args]
-        creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+        creationflags = _NO_WINDOW_FLAGS
 
         logger.debug(
             "Starting process: %s args=%s (timeout=%s, binary=%s, cwd=%s)",
@@ -344,7 +348,7 @@ class SubprocessProcessRunner(ProcessRunner):
             return
 
         cmd = [str(executable), *args]
-        creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+        creationflags = _NO_WINDOW_FLAGS
 
         logger.debug(
             "Starting streaming process: %s args=%s (cwd=%s)",
