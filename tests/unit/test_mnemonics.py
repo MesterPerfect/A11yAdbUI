@@ -1,29 +1,58 @@
-"""Tests for cross-platform keyboard mnemonic enablement."""
+"""Ensure Alt+letter mnemonics are unique per page and do not clash with the tab bar."""
 
-from unittest.mock import patch
+from __future__ import annotations
 
-import pytest
+import re
 
-from a11yadbui.presentation.accessibility import mnemonics
+from PySide6.QtWidgets import QAbstractButton, QApplication, QLabel, QWidget
 
+from a11yadbui.presentation.windows.main_window import MainWindow
 
-@pytest.mark.parametrize("platform", ["win32", "linux"])
-def test_mnemonics_left_to_qt_default_on_windows_and_linux(platform: str) -> None:
-    with patch.object(mnemonics, "qt_set_sequence_auto_mnemonic") as setter:
-        assert mnemonics.enable_keyboard_mnemonics(platform) is False
-    setter.assert_not_called()
+_MNEMONIC = re.compile(r"&([^&\s])")
 
 
-def test_mnemonics_enabled_on_macos() -> None:
-    with patch.object(mnemonics, "qt_set_sequence_auto_mnemonic") as setter:
-        assert mnemonics.enable_keyboard_mnemonics("darwin") is True
-    setter.assert_called_once_with(True)
+def _mnemonic(text: str) -> str | None:
+    match = _MNEMONIC.search(text.replace("&&", ""))
+    return match.group(1).lower() if match else None
 
 
-def test_bootstrap_enables_mnemonics_before_creating_widgets() -> None:
-    import inspect
+def _page_mnemonics(page: QWidget) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    for button in page.findChildren(QAbstractButton):
+        key = _mnemonic(button.text())
+        if key:
+            found.append((key, button.text()))
+    for label in page.findChildren(QLabel):
+        key = _mnemonic(label.text())
+        if key and label.buddy() is not None:
+            found.append((key, label.text()))
+    return found
 
-    from a11yadbui import bootstrap
 
-    source = inspect.getsource(bootstrap.create_app)
-    assert source.index("enable_keyboard_mnemonics()") < source.index("MainWindow(")
+def test_tab_bar_mnemonics_are_unique(qapp: QApplication) -> None:
+    window = MainWindow()
+    try:
+        keys = [_mnemonic(window.tabs.tabText(i)) for i in range(window.tabs.count())]
+        assert None not in keys
+        assert len(keys) == len(set(keys)), keys
+    finally:
+        window.close()
+        window.dispose()
+
+
+def test_page_mnemonics_unique_and_do_not_clash_with_tabs(qapp: QApplication) -> None:
+    window = MainWindow()
+    try:
+        tab_keys = {_mnemonic(window.tabs.tabText(i)) for i in range(window.tabs.count())}
+        for index in range(window.tabs.count()):
+            page = window.tabs.widget(index)
+            assert page is not None
+            entries = _page_mnemonics(page)
+            keys = [key for key, _text in entries]
+            duplicates = {key for key in keys if keys.count(key) > 1}
+            assert not duplicates, (window.tabs.tabText(index), entries)
+            clashes = [entry for entry in entries if entry[0] in tab_keys]
+            assert not clashes, (window.tabs.tabText(index), clashes)
+    finally:
+        window.close()
+        window.dispose()
