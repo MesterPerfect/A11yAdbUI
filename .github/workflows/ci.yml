@@ -43,7 +43,9 @@ jobs:
       - name: Install Qt system libraries (Linux)
         if: runner.os == 'Linux'
         run: |
-          sudo apt-get update
+          # Third-party repositories preinstalled on the runner sometimes fail to
+          # refresh; the Ubuntu archive that provides these packages is enough.
+          sudo apt-get update || echo "::warning::apt-get update reported errors"
           sudo apt-get install -y --no-install-recommends \
             libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
 
