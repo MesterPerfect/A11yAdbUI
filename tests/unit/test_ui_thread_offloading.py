@@ -4,11 +4,9 @@ from __future__ import annotations
 
 import threading
 import time
-from collections.abc import Iterator
 from typing import Any
 from unittest.mock import MagicMock, patch
 
-import pytest
 from PySide6.QtWidgets import QApplication
 
 from a11yadbui.application.managers.device_manager import DeviceManager
@@ -28,26 +26,6 @@ from a11yadbui.presentation.tabs.apps_tab import AppsTab
 from a11yadbui.presentation.tabs.devices_tab import DevicesTab
 from a11yadbui.presentation.tabs.logcat_tab import LogcatTab
 from tests.mocks.fake_adb import FakeAdbClient
-
-
-@pytest.fixture(autouse=True)
-def _finish_background_workers(qapp: QApplication) -> Iterator[None]:
-    """Let every worker a test started finish before its widgets are destroyed.
-
-    The tests return as soon as the UI shows a result, while the worker thread may
-    still be delivering its last signals. The shared cleanup then deletes the
-    widgets under that thread, which intermittently crashed the test process
-    (segfault on Linux, heap corruption on Windows).
-    """
-    before = set(threading.enumerate())
-    yield
-    deadline = time.time() + 5.0
-    while time.time() < deadline:
-        qapp.processEvents()
-        if not [t for t in threading.enumerate() if t not in before and t.is_alive()]:
-            break
-        time.sleep(0.01)
-    qapp.processEvents()
 
 
 def _wait_until(qapp: QApplication, predicate: Any, timeout: float = 3.0) -> bool:
