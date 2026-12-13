@@ -15,12 +15,13 @@ concurrency:
 
 jobs:
   checks:
-    name: Lint, type-check and test (Python ${{ matrix.python-version }})
-    runs-on: windows-latest
+    name: Lint, type-check and test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
         python-version: ["3.11", "3.13"]
 
     env:
@@ -37,6 +38,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: requirements-dev.txt
+
+      # Qt's offscreen platform plugin still needs EGL, fontconfig and xkbcommon.
+      - name: Install Qt system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
 
       - name: Install dependencies
         run: |
