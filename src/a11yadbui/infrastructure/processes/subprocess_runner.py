@@ -59,7 +59,12 @@ class SubprocessProcessRunner(ProcessRunner):
             return any(proc.pid == pid for proc in self._active_processes)
 
     @staticmethod
-    def _terminate_process(process: subprocess.Popen[Any], timeout: float = 1.0) -> None:
+    def _terminate_process(
+        process: subprocess.Popen[Any],
+        timeout: float = 1.0,
+        *,
+        close_pipes: bool = True,
+    ) -> None:
         """Terminate a process safely, using process-tree termination on Windows if needed."""
         pid = getattr(process, "pid", "unknown")
         logger.debug("Terminating process [PID %s]", pid)
@@ -98,13 +103,14 @@ class SubprocessProcessRunner(ProcessRunner):
         except Exception:
             pass
         finally:
-            # Ensure standard pipes are closed to release file handles and unblock reader threads
-            for pipe in (process.stdout, process.stderr, process.stdin):
-                if pipe is not None and not getattr(pipe, "closed", True):
-                    try:
-                        pipe.close()
-                    except Exception:
-                        pass
+            if close_pipes:
+                # Close standard pipes to release handles and unblock reader threads
+                for pipe in (process.stdout, process.stderr, process.stdin):
+                    if pipe is not None and not getattr(pipe, "closed", True):
+                        try:
+                            pipe.close()
+                        except Exception:
+                            pass
 
     def terminate_process_by_pid(self, pid: int, timeout: float = 1.0) -> bool:
         """Terminate a tracked process by PID."""
@@ -220,13 +226,30 @@ class SubprocessProcessRunner(ProcessRunner):
 
             def _kill_on_cancel() -> None:
                 logger.info("Cancellation requested for process [PID %s]", pid)
-                self._terminate_process(process)
+                # Leave pipes open while process.communicate() is active; on POSIX,
+                # closing them from another thread races with selector/os.read (EBADF).
+                self._terminate_process(process, close_pipes=False)
 
             kill_callback = _kill_on_cancel
             cancellation_token.add_callback(kill_callback)
 
         try:
-            raw_stdout, raw_stderr = process.communicate(timeout=timeout)
+            try:
+                raw_stdout, raw_stderr = process.communicate(timeout=timeout)
+            except (OSError, ValueError):
+                # If another thread (e.g. terminate_all/close) closed the pipes while
+                # communicate() was reading on POSIX, treat cancellation/shutdown cleanly.
+                if cancellation_token and cancellation_token.is_cancelled:
+                    raw_stdout, raw_stderr = (b"", b"") if binary else ("", "")
+                elif not self.is_tracked(pid) or process.poll() is not None:
+                    return ProcessResult(
+                        exit_code=-1,
+                        stdout="",
+                        stderr="Process terminated before completion.",
+                        stdout_bytes=b"",
+                    )
+                else:
+                    raise
             duration_ms = (time.perf_counter() - start_time) * 1000
 
             if cancellation_token and cancellation_token.is_cancelled:
@@ -299,7 +322,7 @@ class SubprocessProcessRunner(ProcessRunner):
                 timeout or 0,
                 duration_ms,
             )
-            self._terminate_process(process)
+            self._terminate_process(process, close_pipes=False)
             t_stdout, t_stderr = process.communicate()
             t_stderr_str = (
                 t_stderr.decode("utf-8", errors="replace")
