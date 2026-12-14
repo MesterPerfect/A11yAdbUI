@@ -162,8 +162,8 @@ class SettingsTab(QWidget):
         layout.setSpacing(12)
 
         # --- ADB Provider Group ---
-        self.provider_group = QGroupBox(_("ADB Provider"), content_widget)
-        self.provider_group.setAccessibleName(_("ADB Provider configuration"))
+        self.provider_group = QGroupBox(_("ADB Provider (requires restart)"), content_widget)
+        self.provider_group.setAccessibleName(_("ADB Provider configuration, requires restart"))
         provider_layout = QVBoxLayout(self.provider_group)
         provider_layout.setSpacing(8)
 
@@ -180,9 +180,11 @@ class SettingsTab(QWidget):
 
         # Custom path row
         path_layout = QHBoxLayout()
-        self.custom_path_label = QLabel(_("ADB Executable &Path:"), self.provider_group)
+        self.custom_path_label = QLabel(
+            _("ADB Executable &Path (requires restart):"), self.provider_group
+        )
         self.custom_path_edit = QLineEdit(self.provider_group)
-        self.custom_path_edit.setAccessibleName(_("Custom ADB Executable Path"))
+        self.custom_path_edit.setAccessibleName(_("Custom ADB Executable Path, requires restart"))
         self.custom_path_label.setBuddy(self.custom_path_edit)
 
         self.browse_adb_btn = QPushButton(_("Browse ADB..."), self.provider_group)
@@ -437,13 +439,17 @@ class SettingsTab(QWidget):
         descriptions = {
             self: _("Configure application preferences, theme, language, and ADB provider."),
             self.provider_group: _(
-                "Select whether to use the bundled ADB executable or a custom ADB binary."
+                "Select whether to use the bundled ADB executable or a custom ADB binary. "
+                "Changing the ADB provider requires application restart to take effect."
             ),
             self.bundled_radio: _(
                 "Use bundled Android platform tools or adb found in system PATH."
             ),
             self.custom_radio: _("Use a custom user-specified ADB binary on disk."),
-            self.custom_path_edit: _("Full path to the custom adb.exe or adb binary on disk."),
+            self.custom_path_edit: _(
+                "Full path to the custom adb.exe or adb binary on disk. "
+                "Changing the ADB path requires application restart to take effect."
+            ),
             self.browse_adb_btn: _("Open file dialog to locate custom ADB binary."),
             self.test_adb_btn: _("Verify the selected ADB executable by checking its version."),
             self.adb_shutdown_combo: _(

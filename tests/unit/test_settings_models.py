@@ -181,7 +181,7 @@ def test_logging_level_enum() -> None:
 
 
 def test_has_restart_required_changes() -> None:
-    """Verify has_restart_required_changes detects changes in language and detailed descriptions."""
+    """Verify has_restart_required_changes detects changes requiring restart."""
     base = AppSettings(
         language="en",
         enable_detailed_accessible_descriptions=True,
@@ -191,7 +191,7 @@ def test_has_restart_required_changes() -> None:
     # Identical settings
     assert base.has_restart_required_changes(base) is False
 
-    # Runtime-only settings changed (theme, save folders, buffer size, adb provider, logging_level)
+    # Runtime-only settings changed (theme, save folders, buffer size, logging_level)
     runtime_diff = AppSettings(
         language="en",
         theme=ThemeMode.DARK,
@@ -205,6 +205,13 @@ def test_has_restart_required_changes() -> None:
     )
     assert base.has_restart_required_changes(runtime_diff) is False
 
+    # Changing custom_adb_path while both remain BUNDLED does not require restart
+    bundled_path_edit = AppSettings(
+        adb_provider=AdbProviderType.BUNDLED,
+        custom_adb_path="/unused/adb",
+    )
+    assert base.has_restart_required_changes(bundled_path_edit) is False
+
     # Language changed
     lang_diff = AppSettings(language="ar", enable_detailed_accessible_descriptions=True)
     assert base.has_restart_required_changes(lang_diff) is True
@@ -213,7 +220,21 @@ def test_has_restart_required_changes() -> None:
     a11y_diff = AppSettings(language="en", enable_detailed_accessible_descriptions=False)
     assert base.has_restart_required_changes(a11y_diff) is True
 
-    # Both changed
+    # ADB provider changed
+    provider_diff = AppSettings(
+        adb_provider=AdbProviderType.CUSTOM,
+        custom_adb_path="/usr/local/bin/adb",
+    )
+    assert base.has_restart_required_changes(provider_diff) is True
+
+    # Custom ADB path changed while CUSTOM is active
+    other_custom = AppSettings(
+        adb_provider=AdbProviderType.CUSTOM,
+        custom_adb_path="/opt/platform-tools/adb",
+    )
+    assert provider_diff.has_restart_required_changes(other_custom) is True
+
+    # Both language and descriptions changed
     both_diff = AppSettings(language="ar", enable_detailed_accessible_descriptions=False)
     assert base.has_restart_required_changes(both_diff) is True
 

@@ -286,4 +286,9 @@ class AppSettings:
             self.language != other.language
             or self.enable_detailed_accessible_descriptions
             != other.enable_detailed_accessible_descriptions
+            or self.adb_provider != other.adb_provider
+            or (
+                self.adb_provider == AdbProviderType.CUSTOM
+                and self.custom_adb_path != other.custom_adb_path
+            )
         )

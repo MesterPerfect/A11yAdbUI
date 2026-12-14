@@ -291,3 +291,32 @@ def test_adb_shutdown_mode_combo_populated_and_saved_without_restart(
         saved = manager.get_settings()
         assert saved.adb_shutdown_mode == AdbShutdownMode.ALWAYS
         assert "successfully" in tab.status_label.text().lower()
+
+
+def test_adb_provider_fields_show_restart_notice_and_prompt_on_save(
+    tmp_path: Path, qapp: QApplication
+) -> None:
+    """Changing ADB provider or custom path shows restart notice and prompts restart on save."""
+    from a11yadbui.core.enums.settings_enums import AdbProviderType
+
+    initial = AppSettings(adb_provider=AdbProviderType.BUNDLED)
+    mock_restart = MagicMock()
+    tab, manager, _ = _create_test_settings_tab(
+        tmp_path, initial_settings=initial, restart_callback=mock_restart
+    )
+
+    assert "requires restart" in tab.provider_group.title().lower()
+    assert "requires restart" in tab.custom_path_label.text().lower()
+
+    tab.custom_radio.setChecked(True)
+    tab.custom_path_edit.setText("/home/user/platform-tools/adb")
+
+    with patch.object(tab, "_prompt_restart", return_value=False) as mock_prompt:
+        tab.save_btn.click()
+
+    mock_prompt.assert_called_once_with(is_reset=False)
+    mock_restart.assert_not_called()
+    saved = manager.get_settings()
+    assert saved.adb_provider == AdbProviderType.CUSTOM
+    assert saved.custom_adb_path == "/home/user/platform-tools/adb"
+    assert "after restarting" in tab.status_label.text()
