@@ -23,7 +23,7 @@ packaged into:
   dist/A11yAdbUI/platform-tools/
 
 On Windows it is also included in the Inno Setup installer:
-  dist\installer\A11yAdbUI_Setup.exe
+  dist\installer\A11yAdbUI_Windows_Installer_v<version>.exe
 
 If this directory is left empty, A11yAdbUI will automatically fall back to using
 ADB from the user's system PATH (for example `sudo apt install adb` on

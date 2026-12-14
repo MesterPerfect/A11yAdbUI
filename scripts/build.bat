@@ -178,15 +178,23 @@ if not exist "%REPO_ROOT%\installer\A11yAdbUI.iss" (
     exit /b 1
 )
 
-"%ISCC_EXE%" "%REPO_ROOT%\installer\A11yAdbUI.iss"
+for /f "usebackq delims=" %%v in (`"%VENV_DIR%\Scripts\python.exe" -c "import sys; sys.path.insert(0, 'src'); import a11yadbui; print(a11yadbui.__version__.strip())"`) do set "APP_VERSION=%%v"
+if "%APP_VERSION%"=="" (
+    echo [ERROR] Could not determine application version from a11yadbui.__version__.
+    popd
+    exit /b 1
+)
+set "INSTALLER_NAME=A11yAdbUI_Windows_Installer_v%APP_VERSION%.exe"
+
+"%ISCC_EXE%" "/DMyAppVersion=%APP_VERSION%" "%REPO_ROOT%\installer\A11yAdbUI.iss"
 if errorlevel 1 (
     echo [ERROR] Inno Setup installer compilation failed.
     popd
     exit /b 1
 )
 
-if not exist "%REPO_ROOT%\dist\installer\A11yAdbUI_Setup.exe" (
-    echo [ERROR] Installer compilation completed but output not found at: dist\installer\A11yAdbUI_Setup.exe
+if not exist "%REPO_ROOT%\dist\installer\%INSTALLER_NAME%" (
+    echo [ERROR] Installer compilation completed but output not found at: dist\installer\%INSTALLER_NAME%
     popd
     exit /b 1
 )
@@ -194,7 +202,7 @@ if not exist "%REPO_ROOT%\dist\installer\A11yAdbUI_Setup.exe" (
 echo ========================================================
 echo Build and Installer compilation succeeded!
 echo Standalone App: dist\A11yAdbUI\A11yAdbUI.exe
-echo Installer Setup: dist\installer\A11yAdbUI_Setup.exe
+echo Installer Setup: dist\installer\%INSTALLER_NAME%
 echo ========================================================
 
 popd

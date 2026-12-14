@@ -22,5 +22,5 @@ jobs:
         with:
           identifier: tecwindow.A11yAdbUI
           token: ${{ secrets.WINGET_TOKEN }}
-          installers-regex: 'A11yAdbUI_Setup.*\.exe'
+          installers-regex: 'A11yAdbUI_Windows_Installer.*\.exe'
           release-tag: ${{ github.event.inputs.tag_name || github.event.release.tag_name }}

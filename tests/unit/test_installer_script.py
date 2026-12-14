@@ -18,7 +18,7 @@ def test_inno_setup_script_structure() -> None:
     assert "DefaultDirName={autopf}\\tecwindow\\{#MyAppName}" in content
     assert "DefaultGroupName=tecwindow\\{#MyAppName}" in content
     assert "OutputDir=..\\dist\\installer" in content
-    assert "OutputBaseFilename=A11yAdbUI_Setup" in content
+    assert "OutputBaseFilename=A11yAdbUI_Windows_Installer_v{#MyAppVersion}" in content
 
     # 2. Multilingual support (en and ar)
     assert "[Languages]" in content
@@ -103,8 +103,12 @@ def test_distribution_contains_required_languages() -> None:
 
 def test_compiled_installer_produced() -> None:
     """Verify Inno Setup installer executable is created in dist/installer."""
+    from a11yadbui import __version__
+
     repo_root = Path(__file__).resolve().parents[2]
-    installer_exe = repo_root / "dist" / "installer" / "A11yAdbUI_Setup.exe"
+    installer_exe = (
+        repo_root / "dist" / "installer" / f"A11yAdbUI_Windows_Installer_v{__version__}.exe"
+    )
     if installer_exe.is_file():
         assert installer_exe.stat().st_size > 1_000_000
 

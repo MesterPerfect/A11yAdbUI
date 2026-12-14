@@ -99,7 +99,7 @@ You can always download the latest release of A11yAdbUI for your operating syste
 A11yAdbUI is available in both installable and portable packages across supported desktop operating systems:
 
 #### 🪟 Windows Packages
-1. **Setup Installer (`A11yAdbUI_Setup.exe`)**:
+1. **Setup Installer (`A11yAdbUI_Windows_Installer_v1.0.0.exe`)**:
    - Run the setup wizard to install A11yAdbUI on your computer.
    - Supports language selection, desktop shortcut creation, and Start Menu integration.
 2. **Windows Package Manager (WinGet)**:
