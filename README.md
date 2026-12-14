@@ -1,6 +1,8 @@
-# A11yAdbUI: واجهة رسومية ميسرة وسلسة لإدارة أجهزة أندرويد عبر ADB
+# A11yAdbUI: Accessible Desktop GUI for Android Debug Bridge (ADB)
 
-![الواجهة الرئيسية لبرنامج A11yAdbUI](docs/screenshots/01_devices_tab.png)
+🌐 **Language / اللغة:** **English** | [العربية](README-ar.md)
+
+![A11yAdbUI Main Window](docs/screenshots/01_devices_tab.png)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
@@ -8,182 +10,176 @@
 
 ---
 
-## ما هو A11yAdbUI؟
+## What is A11yAdbUI?
 
-**A11yAdbUI** هو برنامج مجاني ومفتوح المصدر متعدد المنصات (Cross-Platform) يعمل بتوافق كامل على أنظمة **Windows** و**Linux** و**macOS**، ويهدف إلى تسهيل التعامل مع أداة أندرويد الرسمية Android Debug Bridge (ADB) عبر واجهة رسومية عصرية وبسيطة وميسرة.
+**A11yAdbUI** is a free, open-source, cross-platform desktop application for **Windows**, **Linux**, and **macOS** that provides a clean, beginner-friendly, and highly accessible graphical interface for Android Debug Bridge (ADB).
 
-صُمم البرنامج لتكون **إمكانية الوصول (Accessibility)** والتوافق مع قارئات الشاشة أولوية قصوى منذ أول سطر برمجي؛ حيث يدعم بشكل أصيل قارئات الشاشة على ويندوز (مثل NVDA وJAWS وWindows Narrator)، وقارئ الشاشة Orca على Linux، وقارئ الشاشة VoiceOver على macOS، مع توفير تجربة استخدام ممتعة وسلسة للمبتدئين، وقوة ومرونة تلبي احتياجات المطورين والمستخدمين المتقدمين.
+**Accessibility** and screen reader compatibility are first-class priorities from the ground up. It works natively with desktop screen readers—including NVDA, JAWS, and Windows Narrator on Windows, Orca on Linux, and VoiceOver on macOS—delivering an approachable experience for newcomers while retaining the power and control developers and advanced users expect.
 
-البرنامج مفتوح المصدر ومرخص تحت رخصة جنو العمومية الإصدار الثالث (GNU GPLv3)، لضمان الشفافية وحرية الاستخدام والتطوير المشترك.
-
----
-
-## الميزات الرئيسية
-
-يوفر البرنامج مجموعة متكاملة من الأدوات التي تسهل إدارة أجهزة أندرويد والتحكم بها، ومنها:
-
-- استكشاف وإدارة الأجهزة المتصلة سلكيًا عبر USB أو بالمحاكيات تلقائيًا ولحظيًا، مع تنظيم طرق الاتصال في تبويبات فرعية (`USB`، `Wireless (TCP/IP)`، `Wireless Pairing (Android 11+)`).
-- دعم الاتصال والاقتران اللاسلكي عبر شبكة Wi-Fi لأجهزة Android 11+ بطريقتين: **الاقتران عبر رمز QR (QR Code)** مع الاكتشاف التلقائي عبر mDNS، أو الإدخال اليدوي لرمز الاقتران المكون من 6 أرقام، بالإضافة إلى الاتصال اللاسلكي التقليدي TCP/IP.
-- عرض تفاصيل شاملة ودقيقة عن عتاد الجهاز، إصدار النظام، ومستوى البطارية.
-- خيارات متعددة وآمنة لإعادة تشغيل الجهاز (الوضع العادي، وضع الاسترداد Recovery، محمل الإقلاع Bootloader، والـ Fastboot).
-- استعراض وتصنيف التطبيقات المثبتة على الجهاز (تطبيقات المستخدم، تطبيقات النظام، أو كافة التطبيقات) مع إظهار **الأسماء الحقيقية للتطبيقات وأيقوناتها** عند تثبيت التطبيق المرافق الاختياري.
-- تثبيت حزم وتطبيقات APK مع إمكانية **إلغاء التثبيت الجاري (Cancel Installation)**، وخيارات متقدمة تشمل السماح بالرجوع لإصدار أقدم، إعادة التثبيت، ومنح الصلاحيات.
-- استخراج حزم APK للتطبيقات المثبتة وحفظها مباشرة على الحاسوب.
-- التحكم الكامل في دورة حياة التطبيقات (تشغيل التطبيق، إيقاف إجباري، مسح البيانات، التعطيل/التفعيل، وإلغاء التثبيت)، مع **خيار متقدم لإزالة تطبيقات النظام المحمية بأساليب أقوى بدون روت** (`--user 0` أو تعطيلها للمستخدم الحالي) وعرض نافذة واضحة بنتيجة العملية والتفاصيل التقنية.
-- طرفية وسطر أوامر ADB ذكي وآمن مع وضع طرفي تفاعلي متقدم والاحتفاظ بسجل الأوامر السابقة وسهولة نسخ المخرجات.
-- مستعرض سجلات النظام الحي (Logcat) مع فلترة المستويات والبحث والتصدير إلى ملفات نصية.
-- التقاط لقطات شاشة بجودة أصلية كاملة مع إمكانية المعاينة والنسخ إلى الحافظة والحفظ المباشر.
-- تسجيل شاشة الجهاز كفيديو عالي الجودة بصيغة MP4 مع مؤقت زمني وإيقاف آمن (بما في ذلك دعم مجلد `Movies` افتراضيًا على macOS).
-- كشف ذكي وتلقائي عن أداة ADB (سواء المضمنة، من مسار النظام PATH، أو من مسار مخصص)، مع **سياسة قابلة للتخصيص لإيقاف خادم ADB عند الخروج** (تلقائي فقط إذا بدأه A11yAdbUI، أو دائمًا، أو عدم الإيقاف أبدًا).
-- توافقية كاملة مع قارئات الشاشة وتسميات واضحة وتنقل انسيابي وسلس عبر لوحة المفاتيح، بما في ذلك تفعيل اختصارات `Alt+الحرف` (Mnemonics) على macOS أيضًا.
-- واجهة ثنائية اللغة تدعم اللغتين العربية والإنجليزية بشكل أصيل مع اتجاه نصوص RTL وLTR.
-- مظاهر متعددة تلائم راحة العين تشمل المظهر الفاتح والداكن ونمط عالي التباين (High Contrast).
-- نظام فحص وتثبيت التحديثات الداخلي المدمج مع التحقق عبر SHA-256، ودعم مباشر لحزم التثبيت على الأنظمة الثلاثة (`.exe` على Windows، و`.deb` على Linux، و`.dmg` على macOS، إضافة إلى الأرشيفات المحمولة).
+The project is licensed under the **GNU General Public License v3.0 (GNU GPLv3)** to ensure transparency and freedom to use, inspect, and contribute.
 
 ---
 
-## التطبيق المرافق على أندرويد (A11yAdbUI Android Bridge) — اختياري
+## Key Features
 
-يقدّم البرنامج تطبيقًا مرافقًا خفيفًا ومفتوح المصدر باسم **A11yAdbUI Android Bridge** يمكن تثبيته على هاتف أندرويد بنقرة واحدة من داخل تبويب الأجهزة أو عند ظهور رسالة العرض التلقائية عند توصيل الهاتف.
+A11yAdbUI provides a complete toolkit for managing and interacting with Android devices:
 
-> **ملاحظة مهمة: تثبيت التطبيق المرافق ليس إلزاميًا على الإطلاق.**
-> يعمل A11yAdbUI بكامل وظائفه الأساسية عبر ADB مباشرة دون الحاجة لتثبيت أي تطبيق على الهاتف. وإذا اخترت عدم تثبيته، ستظل جميع الأدوات (إدارة الأجهزة، تثبيت وإلغاء تثبيت التطبيقات، الطرفية، Logcat، الشاشة والوسائط) تعمل بشكل طبيعي، مع عرض معرفات الحزم التقنية (مثل `com.whatsapp`) في قائمة التطبيقات.
-
-### ما الفائدة من تثبيت التطبيق المرافق على الهاتف؟
-- **أسماء حقيقية مفهومة للتطبيقات**: يعرض الاسم الفعلي للتطبيق بلغة الهاتف (مثل **WhatsApp** أو **واتساب**) بدلًا من معرف الحزمة التقني (`com.whatsapp`)، وهو ما يجعل البحث والفرز أسرع وأوضح، ويمنح مستخدمي **قارئات الشاشة** تجربة أسهل بكثير عند التنقل بين التطبيقات.
-- **عرض أيقونات التطبيقات الأصلية**: يجلب أيقونات التطبيقات ويعرضها مباشرة في جدول التطبيقات مع تخزينها مؤقتًا على الحاسوب لتسريع التحميل في المرات اللاحقة.
-- **معلومات إصدار أدق**: يزوّد قائمة التطبيقات باسم الإصدار ورقمه (`Version Name` و `Version Code`) بشكل سريع ومنظم.
-- **أمان وخصوصية محلية بالكامل**: يتواصل التطبيق مع الحاسوب حصريًا عبر نفق ADB المحلي (`adb forward` إلى مقبس `localabstract:a11yadbui_bridge`)، **ولا يطلب إذن الإنترنت (`INTERNET`)** ولا يفتح أي منافذ شبكة خارجية.
-- **تحكم كامل للمستخدم**: يمكنك تثبيته أو تحديثه يدويًا في أي وقت عبر زر **Install Companion App** في تبويب الأجهزة، كما يمكنك إيقاف السؤال التلقائي عنه من الإعدادات.
+- **Automatic Device Discovery & Connection Sub-Tabs**: Real-time detection of USB-connected devices and emulators, with connection methods organized into clear sub-tabs (`USB`, `Wireless (TCP/IP)`, and `Wireless Pairing (Android 11+)`).
+- **Wireless ADB & QR Code Pairing (Android 11+)**: Pair over Wi-Fi using **QR Code Pairing** with automatic mDNS discovery, enter a 6-digit pairing code manually, or connect via classic TCP/IP.
+- **Device Diagnostics & Safe Reboot**: Inspect device model, Android version, API level, and battery status, and safely reboot to Normal System, Recovery, Bootloader, or Fastboot mode.
+- **Application Management**: Browse and filter installed packages (`All`, `User`, `System`), and display **real localized application names and icons** when the optional companion app is installed.
+- **APK Installation & Extraction**: Install APKs with drag-and-drop, advanced flags (allow downgrade, reinstall keeping data, grant runtime permissions), **cancellable installation (`Cancel Installation`)**, and one-click APK extraction to your computer.
+- **Full App Lifecycle Control**: Launch, force stop, view details, clear data, enable/disable, and uninstall apps—including a **stronger non-root removal fallback (`--user 0` / `pm disable-user`)** for protected system apps inside the uninstall confirmation dialog, plus clear result dialogs with technical details.
+- **ADB Command Console & Interactive Shell**: Run ADB commands safely with persistent command history navigation (Up/Down arrows), an optional advanced/interactive shell mode, and screen-reader-friendly output copying.
+- **Live Logcat Viewer**: High-performance circular buffer preventing UI freezes during heavy log streams, with priority level filtering, tag/PID/text search, pause/resume, and `.txt` export.
+- **Screen & Media Tools**: Capture full-resolution screenshots with preview and clipboard copy, and record device screens as MP4 videos with a live timer (defaulting to the `Movies` folder on macOS and `Videos` on Windows/Linux).
+- **Smart ADB Resolution & Shutdown Policy**: Automatically detects bundled ADB, system `PATH`, or a custom executable path, with a **configurable ADB server exit policy** (`Automatic (only if started by A11yAdbUI)`, `Always`, or `Never`).
+- **Keyboard-First & Screen-Reader Ready**: Logical focus order, descriptive accessible labels, and full `Alt+letter` mnemonic support across platforms (including macOS).
+- **Bilingual & Themeable**: Full native English and Arabic UI with automatic LTR/RTL layout switching, plus Dark, Light, and High Contrast themes.
+- **Built-In Updater**: Non-intrusive update checks with SHA-256 verification and native package support (`.exe` on Windows, `.deb` on Linux, `.dmg` on macOS, plus portable archives).
 
 ---
 
-## تحميل البرنامج - Download
+## Companion Android App (A11yAdbUI Android Bridge) — Optional
 
-يمكنكم تحميل أحدث إصدار من برنامج A11yAdbUI لمختلف أنظمة التشغيل عبر صفحة الإصدارات في GitHub:
+A11yAdbUI includes an optional, lightweight, open-source companion app—**A11yAdbUI Android Bridge**—which you can install on your Android device in one click from the Devices tab or via the automatic prompt when connecting a device.
 
-[![تحميل A11yAdbUI](https://img.shields.io/badge/Download-A11yAdbUI_v1.0.0-0969da?style=for-the-badge&logo=github)](https://github.com/MesterPerfect/A11yAdbUI/releases)
+> **Important: Installing the companion app is completely optional.**
+> All core A11yAdbUI functionality works directly over standard ADB without installing anything on your phone. If you choose not to install it, device management, APK install/uninstall/extract, Shell, Logcat, and Screen tools continue to work normally, with packages shown by their package ID (such as `com.whatsapp`).
 
-### خيارات التنزيل حسب نظام التشغيل:
+### Benefits of Installing the Companion App
+- **Real Human-Readable App Names**: Displays actual app labels in your device's active language (e.g. **WhatsApp** instead of `com.whatsapp`), making searching and sorting much faster and dramatically improving the experience for **screen reader users**.
+- **Original App Icons**: Fetches application icons directly into the Apps table and caches them locally on your computer for faster subsequent loads.
+- **Richer Version Metadata**: Supplies accurate `Version Name` and `Version Code` details alongside installed package records.
+- **Local-Only Security & Privacy**: Communicates strictly over ADB socket forwarding (`adb forward` to `localabstract:a11yadbui_bridge`). It requests **no `INTERNET` permission** and opens no external network ports.
+- **Full User Control**: Install or update it anytime using the **Install Companion App** button in the Devices tab, or disable the connection prompt in Settings.
 
-#### 🪟 نظام Windows:
-- **ملف التثبيت التلقائي (Installer Setup)**: تنزيل ملف `A11yAdbUI_Windows_Installer_v1.0.0.exe` وتشغيله لتثبيت البرنامج مع إنشاء اختصارات سطح المكتب وقائمة ابدأ.
-- **عبر مدير حزم ويندوز (WinGet)**:
+---
+
+## Download
+
+Download the latest release for your operating system from GitHub Releases:
+
+[![Download A11yAdbUI](https://img.shields.io/badge/Download-A11yAdbUI_v1.0.0-0969da?style=for-the-badge&logo=github)](https://github.com/MesterPerfect/A11yAdbUI/releases)
+
+### Packages by Operating System
+
+#### 🪟 Windows
+- **Installer Setup**: Download and run `A11yAdbUI_Windows_Installer_v1.0.0.exe` to install A11yAdbUI with Start Menu and optional Desktop shortcuts.
+- **Windows Package Manager (WinGet)**:
   ```bash
   winget install --id=tecwindow.A11yAdbUI -e
   ```
-- **النسخة المحمولة (Portable)**: تنزيل ملف `A11yAdbUI_Windows_Portable_v1.0.0.zip` وفك ضغطه والتشغيل المباشر لملف `A11yAdbUI.exe`.
+- **Portable Archive**: Download `A11yAdbUI_Windows_Portable_v1.0.0.zip`, extract it, and run `A11yAdbUI.exe` directly.
 
-#### 🐧 أنظمة Linux:
-- **حزمة التثبيت لديبيان وأوبونتو (Debian / Ubuntu Package)**: تنزيل ملف `A11yAdbUI_Linux_Installer_v1.0.0.deb` وتثبيته عبر:
+#### 🐧 Linux
+- **Debian / Ubuntu Package**: Download `A11yAdbUI_Linux_Installer_v1.0.0.deb` and install via:
   ```bash
   sudo dpkg -i A11yAdbUI_Linux_Installer_v1.0.0.deb
   ```
-- **النسخة المحمولة (Portable Archive)**: تنزيل ملف الأرشيف `A11yAdbUI_Linux_Portable_v1.0.0.tar.gz` وفك ضغطه وتشغيل الملف التنفيذي `A11yAdbUI`.
+- **Portable Archive**: Download `A11yAdbUI_Linux_Portable_v1.0.0.tar.gz`, extract it, and run the `A11yAdbUI` binary.
 
-#### 🍏 نظام macOS:
-- **صورة القرص (Apple Disk Image)**: تنزيل ملف `A11yAdbUI_macOS_Installer_v1.0.0.dmg` وفتح الملف وسحب البرنامج إلى مجلد التطبيقات (Applications).
-- **النسخة المحمولة (Portable)**: تنزيل أرشيف `A11yAdbUI_macOS_Portable_v1.0.0.zip` وفك ضغطه وتشغيل البرنامج مباشرة.
-
----
-
-## لقطات الشاشة
-
-### النوافذ والتبويبات الرئيسية
-
-| تبويب الأجهزة (Devices Tab) | تبويب التطبيقات (Apps Tab) |
-| :---: | :---: |
-| ![تبويب الأجهزة](docs/screenshots/01_devices_tab.png) | ![تبويب التطبيقات](docs/screenshots/02_apps_tab.png) |
-
-| الطرفية وسطر الأوامر (Shell Tab) | سجلات النظام (Logcat Tab) |
-| :---: | :---: |
-| ![الطرفية وسطر الأوامر](docs/screenshots/03_shell_tab.png) | ![سجلات النظام](docs/screenshots/04_logcat_tab.png) |
-
-| الشاشة والوسائط (Screen Tab) | حول البرنامج والتحديثات (About Tab) |
-| :---: | :---: |
-| ![الشاشة والوسائط](docs/screenshots/05_screen_tab.png) | ![حول البرنامج](docs/screenshots/07_about_tab.png) |
-
-### الإعدادات والمظهر
-
-![إعدادات البرنامج](docs/screenshots/06_settings_tab.png)
+#### 🍏 macOS
+- **Apple Disk Image**: Download `A11yAdbUI_macOS_Installer_v1.0.0.dmg`, open it, and drag A11yAdbUI into your `Applications` folder.
+- **Portable Archive**: Download `A11yAdbUI_macOS_Portable_v1.0.0.zip`, extract it, and launch the application directly.
 
 ---
 
-## بناء وتشغيل البرنامج من الكود المصدري
+## Screenshots
 
-إذا كنت مطورًا أو ترغب في تجربة البرنامج من الكود المصدري، يمكنك اتباع الخطوات البسيطة التالية:
+### Main Tabs
 
-### المتطلبات الأساسية
-- **نظام التشغيل**: Windows 10/11 (64-bit)، أو إحدى توزيعات Linux الحديثة (Ubuntu، Debian، Fedora، Arch Linux، إلخ)، أو macOS 12 أو أحدث.
-- **Python**: بيئة [Python 3.11](https://www.python.org/downloads/) أو أحدث مثبتة على جهازك.
-- **Git**: أداة Git لاستنساخ المستودع.
-- **أداة ADB**: أداة Android Debug Bridge (مضمنة مع الحزم أو عبر مدير الحزم في نظامك مثل `sudo apt install adb` أو `brew install android-platform-tools`).
+| Devices Tab | Apps Tab |
+| :---: | :---: |
+| ![Devices Tab](docs/screenshots/01_devices_tab.png) | ![Apps Tab](docs/screenshots/02_apps_tab.png) |
 
-### خطوات التهيئة والتشغيل
+| Shell Tab | Logcat Tab |
+| :---: | :---: |
+| ![Shell Tab](docs/screenshots/03_shell_tab.png) | ![Logcat Tab](docs/screenshots/04_logcat_tab.png) |
 
-1. استنسخ مستودع المشروع:
+| Screen Tab | About & Updates Tab |
+| :---: | :---: |
+| ![Screen Tab](docs/screenshots/05_screen_tab.png) | ![About Tab](docs/screenshots/07_about_tab.png) |
+
+### Settings & Preferences
+
+![Settings Tab](docs/screenshots/06_settings_tab.png)
+
+---
+
+## Building and Running from Source
+
+### Prerequisites
+- **Operating System**: Windows 10/11 (64-bit), a modern Linux distribution (Ubuntu, Debian, Fedora, Arch Linux, etc.), or macOS 12+.
+- **Python**: [Python 3.11](https://www.python.org/downloads/) or newer.
+- **Git**: For cloning the repository.
+- **ADB**: Android Debug Bridge (bundled in release builds, or install via your package manager such as `sudo apt install adb` or `brew install android-platform-tools`).
+
+### Setup & Commands
+
+1. Clone the repository:
    ```bash
    git clone https://github.com/MesterPerfect/A11yAdbUI.git
    cd A11yAdbUI
    ```
 
-2. قم بتهيئة البيئة الافتراضية وتثبيت كافة المتطلبات:
-   - **على نظام Windows**:
+2. Set up the virtual environment and install dependencies:
+   - **Windows**:
      ```cmd
      scripts\setup_env.bat
      ```
-   - **على أنظمة Linux و macOS**:
+   - **Linux & macOS**:
      ```bash
      chmod +x scripts/*.sh
      ./scripts/setup_env.sh
      ```
 
-3. لتشغيل البرنامج مباشرة:
-   - **على نظام Windows**:
+3. Run the application:
+   - **Windows**:
      ```cmd
      scripts\run.bat
      ```
-   - **على أنظمة Linux و macOS**:
+   - **Linux & macOS**:
      ```bash
      ./scripts/run.sh
      ```
 
-4. لتشغيل الاختبارات وفحص الكود:
-   - **على نظام Windows**:
+4. Run tests and code quality checks:
+   - **Windows**:
      ```cmd
      scripts\test.bat
      scripts\check.bat
      ```
-   - **على أنظمة Linux و macOS**:
+   - **Linux & macOS**:
      ```bash
      ./scripts/test.sh
      ./scripts/check.sh
      ```
 
-5. لبناء الحزمة التنفيذية المستقلة (Standalone Distribution):
-   - **على نظام Windows**:
+5. Build the standalone distribution:
+   - **Windows**:
      ```cmd
      scripts\build.bat
      ```
-   - **على أنظمة Linux و macOS**:
+   - **Linux & macOS**:
      ```bash
      ./scripts/build.sh
      ```
 
 ---
 
-## التوثيق ودليل الاستخدام
+## Documentation & User Guides
 
-للاطلاع على الشرح الكامل لجميع خصائص البرنامج وطرق استخدامه مع لوحة المفاتيح وقارئات الشاشة:
+For detailed instructions on every feature, keyboard shortcut, and screen reader workflow:
 
-- 📖 **[دليل الاستخدام الشامل باللغة العربية (User Guide AR)](docs/user_guide_ar.md)** | [تصفح كصفحة ويب HTML](docs/user_guide_ar.html)
-- 📖 **[Comprehensive User Guide in English (User Guide EN)](docs/user_guide_en.md)** | [View as Web Page HTML](docs/user_guide_en.html)
-- 📋 **[مستجدات الإصدار وما الجديد (What's New)](docs/whats_new_ar.md)** | [تصفح كصفحة ويب HTML](docs/whats_new_ar.html)
+- 📖 **[Comprehensive User Guide (English)](docs/user_guide_en.md)** | [View HTML Page](docs/user_guide_en.html)
+- 📖 **[دليل الاستخدام الشامل (العربية)](docs/user_guide_ar.md)** | [تصفح كصفحة ويب HTML](docs/user_guide_ar.html)
+- 📋 **[What's New](docs/whats_new_en.md)** | [View HTML Page](docs/whats_new_en.html) | **[ما الجديد (العربية)](docs/whats_new_ar.md)**
 
 ---
 
-## الترخيص والمساهمة
+## License & Contributing
 
-برنامج **A11yAdbUI** هو مشروع حر ومفتوح المصدر خاضع لبنود رخصة **GNU General Public License v3.0 (GPLv3)**.
+**A11yAdbUI** is free and open-source software licensed under the **GNU General Public License v3.0 (GPLv3)**.
 
-نرحب بجميع المساهمات والاقتراحات البرمجية والإبلاغ عن المشكلات عبر صفحة [المشكلات (Issues)](https://github.com/MesterPerfect/A11yAdbUI/issues) أو تقديم طلبات السحب (Pull Requests).
+Contributions, bug reports, and feature suggestions are welcome via [GitHub Issues](https://github.com/MesterPerfect/A11yAdbUI/issues) and Pull Requests.
