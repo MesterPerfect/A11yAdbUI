@@ -178,7 +178,7 @@ if not exist "%REPO_ROOT%\installer\A11yAdbUI.iss" (
     exit /b 1
 )
 
-for /f "usebackq delims=" %%v in (`"%VENV_DIR%\Scripts\python.exe" -c "import sys; sys.path.insert(0, 'src'); import a11yadbui; print(a11yadbui.__version__.strip())"`) do set "APP_VERSION=%%v"
+for /f "usebackq delims=" %%v in (`call "%VENV_DIR%\Scripts\python.exe" -c "import sys; sys.path.insert(0, 'src'); import a11yadbui; print(a11yadbui.__version__.strip())"`) do set "APP_VERSION=%%v"
 if "%APP_VERSION%"=="" (
     echo [ERROR] Could not determine application version from a11yadbui.__version__.
     popd
