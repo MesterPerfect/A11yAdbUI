@@ -89,25 +89,96 @@ var
 
 procedure PersistSelectedLanguage(LangCode: String);
 var
-  ConfigDir, ConfigFile, Content: String;
+  ConfigDir, ConfigFile: String;
+  RawJson, Prefix, Suffix, LangAnsi: AnsiString;
+  KeyPos, ColonPos, QuoteStart, QuoteEnd, BracePos, I: Integer;
+  HasOtherKeys: Boolean;
 begin
-  { Seed the UI language only on a first installation. Updates (including the
-    unattended ones started from inside the application) must never overwrite
-    the language the user chose in the application settings, and the settings
-    file is never rewritten with text manipulation that could corrupt it. }
+  { Persist the installer wizard's selected language into settings.json so the
+    application launches in the language chosen during installation, while
+    preserving any existing settings in the JSON file. }
   ConfigDir := ExpandConstant('{userappdata}\tecwindow\a11yAdbUI\config');
   ConfigFile := ConfigDir + '\settings.json';
-
-  if FileExists(ConfigFile) then
-    Exit;
 
   if not ForceDirectories(ConfigDir) then
     Exit;
 
-  Content := '{' + #13#10 +
-             '  "language": "' + LangCode + '"' + #13#10 +
+  LangAnsi := AnsiString(LangCode);
+
+  if FileExists(ConfigFile) and LoadStringFromFile(ConfigFile, RawJson) then
+  begin
+    KeyPos := Pos('"language"', RawJson);
+    if KeyPos > 0 then
+    begin
+      ColonPos := 0;
+      for I := KeyPos + Length('"language"') to Length(RawJson) do
+      begin
+        if RawJson[I] = ':' then
+        begin
+          ColonPos := I;
+          Break;
+        end
+        else if (RawJson[I] <> ' ') and (RawJson[I] <> #9) and (RawJson[I] <> #13) and (RawJson[I] <> #10) then
+          Break;
+      end;
+
+      if ColonPos > 0 then
+      begin
+        QuoteStart := 0;
+        for I := ColonPos + 1 to Length(RawJson) do
+        begin
+          if RawJson[I] = '"' then
+          begin
+            QuoteStart := I;
+            Break;
+          end;
+        end;
+
+        if QuoteStart > 0 then
+        begin
+          QuoteEnd := 0;
+          for I := QuoteStart + 1 to Length(RawJson) do
+          begin
+            if RawJson[I] = '"' then
+            begin
+              QuoteEnd := I;
+              Break;
+            end;
+          end;
+
+          if QuoteEnd > QuoteStart then
+          begin
+            Prefix := Copy(RawJson, 1, QuoteStart);
+            Suffix := Copy(RawJson, QuoteEnd, Length(RawJson) - QuoteEnd + 1);
+            SaveStringToFile(ConfigFile, Prefix + LangAnsi + Suffix, False);
+            Exit;
+          end;
+        end;
+      end;
+    end;
+
+    BracePos := Pos('{', RawJson);
+    if BracePos > 0 then
+    begin
+      HasOtherKeys := Pos('"', Copy(RawJson, BracePos + 1, Length(RawJson) - BracePos)) > 0;
+      if HasOtherKeys then
+      begin
+        Prefix := Copy(RawJson, 1, BracePos);
+        Suffix := Copy(RawJson, BracePos + 1, Length(RawJson) - BracePos);
+        SaveStringToFile(
+          ConfigFile,
+          Prefix + #13#10 + '  "language": "' + LangAnsi + '",' + Suffix,
+          False
+        );
+        Exit;
+      end;
+    end;
+  end;
+
+  RawJson := '{' + #13#10 +
+             '  "language": "' + LangAnsi + '"' + #13#10 +
              '}';
-  SaveStringToFile(ConfigFile, Content, False);
+  SaveStringToFile(ConfigFile, RawJson, False);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
