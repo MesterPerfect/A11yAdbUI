@@ -56,8 +56,7 @@ def test_inno_setup_script_structure() -> None:
         'Filename: "{app}\\docs\\user_guide_ar.html"; Tasks: startmenufolder; Languages: ar'
     )
     assert user_guide_ar_icon in content
-    open_dir_icon = 'Name: "{group}\\{cm:OpenAppDir}"; Filename: "{app}"; Tasks: startmenufolder'
-    assert open_dir_icon in content
+    assert "OpenAppDir" not in content
     uninstall_icon = (
         'Name: "{group}\\{cm:UninstallProgram,{#MyAppName}}"; '
         'Filename: "{uninstallexe}"; Tasks: startmenufolder'

@@ -54,8 +54,6 @@ en.CreateDesktopShortcut=Create a desktop shortcut
 ar.CreateDesktopShortcut=إنشاء اختصار على سطح المكتب
 en.CreateStartMenuFolder=Create a Start Menu folder
 ar.CreateStartMenuFolder=إنشاء مجلد في قائمة ابدأ
-en.OpenAppDir=Open Application Directory
-ar.OpenAppDir=فتح مجلد تثبيت التطبيق
 en.UserGuide=User Guide
 ar.UserGuide=دليل المستخدم
 en.LaunchProgram=Launch A11yAdbUI
@@ -78,7 +76,6 @@ Source: "{#SourceDistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubd
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: startmenufolder
 Name: "{group}\{cm:UserGuide}"; Filename: "{app}\docs\user_guide_en.html"; Tasks: startmenufolder; Languages: en
 Name: "{group}\{cm:UserGuide}"; Filename: "{app}\docs\user_guide_ar.html"; Tasks: startmenufolder; Languages: ar
-Name: "{group}\{cm:OpenAppDir}"; Filename: "{app}"; Tasks: startmenufolder
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"; Tasks: startmenufolder
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
