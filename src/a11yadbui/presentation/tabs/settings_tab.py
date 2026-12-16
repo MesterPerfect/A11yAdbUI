@@ -137,7 +137,7 @@ class SettingsTab(QWidget):
                 self.settings_manager.get_settings().enable_detailed_accessible_descriptions
             )
         else:
-            self._enable_detailed_descriptions = True
+            self._enable_detailed_descriptions = False
 
         self.setAccessibleName(_("Settings Tab"))
         self._update_checker: UpdateChecker | None = None
@@ -250,6 +250,9 @@ class SettingsTab(QWidget):
         self.theme_combo.addItem(_("Light"), ThemeMode.LIGHT.value)
         self.theme_combo.addItem(_("Dark"), ThemeMode.DARK.value)
         self.theme_combo.addItem(_("High Contrast"), ThemeMode.HIGH_CONTRAST.value)
+        dark_idx = self.theme_combo.findData(ThemeMode.DARK.value)
+        if dark_idx >= 0:
+            self.theme_combo.setCurrentIndex(dark_idx)
         self.theme_label.setBuddy(self.theme_combo)
         theme_layout.addWidget(self.theme_label)
         theme_layout.addWidget(self.theme_combo)
@@ -324,7 +327,7 @@ class SettingsTab(QWidget):
         self.detailed_descriptions_check.setAccessibleName(
             _("Enable detailed accessible descriptions, requires restart")
         )
-        self.detailed_descriptions_check.setChecked(True)
+        self.detailed_descriptions_check.setChecked(False)
         prefs_layout.addWidget(self.detailed_descriptions_check)
 
         # Offer to install the companion app on connected devices
@@ -358,6 +361,9 @@ class SettingsTab(QWidget):
         self.logging_level_combo.addItem(_("Warning"), LoggingLevel.WARNING.value)
         self.logging_level_combo.addItem(_("Info"), LoggingLevel.INFO.value)
         self.logging_level_combo.addItem(_("Debug"), LoggingLevel.DEBUG.value)
+        info_idx = self.logging_level_combo.findData(LoggingLevel.INFO.value)
+        if info_idx >= 0:
+            self.logging_level_combo.setCurrentIndex(info_idx)
         self.logging_level_label.setBuddy(self.logging_level_combo)
 
         logging_layout.addWidget(self.logging_level_label)
@@ -704,11 +710,11 @@ class SettingsTab(QWidget):
         lang = str(lang_data) if lang_data else "en"
 
         theme_data = self.theme_combo.currentData()
-        theme_val = str(theme_data) if theme_data else "system"
+        theme_val = str(theme_data) if theme_data else ThemeMode.DARK.value
         try:
             theme = ThemeMode(theme_val)
         except ValueError:
-            theme = ThemeMode.SYSTEM
+            theme = ThemeMode.DARK
 
         screenshot_folder = self.screenshot_dir_edit.text().strip()
         recording_folder = self.recording_dir_edit.text().strip()

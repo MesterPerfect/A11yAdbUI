@@ -41,7 +41,7 @@ class ConfirmationDialog(QDialog):
         elif parent is not None and hasattr(parent, "_enable_detailed_descriptions"):
             self._enable_detailed_descriptions = bool(parent._enable_detailed_descriptions)
         else:
-            self._enable_detailed_descriptions = True
+            self._enable_detailed_descriptions = False
         self._checkbox_description = checkbox_description or ""
         self.resize(460, 220 if checkbox_text else 200)
 
@@ -126,7 +126,7 @@ class ConfirmationDialog(QDialog):
             if parent is not None and hasattr(parent, "_enable_detailed_descriptions"):
                 effective_descriptions = bool(parent._enable_detailed_descriptions)
             else:
-                effective_descriptions = True
+                effective_descriptions = False
         else:
             effective_descriptions = enable_detailed_descriptions
 

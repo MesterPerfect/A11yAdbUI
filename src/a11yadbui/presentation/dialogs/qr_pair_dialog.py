@@ -93,7 +93,7 @@ class QrPairDialog(QDialog):
         elif parent is not None and hasattr(parent, "_enable_detailed_descriptions"):
             self._enable_detailed_descriptions = bool(parent._enable_detailed_descriptions)
         else:
-            self._enable_detailed_descriptions = True
+            self._enable_detailed_descriptions = False
 
         self._session_generation = 0
         self._active_token: CancellationToken | None = None

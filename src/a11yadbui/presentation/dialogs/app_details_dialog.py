@@ -39,7 +39,7 @@ class AppDetailsDialog(QDialog):
         elif parent is not None and hasattr(parent, "_enable_detailed_descriptions"):
             self._enable_detailed_descriptions = bool(parent._enable_detailed_descriptions)
         else:
-            self._enable_detailed_descriptions = True
+            self._enable_detailed_descriptions = False
 
         title = _("Details - {name}").format(name=package_info.display_name)
         self.setWindowTitle(title)

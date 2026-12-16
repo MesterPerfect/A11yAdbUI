@@ -22,7 +22,7 @@ def test_app_settings_defaults() -> None:
     assert settings.custom_adb_path == ""
     assert settings.adb_shutdown_mode == AdbShutdownMode.AUTO
     assert settings.language == "en"
-    assert settings.theme == ThemeMode.SYSTEM
+    assert settings.theme == ThemeMode.DARK
     assert settings.default_save_folder == ""
     assert settings.default_save_directory == ""
     assert settings.screenshot_save_folder == ""
@@ -30,7 +30,7 @@ def test_app_settings_defaults() -> None:
     assert settings.recording_save_folder == ""
     assert settings.recording_save_directory == ""
     assert settings.confirm_destructive_actions is True
-    assert settings.enable_detailed_accessible_descriptions is True
+    assert settings.enable_detailed_accessible_descriptions is False
     assert settings.logcat_buffer_size == 10000
     assert settings.logcat_buffer_capacity == 10000
     assert settings.logging_level == LoggingLevel.INFO
@@ -91,10 +91,11 @@ def test_app_settings_from_dict_with_invalid_values() -> None:
     assert settings.custom_adb_path == ""
     assert settings.adb_shutdown_mode == AdbShutdownMode.AUTO
     assert settings.language == "en"
-    assert settings.theme == ThemeMode.SYSTEM
+    assert settings.theme == ThemeMode.DARK
     assert settings.screenshot_save_folder == ""
     assert settings.recording_save_folder == ""
     assert settings.confirm_destructive_actions is True
+    assert settings.enable_detailed_accessible_descriptions is False
     assert settings.logcat_buffer_size == 10000
     assert settings.logging_level == LoggingLevel.INFO
 
@@ -209,6 +210,7 @@ def test_has_restart_required_changes() -> None:
     bundled_path_edit = AppSettings(
         adb_provider=AdbProviderType.BUNDLED,
         custom_adb_path="/unused/adb",
+        enable_detailed_accessible_descriptions=True,
     )
     assert base.has_restart_required_changes(bundled_path_edit) is False
 
@@ -224,6 +226,7 @@ def test_has_restart_required_changes() -> None:
     provider_diff = AppSettings(
         adb_provider=AdbProviderType.CUSTOM,
         custom_adb_path="/usr/local/bin/adb",
+        enable_detailed_accessible_descriptions=True,
     )
     assert base.has_restart_required_changes(provider_diff) is True
 
@@ -231,6 +234,7 @@ def test_has_restart_required_changes() -> None:
     other_custom = AppSettings(
         adb_provider=AdbProviderType.CUSTOM,
         custom_adb_path="/opt/platform-tools/adb",
+        enable_detailed_accessible_descriptions=True,
     )
     assert provider_diff.has_restart_required_changes(other_custom) is True
 

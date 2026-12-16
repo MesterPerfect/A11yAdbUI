@@ -54,13 +54,14 @@ def test_settings_tab_initial_fields_and_accessibility(tmp_path: Path) -> None:
     assert tab.test_adb_btn.isEnabled() is False
 
     assert tab.language_combo.currentData() == "en"
-    assert tab.theme_combo.currentData() == "system"
+    assert tab.theme_combo.currentData() == "dark"
     assert tab.screenshot_dir_edit.text() == ""
     assert tab.recording_dir_edit.text() == ""
     assert tab.save_dir_edit.text() == ""
     assert tab.confirm_destructive_check.isChecked() is True
-    assert tab.detailed_descriptions_check.isChecked() is True
+    assert tab.detailed_descriptions_check.isChecked() is False
     assert tab.logcat_buffer_spin.value() == 10000
+    assert tab.logging_level_combo.currentData() == "info"
 
 
 def test_settings_tab_provider_toggle(tmp_path: Path) -> None:
@@ -111,14 +112,14 @@ def test_settings_tab_save_and_reset(tmp_path: Path) -> None:
     ar_idx = tab.language_combo.findData("ar")
     tab.language_combo.setCurrentIndex(ar_idx)
 
-    dark_idx = tab.theme_combo.findData("dark")
-    tab.theme_combo.setCurrentIndex(dark_idx)
+    light_idx = tab.theme_combo.findData("light")
+    tab.theme_combo.setCurrentIndex(light_idx)
 
     tab.screenshot_dir_edit.setText("D:\\SavedScreenshots")
     tab.recording_dir_edit.setText("D:\\SavedRecordings")
     tab.save_dir_edit.setText("D:\\SavedCaptures")
     tab.confirm_destructive_check.setChecked(False)
-    tab.detailed_descriptions_check.setChecked(False)
+    tab.detailed_descriptions_check.setChecked(True)
     tab.logcat_buffer_spin.setValue(35000)
 
     # 2. Click Save
@@ -129,12 +130,12 @@ def test_settings_tab_save_and_reset(tmp_path: Path) -> None:
     assert saved.adb_provider == AdbProviderType.CUSTOM
     assert saved.custom_adb_path == "C:\\custom\\adb.exe"
     assert saved.language == "ar"
-    assert saved.theme == ThemeMode.DARK
+    assert saved.theme == ThemeMode.LIGHT
     assert saved.screenshot_save_folder == "D:\\SavedScreenshots"
     assert saved.recording_save_folder == "D:\\SavedRecordings"
     assert saved.default_save_folder == "D:\\SavedCaptures"
     assert saved.confirm_destructive_actions is False
-    assert saved.enable_detailed_accessible_descriptions is False
+    assert saved.enable_detailed_accessible_descriptions is True
     assert saved.logcat_buffer_size == 35000
     assert "Settings saved" in tab.status_label.text()
 
@@ -148,13 +149,14 @@ def test_settings_tab_save_and_reset(tmp_path: Path) -> None:
     assert tab.bundled_radio.isChecked() is True
     assert tab.custom_path_edit.text() == ""
     assert tab.language_combo.currentData() == "en"
-    assert tab.theme_combo.currentData() == "system"
+    assert tab.theme_combo.currentData() == "dark"
     assert tab.screenshot_dir_edit.text() == ""
     assert tab.recording_dir_edit.text() == ""
     assert tab.save_dir_edit.text() == ""
     assert tab.confirm_destructive_check.isChecked() is True
-    assert tab.detailed_descriptions_check.isChecked() is True
+    assert tab.detailed_descriptions_check.isChecked() is False
     assert tab.logcat_buffer_spin.value() == 10000
+    assert tab.logging_level_combo.currentData() == "info"
     assert "Settings reset to defaults" in tab.status_label.text()
 
 

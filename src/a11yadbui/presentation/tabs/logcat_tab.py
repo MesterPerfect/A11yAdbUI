@@ -58,7 +58,7 @@ class LogcatTab(QWidget):
         self.event_bus = event_bus
         self._subscriptions = EventSubscriptions(event_bus)
         self._enable_detailed_descriptions = (
-            enable_detailed_descriptions if enable_detailed_descriptions is not None else True
+            enable_detailed_descriptions if enable_detailed_descriptions is not None else False
         )
 
         self.setAccessibleName(_("Logcat Tab"))

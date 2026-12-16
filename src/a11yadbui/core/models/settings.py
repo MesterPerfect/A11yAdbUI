@@ -20,13 +20,13 @@ class AppSettings:
     custom_adb_path: str = ""
     adb_shutdown_mode: AdbShutdownMode = AdbShutdownMode.AUTO
     language: str = "en"
-    theme: ThemeMode = ThemeMode.SYSTEM
+    theme: ThemeMode = ThemeMode.DARK
     default_save_directory: str = ""
     confirm_destructive_actions: bool = True
     logcat_buffer_capacity: int = 10000
     screenshot_save_directory: str = ""
     recording_save_directory: str = ""
-    enable_detailed_accessible_descriptions: bool = True
+    enable_detailed_accessible_descriptions: bool = False
     logging_level: LoggingLevel = LoggingLevel.INFO
     check_for_updates_on_startup: bool = True
     offer_bridge_install: bool = True
@@ -36,13 +36,13 @@ class AppSettings:
         adb_provider: AdbProviderType = AdbProviderType.BUNDLED,
         custom_adb_path: str | None = "",
         language: str = "en",
-        theme: ThemeMode = ThemeMode.SYSTEM,
+        theme: ThemeMode = ThemeMode.DARK,
         default_save_directory: str | None = None,
         confirm_destructive_actions: bool = True,
         logcat_buffer_capacity: int | None = None,
         screenshot_save_directory: str | None = None,
         recording_save_directory: str | None = None,
-        enable_detailed_accessible_descriptions: bool = True,
+        enable_detailed_accessible_descriptions: bool = False,
         logging_level: LoggingLevel | str = LoggingLevel.INFO,
         check_for_updates_on_startup: bool = True,
         offer_bridge_install: bool = True,
@@ -170,11 +170,11 @@ class AppSettings:
         else:
             adb_provider = AdbProviderType.BUNDLED
 
-        theme_raw = str(data.get("theme", "system")).lower()
+        theme_raw = str(data.get("theme", "dark")).lower()
         try:
             theme = ThemeMode(theme_raw)
         except ValueError:
-            theme = ThemeMode.SYSTEM
+            theme = ThemeMode.DARK
 
         raw_capacity = data.get("logcat_buffer_size")
         if raw_capacity is None:
@@ -240,7 +240,7 @@ class AppSettings:
             confirm_destructive_actions=bool(data.get("confirm_destructive_actions", True)),
             logcat_buffer_capacity=capacity,
             enable_detailed_accessible_descriptions=bool(
-                data.get("enable_detailed_accessible_descriptions", True)
+                data.get("enable_detailed_accessible_descriptions", False)
             ),
             logging_level=logging_level,
             check_for_updates_on_startup=bool(data.get("check_for_updates_on_startup", True)),

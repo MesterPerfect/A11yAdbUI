@@ -81,7 +81,7 @@ class DevicesTab(QWidget):
         self.operation_manager = operation_manager
         self._install_bridge_callback = install_bridge_callback
         self._enable_detailed_descriptions = (
-            enable_detailed_descriptions if enable_detailed_descriptions is not None else True
+            enable_detailed_descriptions if enable_detailed_descriptions is not None else False
         )
 
         self.setAccessibleName(_("Devices Tab"))

@@ -108,7 +108,7 @@ class MainWindow(QMainWindow):
                 self.settings_manager.get_settings().enable_detailed_accessible_descriptions
             )
         else:
-            self._enable_detailed_descriptions = True
+            self._enable_detailed_descriptions = False
 
         if self.settings_manager is not None:
             apply_theme(self.settings_manager.get_settings().theme)

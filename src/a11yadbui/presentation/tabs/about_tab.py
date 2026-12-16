@@ -68,7 +68,7 @@ class AboutTab(QWidget):
                 self.settings_manager.get_settings().enable_detailed_accessible_descriptions
             )
         else:
-            self._enable_detailed_descriptions = True
+            self._enable_detailed_descriptions = False
 
         self.setAccessibleName(_("About Tab"))
 
