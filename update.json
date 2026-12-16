@@ -8,21 +8,21 @@
     },
     "downloads": {
       "windows": {
-        "installed": "https://github.com/MesterPerfect/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Windows_Installer_v1.0.0.exe",
+        "installed": "https://github.com/tecwindow/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Windows_Installer_v1.0.0.exe",
         "installed_hash": "sha256:e3244f37011b20462557a325e430da2107720e468784a457de7a8c13836faded",
-        "portable": "https://github.com/MesterPerfect/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Windows_Portable_v1.0.0.zip",
+        "portable": "https://github.com/tecwindow/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Windows_Portable_v1.0.0.zip",
         "portable_hash": "sha256:9ef07e7a7a3cab7193720beb97f864c27c5c99394b948b940fe96aa749a15eb9"
       },
       "darwin": {
-        "installed": "https://github.com/MesterPerfect/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_macOS_Installer_v1.0.0.dmg",
+        "installed": "https://github.com/tecwindow/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_macOS_Installer_v1.0.0.dmg",
         "installed_hash": "sha256:3790d39e70750b12c9a351010f1708bff8c2a75dbc0cac3d19f1e141bea88921",
-        "portable": "https://github.com/MesterPerfect/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_macOS_Portable_v1.0.0.zip",
+        "portable": "https://github.com/tecwindow/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_macOS_Portable_v1.0.0.zip",
         "portable_hash": "sha256:024cdab1c4b7d265a8a81096745ed347cf8682a641170641e9bdd0409b9aa406"
       },
       "linux": {
-        "installed": "https://github.com/MesterPerfect/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Linux_Installer_v1.0.0.deb",
+        "installed": "https://github.com/tecwindow/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Linux_Installer_v1.0.0.deb",
         "installed_hash": "sha256:ba3c39f4e5fff00f6a78abc577b3738a5fd55d028da2a260177ea5548ffe4388",
-        "portable": "https://github.com/MesterPerfect/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Linux_Portable_v1.0.0.tar.gz",
+        "portable": "https://github.com/tecwindow/A11yAdbUI/releases/download/1.0.0/A11yAdbUI_Linux_Portable_v1.0.0.tar.gz",
         "portable_hash": "sha256:ca42f184d69e8ddc14c3d87cb8ba64f60fc74d43d5da3449e41d254c72c0eb8a"
       }
     }

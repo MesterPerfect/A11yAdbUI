@@ -26,7 +26,7 @@ VALID_HASH = "a" * 64
 @pytest.mark.parametrize(
     "url",
     [
-        "https://github.com/MesterPerfect/A11yAdbUI/releases/download/v1.0.0/A11yAdbUI_Windows_Installer_v1.0.0.exe",
+        "https://github.com/tecwindow/A11yAdbUI/releases/download/v1.0.0/A11yAdbUI_Windows_Installer_v1.0.0.exe",
         "https://objects.githubusercontent.com/some/asset",
         "https://release-assets.githubusercontent.com/some/asset",
     ],

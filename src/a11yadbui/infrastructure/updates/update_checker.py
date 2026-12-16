@@ -20,9 +20,7 @@ from a11yadbui.localization import _
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_UPDATE_JSON_URL = (
-    "https://raw.githubusercontent.com/MesterPerfect/A11yAdbUI/master/update.json"
-)
+DEFAULT_UPDATE_JSON_URL = "https://raw.githubusercontent.com/tecwindow/A11yAdbUI/master/update.json"
 
 
 def _parse_version_tuple(v: str) -> tuple[int, ...]:

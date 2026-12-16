@@ -6,7 +6,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-green.svg)](https://github.com/MesterPerfect/A11yAdbUI/releases)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-green.svg)](https://github.com/tecwindow/A11yAdbUI/releases)
 
 ---
 
@@ -60,7 +60,7 @@ A11yAdbUI includes an optional, lightweight, open-source companion app—**A11yA
 
 Download the latest release for your operating system from GitHub Releases:
 
-[![Download A11yAdbUI](https://img.shields.io/badge/Download-A11yAdbUI_v1.0.0-0969da?style=for-the-badge&logo=github)](https://github.com/MesterPerfect/A11yAdbUI/releases)
+[![Download A11yAdbUI](https://img.shields.io/badge/Download-A11yAdbUI_v1.0.0-0969da?style=for-the-badge&logo=github)](https://github.com/tecwindow/A11yAdbUI/releases)
 
 ### Packages by Operating System
 
@@ -119,7 +119,7 @@ Download the latest release for your operating system from GitHub Releases:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/MesterPerfect/A11yAdbUI.git
+   git clone https://github.com/tecwindow/A11yAdbUI.git
    cd A11yAdbUI
    ```
 
@@ -182,4 +182,4 @@ For detailed instructions on every feature, keyboard shortcut, and screen reader
 
 **A11yAdbUI** is free and open-source software licensed under the **GNU General Public License v3.0 (GPLv3)**.
 
-Contributions, bug reports, and feature suggestions are welcome via [GitHub Issues](https://github.com/MesterPerfect/A11yAdbUI/issues) and Pull Requests.
+Contributions, bug reports, and feature suggestions are welcome via [GitHub Issues](https://github.com/tecwindow/A11yAdbUI/issues) and Pull Requests.

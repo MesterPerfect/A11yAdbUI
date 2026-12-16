@@ -92,7 +92,7 @@ A11yAdbUI offers a comprehensive toolkit to manage, inspect, and troubleshoot An
 ### Download {#download}
 
 You can always download the latest release of A11yAdbUI for your operating system from the official GitHub Releases page:
-- [A11yAdbUI GitHub Releases](https://github.com/MesterPerfect/A11yAdbUI/releases)
+- [A11yAdbUI GitHub Releases](https://github.com/tecwindow/A11yAdbUI/releases)
 
 ### Installer and Portable Versions {#install-and-portable}
 
@@ -421,5 +421,5 @@ A11yAdbUI includes a secure update system:
 **A11yAdbUI** is free software licensed under the **GNU General Public License v3.0 (GPLv3)**.
 
 If you encounter issues or have suggestions to improve accessibility or features, please open an issue on GitHub:
-- [GitHub Issues Tracker](https://github.com/MesterPerfect/A11yAdbUI/issues)
-- Official Repository: [https://github.com/MesterPerfect/A11yAdbUI](https://github.com/MesterPerfect/A11yAdbUI)
+- [GitHub Issues Tracker](https://github.com/tecwindow/A11yAdbUI/issues)
+- Official Repository: [https://github.com/tecwindow/A11yAdbUI](https://github.com/tecwindow/A11yAdbUI)

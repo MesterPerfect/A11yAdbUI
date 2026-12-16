@@ -92,7 +92,7 @@
 ### التنزيل {#download}
 
 يمكنك دائمًا الحصول على أحدث إصدار من برنامج A11yAdbUI لمختلف أنظمة التشغيل عبر صفحة الإصدارات في GitHub:
-- [صفحة إصدارات A11yAdbUI على GitHub](https://github.com/MesterPerfect/A11yAdbUI/releases)
+- [صفحة إصدارات A11yAdbUI على GitHub](https://github.com/tecwindow/A11yAdbUI/releases)
 
 ### حزم التثبيت والنسخ المحمولة {#install-and-portable}
 
@@ -450,5 +450,5 @@
 برنامج **A11yAdbUI** هو مشروع حر ومفتوح المصدر خاضع لبنود رخصة **GNU General Public License v3.0 (GPLv3)**.
 
 إذا واجهتك أي مشكلة أثناء استخدام البرنامج، أو كانت لديك اقتراحات لتحسين إمكانية الوصول وتجربة المستخدم، نرحب بتواصلكم وفتح تذكرة عبر صفحة المشكلات الرسمية:
-- [صفحة الإبلاغ عن المشكلات (GitHub Issues)](https://github.com/MesterPerfect/A11yAdbUI/issues)
-- مستودع المشروع الرسمي: [https://github.com/MesterPerfect/A11yAdbUI](https://github.com/MesterPerfect/A11yAdbUI)
+- [صفحة الإبلاغ عن المشكلات (GitHub Issues)](https://github.com/tecwindow/A11yAdbUI/issues)
+- مستودع المشروع الرسمي: [https://github.com/tecwindow/A11yAdbUI](https://github.com/tecwindow/A11yAdbUI)

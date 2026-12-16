@@ -274,7 +274,7 @@ jobs:
                       hash_map["linux_portable"] = (basename, file_hash)
 
           tag_name = os.environ.get("TAG_NAME", "v1.0.0")
-          repo = os.environ.get("GITHUB_REPOSITORY", "MesterPerfect/A11yAdbUI")
+          repo = os.environ.get("GITHUB_REPOSITORY", "tecwindow/A11yAdbUI")
           base_url = f"https://github.com/{repo}/releases/download/{tag_name}"
 
           if os.path.exists("update.json"):

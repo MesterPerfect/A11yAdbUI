@@ -192,7 +192,7 @@ class AboutTab(QWidget):
         """Format complete application metadata."""
         app_desc = _("Accessible Graphical User Interface for Android Debug Bridge (ADB)")
         publisher = "tecwindow & A11yAdbUI Contributors"
-        repository = "https://github.com/MesterPerfect/A11yAdbUI"
+        repository = "https://github.com/tecwindow/A11yAdbUI"
         platform_desc = f"{platform.system()} {platform.release()} ({platform.machine()})"
         lines = [
             _("Application: {name}").format(name="A11yAdbUI"),

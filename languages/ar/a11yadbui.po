@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: A11yAdbUI 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/MesterPerfect/A11yAdbUI/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/tecwindow/A11yAdbUI/issues\n"
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "MIME-Version: 1.0\n"

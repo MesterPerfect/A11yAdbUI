@@ -6,7 +6,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-green.svg)](https://github.com/MesterPerfect/A11yAdbUI/releases)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-green.svg)](https://github.com/tecwindow/A11yAdbUI/releases)
 
 ---
 
@@ -64,7 +64,7 @@
 
 يمكنكم تحميل أحدث إصدار من برنامج A11yAdbUI لمختلف أنظمة التشغيل عبر صفحة الإصدارات في GitHub:
 
-[![تحميل A11yAdbUI](https://img.shields.io/badge/Download-A11yAdbUI_v1.0.0-0969da?style=for-the-badge&logo=github)](https://github.com/MesterPerfect/A11yAdbUI/releases)
+[![تحميل A11yAdbUI](https://img.shields.io/badge/Download-A11yAdbUI_v1.0.0-0969da?style=for-the-badge&logo=github)](https://github.com/tecwindow/A11yAdbUI/releases)
 
 ### خيارات التنزيل حسب نظام التشغيل:
 
@@ -125,7 +125,7 @@
 
 1. استنسخ مستودع المشروع:
    ```bash
-   git clone https://github.com/MesterPerfect/A11yAdbUI.git
+   git clone https://github.com/tecwindow/A11yAdbUI.git
    cd A11yAdbUI
    ```
 
@@ -188,4 +188,4 @@
 
 برنامج **A11yAdbUI** هو مشروع حر ومفتوح المصدر خاضع لبنود رخصة **GNU General Public License v3.0 (GPLv3)**.
 
-نرحب بجميع المساهمات والاقتراحات البرمجية والإبلاغ عن المشكلات عبر صفحة [المشكلات (Issues)](https://github.com/MesterPerfect/A11yAdbUI/issues) أو تقديم طلبات السحب (Pull Requests).
+نرحب بجميع المساهمات والاقتراحات البرمجية والإبلاغ عن المشكلات عبر صفحة [المشكلات (Issues)](https://github.com/tecwindow/A11yAdbUI/issues) أو تقديم طلبات السحب (Pull Requests).

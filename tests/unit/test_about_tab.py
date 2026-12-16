@@ -52,8 +52,8 @@ def test_about_tab_application_information_content(qapp: QApplication) -> None:
     assert f"Version: {__version__}" in text
     assert "GNU General Public License" in text
     assert "Copyright (C) 2026 tecwindow & A11yAdbUI Contributors" in text
-    assert "https://github.com/MesterPerfect/A11yAdbUI" in text
-    assert "https://github.com/MesterPerfect/A11yAdbUI/issues" in text
+    assert "https://github.com/tecwindow/A11yAdbUI" in text
+    assert "https://github.com/tecwindow/A11yAdbUI/issues" in text
 
 
 def test_about_tab_adb_information_with_fake_client(qapp: QApplication, tmp_path: Path) -> None:

@@ -10,7 +10,7 @@
 #define MyAppPublisher "tecwindow"
 #define MyAppCopyright "Copyright (C) 2026 tecwindow & A11yAdbUI Contributors"
 #define MyAppDescription "Accessible Graphical User Interface for Android Debug Bridge (ADB)"
-#define MyAppURL "https://github.com/MesterPerfect/A11yAdbUI"
+#define MyAppURL "https://github.com/tecwindow/A11yAdbUI"
 #define MyPublisherURL "https://tecwindow.net"
 #define MyAppExeName "A11yAdbUI.exe"
 #define SourceDistDir "..\dist\A11yAdbUI"
