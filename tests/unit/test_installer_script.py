@@ -15,6 +15,10 @@ def test_inno_setup_script_structure() -> None:
     assert '#define MyAppName "A11yAdbUI"' in content
     assert '#define MyAppVersion "1.0.0"' in content
     assert '#define MyAppURL "https://github.com/MesterPerfect/A11yAdbUI"' in content
+    assert '#define MyPublisherURL "https://tecwindow.net"' in content
+    assert "AppPublisherURL={#MyPublisherURL}" in content
+    assert "AppSupportURL={#MyAppURL}/issues" in content
+    assert "AppUpdatesURL={#MyAppURL}/releases" in content
     assert "DefaultDirName={autopf}\\tecwindow\\{#MyAppName}" in content
     assert "DefaultGroupName=tecwindow\\{#MyAppName}" in content
     assert "OutputDir=..\\dist\\installer" in content
@@ -28,6 +32,8 @@ def test_inno_setup_script_structure() -> None:
     assert "ar.CreateDesktopShortcut=" in content
     assert "en.CreateStartMenuFolder=" in content
     assert "ar.CreateStartMenuFolder=" in content
+    assert "en.UserGuide=" in content
+    assert "ar.UserGuide=" in content
 
     # 3. Tasks configuration
     assert "[Tasks]" in content
@@ -40,6 +46,16 @@ def test_inno_setup_script_structure() -> None:
         'Name: "{group}\\{#MyAppName}"; Filename: "{app}\\{#MyAppExeName}"; Tasks: startmenufolder'
     )
     assert app_icon in content
+    user_guide_en_icon = (
+        'Name: "{group}\\{cm:UserGuide}"; '
+        'Filename: "{app}\\docs\\user_guide_en.html"; Tasks: startmenufolder; Languages: en'
+    )
+    assert user_guide_en_icon in content
+    user_guide_ar_icon = (
+        'Name: "{group}\\{cm:UserGuide}"; '
+        'Filename: "{app}\\docs\\user_guide_ar.html"; Tasks: startmenufolder; Languages: ar'
+    )
+    assert user_guide_ar_icon in content
     open_dir_icon = 'Name: "{group}\\{cm:OpenAppDir}"; Filename: "{app}"; Tasks: startmenufolder'
     assert open_dir_icon in content
     uninstall_icon = (
@@ -61,7 +77,7 @@ def test_inno_setup_script_structure() -> None:
     )
     assert f"{launch_run}\n" in content
     website_run = (
-        'Filename: "{#MyAppURL}"; Description: "{cm:VisitWebsite}"; '
+        'Filename: "{#MyPublisherURL}"; Description: "{cm:VisitWebsite}"; '
         "Flags: postinstall shellexec skipifsilent unchecked"
     )
     assert website_run in content

@@ -21,7 +21,7 @@ from a11yadbui.localization import _
 logger = logging.getLogger(__name__)
 
 DEFAULT_UPDATE_JSON_URL = (
-    "https://raw.githubusercontent.com/MesterPerfect/A11yAdbUI/main/update.json"
+    "https://raw.githubusercontent.com/MesterPerfect/A11yAdbUI/master/update.json"
 )
 
 

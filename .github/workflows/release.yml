@@ -331,11 +331,11 @@ jobs:
 
       # Publish update.json only after the release assets exist, so installed
       # clients never see a manifest pointing at missing files.
-      - name: Commit and Push Updated update.json to Main
+      - name: Commit and Push Updated update.json to Master
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git checkout main
+          git fetch origin master
+          git checkout master
           git add update.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(updater): auto-update hashes in update.json for release ${TAG_NAME} [skip ci]" && git push origin main)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(updater): auto-update hashes in update.json for release ${TAG_NAME} [skip ci]" && git push origin master)

@@ -1,7 +1,14 @@
 """Unit tests for UpdateInfo and version comparison logic."""
 
 from a11yadbui.core.models.update_info import UpdateInfo
-from a11yadbui.infrastructure.updates.update_checker import is_version_newer
+from a11yadbui.infrastructure.updates.update_checker import (
+    DEFAULT_UPDATE_JSON_URL,
+    is_version_newer,
+)
+
+
+def test_default_update_json_url_points_to_master_branch() -> None:
+    assert DEFAULT_UPDATE_JSON_URL.endswith("/master/update.json")
 
 
 def test_update_info_creation() -> None:

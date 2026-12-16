@@ -11,6 +11,7 @@
 #define MyAppCopyright "Copyright (C) 2026 tecwindow & A11yAdbUI Contributors"
 #define MyAppDescription "Accessible Graphical User Interface for Android Debug Bridge (ADB)"
 #define MyAppURL "https://github.com/MesterPerfect/A11yAdbUI"
+#define MyPublisherURL "https://tecwindow.net"
 #define MyAppExeName "A11yAdbUI.exe"
 #define SourceDistDir "..\dist\A11yAdbUI"
 
@@ -20,7 +21,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppCopyright={#MyAppCopyright}
-AppPublisherURL={#MyAppURL}
+AppPublisherURL={#MyPublisherURL}
 AppSupportURL={#MyAppURL}/issues
 AppUpdatesURL={#MyAppURL}/releases
 AppComments={#MyAppDescription}
@@ -55,10 +56,12 @@ en.CreateStartMenuFolder=Create a Start Menu folder
 ar.CreateStartMenuFolder=إنشاء مجلد في قائمة ابدأ
 en.OpenAppDir=Open Application Directory
 ar.OpenAppDir=فتح مجلد تثبيت التطبيق
+en.UserGuide=User Guide
+ar.UserGuide=دليل المستخدم
 en.LaunchProgram=Launch A11yAdbUI
 ar.LaunchProgram=تشغيل A11yAdbUI
-en.VisitWebsite=Visit A11yAdbUI website
-ar.VisitWebsite=زيارة موقع A11yAdbUI
+en.VisitWebsite=Visit tecwindow website
+ar.VisitWebsite=زيارة موقع tecwindow
 en.RemoveSettings=Remove A11yAdbUI settings and user data
 ar.RemoveSettings=إزالة إعدادات وبيانات مستخدم A11yAdbUI
 en.ConfirmUninstallPrompt=Are you sure you want to completely remove A11yAdbUI and all of its components?
@@ -73,13 +76,15 @@ Source: "{#SourceDistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubd
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: startmenufolder
+Name: "{group}\{cm:UserGuide}"; Filename: "{app}\docs\user_guide_en.html"; Tasks: startmenufolder; Languages: en
+Name: "{group}\{cm:UserGuide}"; Filename: "{app}\docs\user_guide_ar.html"; Tasks: startmenufolder; Languages: ar
 Name: "{group}\{cm:OpenAppDir}"; Filename: "{app}"; Tasks: startmenufolder
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"; Tasks: startmenufolder
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram}"; Flags: postinstall nowait skipifsilent
-Filename: "{#MyAppURL}"; Description: "{cm:VisitWebsite}"; Flags: postinstall shellexec skipifsilent unchecked
+Filename: "{#MyPublisherURL}"; Description: "{cm:VisitWebsite}"; Flags: postinstall shellexec skipifsilent unchecked
 
 [Code]
 var
