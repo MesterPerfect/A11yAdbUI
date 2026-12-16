@@ -1,6 +1,6 @@
 # A11yAdbUI: واجهة رسومية ميسرة وسلسة لإدارة أجهزة أندرويد عبر ADB
 
-🌐 **اللغة / Language:** [English](README.md) | **العربية**
+🌐 **اللغة:** **العربية** | [الإنجليزية](README.md)
 
 ![الواجهة الرئيسية لبرنامج A11yAdbUI](docs/screenshots/01_devices_tab.png)
 
@@ -60,7 +60,7 @@
 
 ---
 
-## تحميل البرنامج - Download
+## تحميل البرنامج
 
 يمكنكم تحميل أحدث إصدار من برنامج A11yAdbUI لمختلف أنظمة التشغيل عبر صفحة الإصدارات في GitHub:
 
@@ -178,9 +178,8 @@
 
 للاطلاع على الشرح الكامل لجميع خصائص البرنامج وطرق استخدامه مع لوحة المفاتيح وقارئات الشاشة:
 
-- 📖 **[دليل الاستخدام الشامل باللغة العربية (User Guide AR)](docs/user_guide_ar.md)** | [تصفح كصفحة ويب HTML](docs/user_guide_ar.html)
-- 📖 **[Comprehensive User Guide in English (User Guide EN)](docs/user_guide_en.md)** | [View as Web Page HTML](docs/user_guide_en.html)
-- 📋 **[مستجدات الإصدار وما الجديد (What's New)](docs/whats_new_ar.md)** | [تصفح كصفحة ويب HTML](docs/whats_new_ar.html)
+- 📖 **[دليل الاستخدام الشامل](docs/user_guide_ar.md)**
+- 📋 **[مستجدات الإصدار وما الجديد](docs/whats_new_ar.md)**
 
 ---
 

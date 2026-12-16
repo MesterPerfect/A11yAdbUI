@@ -65,6 +65,10 @@ jobs:
               sys.exit("The bundled companion APK does not match bridge.json.")
           EOF
 
+      - name: Generate HTML documentation
+        shell: bash
+        run: python scripts/build_docs.py
+
       - name: Build with cx_Freeze
         shell: bash
         run: |

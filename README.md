@@ -1,6 +1,6 @@
 # A11yAdbUI: Accessible Desktop GUI for Android Debug Bridge (ADB)
 
-🌐 **Language / اللغة:** **English** | [العربية](README-ar.md)
+🌐 **Language:** **English** | [Arabic](README-ar.md)
 
 ![A11yAdbUI Main Window](docs/screenshots/01_devices_tab.png)
 
@@ -172,9 +172,8 @@ Download the latest release for your operating system from GitHub Releases:
 
 For detailed instructions on every feature, keyboard shortcut, and screen reader workflow:
 
-- 📖 **[Comprehensive User Guide (English)](docs/user_guide_en.md)** | [View HTML Page](docs/user_guide_en.html)
-- 📖 **[دليل الاستخدام الشامل (العربية)](docs/user_guide_ar.md)** | [تصفح كصفحة ويب HTML](docs/user_guide_ar.html)
-- 📋 **[What's New](docs/whats_new_en.md)** | [View HTML Page](docs/whats_new_en.html) | **[ما الجديد (العربية)](docs/whats_new_ar.md)**
+- 📖 **[Comprehensive User Guide](docs/user_guide_en.md)**
+- 📋 **[What's New](docs/whats_new_en.md)**
 
 ---
 

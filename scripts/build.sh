@@ -77,6 +77,11 @@ if [ "$CLEAN_FAILED" -ne 0 ]; then
 fi
 
 echo "========================================================"
+echo "Generating HTML documentation from Markdown ..."
+echo "========================================================"
+"$VENV_DIR/bin/python" "$REPO_ROOT/scripts/build_docs.py"
+
+echo "========================================================"
 echo "Building A11yAdbUI standalone distribution with cx-Freeze"
 echo "========================================================"
 

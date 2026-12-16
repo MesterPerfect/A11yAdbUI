@@ -219,3 +219,6 @@ __marimo__/
 platform-tools/*
 !platform-tools/.gitkeep
 !platform-tools/README.txt
+
+# Generated HTML documentation (built from Markdown during packaging)
+docs/*.html
